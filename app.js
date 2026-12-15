@@ -13,8 +13,8 @@ const labels = {
     setInstall:
       'ZIP 안의 snfx 폴더를 저장소 최상위에 올리고 아래 코드를 README.md에 붙여 넣으세요. 최신 기록은 아이디를 다시 불러온 뒤 세트를 새로 받으면 반영돼요.',
 
-    title: '우리 집 픽셀 여우',
-    intro: '커밋 하나에 딸기 한 알! 나만의 여우를 GitHub 프로필에 데려가세요.',
+    title: '우리 집 픽셀 친구들',
+    intro: '커밋 하나에 딸기 한 알! 함께할 친구를 골라 GitHub 프로필에 데려가세요.',
     guide: '키우는 법',
     night: '달빛 초원',
     pat: '쓰다듬기',
@@ -27,8 +27,14 @@ const labels = {
     export: 'README에 데려가기',
     reset: '처음으로',
     sample: '체험 중',
-    name: '여우 이름',
-    default: '보리',
+    name: '친구 이름',
+    choose: '함께할 친구 고르기',
+    pets: {
+      fox: ['여우', '보리'],
+      cat: ['고양이', '나비'],
+      rabbit: ['토끼', '모찌'],
+      puppy: ['강아지', '두부'],
+    },
     pause: '움직임 멈추기',
     resume: '움직임 켜기',
     close: '닫기',
@@ -43,7 +49,7 @@ const labels = {
     steps: [
       'GitHub 아이디를 불러오세요. 공개 커밋 1개가 경험치 1점이에요. 커밋이 5개, 15개, 30개가 되면 한 단계씩 자라요.',
       '마지막 커밋 후 24시간은 딸기를 먹고, 그다음 24시간은 산책해요. 이틀 동안 쉬면 이불을 덮어요. 쉬어도 경험치는 깎이지 않아요.',
-      '이름을 눌러 바꾸고 목도리를 골라 보세요. 함께 노는 동작은 여기서만 보여요. 저장할 때는 커밋 기록에 맞춰요.',
+      '친구를 고르고 이름과 목도리를 바꿔 보세요. 함께 노는 동작은 여기서만 보여요. 저장할 때는 커밋 기록에 맞춰요.',
       'README에 넣은 이미지는 저장한 시점의 모습이에요. 다시 불러와 새 SVG로 교체하거나 ZIP에 담긴 갱신 도구를 사용하세요.',
     ],
     privacy:
@@ -58,7 +64,7 @@ const labels = {
     downloaded: '다운로드를 요청했어요.',
     errors: {
       name: 'GitHub 아이디를 확인해 주세요.',
-      nickname: '여우 이름을 1~12자로 지어 주세요.',
+      nickname: '친구 이름을 1~12자로 지어 주세요.',
       limit: 'GitHub 조회 한도에 도달했어요. 잠시 후 다시 시도해 주세요.',
       unknown: '찾을 수 없는 아이디예요. 철자를 확인해 주세요.',
       network: '불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.',
@@ -77,8 +83,8 @@ const labels = {
     setInstall:
       'Copy the snfx folder to the repository root and paste the snippet into README.md. Download a new set to refresh.',
 
-    title: 'My pixel fox',
-    intro: 'Grow a little fox with your commits and give it a home in your GitHub README.',
+    title: 'My pixel pals',
+    intro: 'Pick a pal to grow with your commits and bring it to your GitHub README.',
     guide: 'How to play',
     night: 'Moonlit meadow',
     pat: 'Pet',
@@ -91,8 +97,9 @@ const labels = {
     export: 'Add to README',
     reset: 'Start over',
     sample: 'Demo',
-    name: 'Fox name',
-    default: 'Bori',
+    name: 'Pet name',
+    choose: 'Pick a pet',
+    pets: { fox: ['Fox', 'Bori'], cat: ['Cat', 'Nabi'], rabbit: ['Rabbit', 'Mochi'], puppy: ['Puppy', 'Dubu'] },
     pause: 'Pause motion',
     resume: 'Play motion',
     close: 'Close',
@@ -102,12 +109,12 @@ const labels = {
     tip: 'Public commits only. No sign-in needed.',
     loading: 'Counting commits…',
     linked: 'Load again to refresh your commits.',
-    empty: 'Make your first public commit and reload to wake your fox.',
+    empty: 'Make your first public commit and reload to wake your pet.',
     says: ['Yum! A berry ♡', 'Let’s play!', 'Sweet dreams…', 'One more! ♡'],
     steps: [
       'Load a GitHub username. Each public commit earns 1 XP. Level up at 5, 15 and 30 commits.',
-      'Your fox eats for the first 24 hours after a commit, explores for the next 24 and naps after two days. Time off costs no XP.',
-      'Tap the name to change it and choose a scarf. Play here as much as you like. The exported pose reflects your commits.',
+      'Your pet eats for the first 24 hours after a commit, explores for the next 24 and naps after two days. Time off costs no XP.',
+      'Pick a pal, give it a name and choose a scarf. Play here as much as you like. The exported pose reflects your commits.',
       'Your README shows a snapshot. Reload and replace the SVG or use the updater in the ZIP.',
     ],
     privacy:
@@ -122,7 +129,7 @@ const labels = {
     downloaded: 'Download requested.',
     errors: {
       name: 'Check your GitHub username.',
-      nickname: 'Give your fox a name of 1–12 characters.',
+      nickname: 'Give your pet a name of 1–12 characters.',
       limit: 'GitHub rate limit reached. Try again later.',
       unknown: 'Username not found. Check the spelling.',
       network: 'Could not load commits. Check your connection and retry.',
@@ -141,8 +148,8 @@ const labels = {
     setInstall:
       'snfx フォルダーをリポジトリ直下に置き、下のコードを README.md に貼り付けます。更新時は再ダウンロードしてください。',
 
-    title: 'うちのドット絵キツネ',
-    intro: 'コミットで育つ小さなキツネを GitHub のプロフィールに迎えよう。',
+    title: 'うちのドット絵ペット',
+    intro: '好きな子を選んで GitHub のプロフィールに迎えよう。',
     guide: '育て方',
     night: '月夜の草原',
     pat: 'なでる',
@@ -155,8 +162,14 @@ const labels = {
     export: 'README に追加',
     reset: '最初から',
     sample: 'お試し',
-    name: 'キツネの名前',
-    default: 'ボリ',
+    name: 'ペットの名前',
+    choose: 'ペットを選ぶ',
+    pets: {
+      fox: ['キツネ', 'ボリ'],
+      cat: ['ネコ', 'ナビ'],
+      rabbit: ['ウサギ', 'モチ'],
+      puppy: ['イヌ', 'ドゥブ'],
+    },
     pause: '動きを止める',
     resume: '動かす',
     close: '閉じる',
@@ -171,7 +184,7 @@ const labels = {
     steps: [
       'GitHub のユーザー名を読み込むと、公開コミット 1 件で 1 XP。5、15、30 件でレベルアップします。',
       'コミット後 24 時間はいちごを食べ、次の 24 時間はお散歩。2 日経つと眠ります。休んでも XP は減りません。',
-      '名前を変えて、マフラーを選びましょう。遊びはこの画面だけ。保存するポーズはコミットで決まります。',
+      '好きな子を選んで、名前とマフラーを決めましょう。遊びはこの画面だけ。保存するポーズはコミットで決まります。',
       'README の画像は保存時の姿です。再読込して SVG を差し替えるか、ZIP の更新ツールを使ってください。',
     ],
     privacy:
@@ -231,6 +244,9 @@ function icon(key) {
 
 const langKey = navigator.language.slice(0, 2);
 let lang = Object.hasOwn(labels, langKey) ? langKey : 'en';
+const nicknames = new Map();
+let pet = 'fox';
+const defaultName = () => t.pets[pet][1];
 let t = labels[lang],
   color = 0,
   paused = false,
@@ -244,7 +260,7 @@ let data = window.savedPet || demo(),
   download = null;
 const poses = ['eat', 'play', 'sleep', 'love'];
 const seasons = ['spring', 'summer', 'autumn', 'winter'];
-const options = () => ({ name: $('name').value, color, lang, season: $('season').value });
+const options = () => ({ pet, name: $('name').value, color, lang, season: $('season').value });
 const current = () => pose || Pet.mood(data);
 const motionMedia = matchMedia('(prefers-reduced-motion: reduce)');
 function button(id, text) {
@@ -283,8 +299,9 @@ function draw() {
   try {
     Pet.nickname(prefs.name);
   } catch {
-    prefs.name = t.default;
+    prefs.name = defaultName();
   }
+  $('art').dataset.pet = pet;
   $('art').innerHTML = Pet.scene(data, prefs, state);
   $('place').textContent = night ? t.night : t.landscapes[seasons.indexOf(prefs.season)];
   $('sun').innerHTML = icon(night ? 'moon' : 'sun');
@@ -299,7 +316,7 @@ function resizeName() {
   const el = $('name');
   const ctx = document.createElement('canvas').getContext('2d');
   ctx.font = '700 26px Galmuri, sans-serif';
-  el.style.width = Math.max(39, ctx.measureText(el.value || t.default).width + 5) + 'px';
+  el.style.width = Math.max(39, ctx.measureText(el.value || defaultName()).width + 5) + 'px';
 }
 function display() {
   const { level, need, earned } = Pet.progress(data.total);
@@ -331,6 +348,33 @@ function translate() {
       const li = document.createElement('li');
       li.textContent = s;
       return li;
+    }),
+  );
+  $('friends').setAttribute('aria-label', t.choose);
+  $('friends').replaceChildren(
+    ...Pet.buddies.map((key) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'pet';
+      input.value = key;
+      input.checked = key === pet;
+      input.onchange = () => {
+        pet = key;
+        $('name').value = nicknames.get(key) ?? defaultName();
+        if (error === 'nickname') error = '';
+        cancelPlay();
+        display();
+      };
+      const portrait = new Image();
+      portrait.alt = '';
+      portrait.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(Pet.icon(key));
+      const caption = document.createElement('span');
+      caption.textContent = t.pets[key][0];
+      const badge = document.createElement('i');
+      badge.innerHTML = icon('check');
+      label.append(input, portrait, caption, badge);
+      return label;
     }),
   );
   $('colors').replaceChildren(
@@ -384,11 +428,13 @@ $('motion').onclick = () => {
 };
 motionMedia.addEventListener('change', motion);
 $('lang').onchange = (e) => {
-  if ($('name').value === t.default) $('name').value = labels[e.target.value].default;
   lang = e.target.value;
+  $('name').value = nicknames.get(pet) ?? labels[lang].pets[pet][1];
   translate();
 };
 $('name').oninput = () => {
+  if ($('name').value === defaultName()) nicknames.delete(pet);
+  else nicknames.set(pet, $('name').value);
   resizeName();
   if (error === 'nickname') {
     error = '';
@@ -435,7 +481,9 @@ $('reset').onclick = () => {
   error = '';
   paused = false;
   $('username').value = data.user;
-  $('name').value = t.default;
+  nicknames.clear();
+  pet = 'fox';
+  $('name').value = defaultName();
   translate();
 };
 function openDialog(take) {
@@ -599,7 +647,7 @@ $('copy').onclick = async () => {
   }
 };
 document.querySelectorAll('[data-icon]').forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
-$('name').value = t.default;
+$('name').value = defaultName();
 $('username').value = data.user;
 translate();
 document.fonts.ready.then(resizeName);

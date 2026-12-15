@@ -172,7 +172,79 @@ select {
   padding: 8px 21px 8px 28px;
 }
 .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(35%, 380px);
+  gap: 22px;
+  align-items: center;
   padding: clamp(20px, 3.5vh, 40px) 0 24px;
+}
+#friends {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(7px, 0.9vw, 12px);
+}
+#friends label {
+  display: grid;
+  justify-items: center;
+  position: relative;
+  gap: 4px;
+  cursor: pointer;
+  padding: 9px 2px 7px;
+  color: var(--muted);
+  font: 700 14px/1.35 var(--display);
+}
+#friends input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 14px;
+  border: 1.5px solid #d9d5ef;
+  background: white;
+  box-shadow: 0 3px #ded9ef;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+#friends input:hover {
+  border-color: #a588f4;
+}
+#friends input:checked {
+  background: #f0ebff;
+  border: 2px solid var(--rose);
+  box-shadow: 0 3px var(--rose);
+}
+#friends input:checked ~ span {
+  color: #5833b5;
+}
+#friends img,
+#friends span,
+#friends i {
+  position: relative;
+  pointer-events: none;
+}
+#friends img {
+  width: 51px;
+  height: 42px;
+  object-fit: contain;
+  object-position: bottom;
+}
+#friends i {
+  display: none;
+  position: absolute;
+  right: -4px;
+  top: -5px;
+  background: var(--rose);
+  color: white;
+  padding: 3px;
+  border-radius: 50%;
+}
+#friends i svg {
+  width: 13px;
+  height: 13px;
+}
+#friends input:checked ~ i {
+  display: inline-flex;
 }
 h1,
 h2,
@@ -220,6 +292,7 @@ dialog {
   box-shadow: var(--shadow);
 }
 .stage {
+  container-type: inline-size;
   position: relative;
   aspect-ratio: 8/5;
   isolation: isolate;
@@ -252,6 +325,9 @@ dialog {
 }
 .weather {
   left: 20px;
+  max-width: 26%;
+  text-align: center;
+  justify-content: center;
 }
 .motion {
   right: 20px;
@@ -692,7 +768,20 @@ dialog.bundle {
     height: 66px;
   }
   .intro {
-    padding: 26px 0 20px;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 20px 0 19px;
+  }
+  #friends label {
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 0;
+  }
+  #friends img {
+    width: 39px;
+    height: 34px;
+    object-position: center;
   }
   .intro p {
     font-size: 15px;
@@ -706,6 +795,17 @@ dialog.bundle {
   }
 }
 @media (max-width: 540px) {
+  #friends label {
+    grid-auto-flow: row;
+    gap: 3px;
+    font-size: 13px;
+    padding: 5px 0;
+  }
+  #friends img {
+    width: 42px;
+    height: 34px;
+    object-position: bottom;
+  }
   .brand > img {
     width: 35px;
     height: auto;
@@ -757,31 +857,6 @@ dialog.bundle {
     width: 19px;
     height: 19px;
   }
-  .weather,
-  .motion {
-    top: 9px;
-    padding: 4px 7px;
-    font-size: 11px;
-    border-radius: 8px;
-    min-height: 31px;
-  }
-  .weather {
-    left: 9px;
-  }
-  .weather svg,
-  .motion svg {
-    width: 16px;
-    height: 16px;
-  }
-  .motion {
-    right: 9px;
-    width: 32px;
-  }
-  #say {
-    top: 6%;
-    font-size: 12px;
-    padding: 4px 8px;
-  }
   .sheet,
   dialog {
     padding: 17px;
@@ -793,6 +868,56 @@ dialog.bundle {
   footer b,
   footer .plain {
     font-size: 12px;
+  }
+}
+#art[data-pet='rabbit'] ~ #say {
+  top: auto;
+  bottom: 2%;
+}
+#art[data-pet='rabbit'] ~ #say:after {
+  top: -7px;
+  transform: rotate(225deg);
+}
+@container (max-width: 680px) {
+  .weather,
+  .motion {
+    top: 9px;
+    padding: 4px 7px;
+    font-size: 11px;
+    border-radius: 8px;
+    min-height: 31px;
+  }
+  .weather {
+    left: 9px;
+    padding: 4px 5px;
+    font-size: clamp(10px, 2.6cqw, 13px);
+    gap: 4px;
+    line-height: 1.25;
+  }
+  .weather svg,
+  .motion svg {
+    width: 16px;
+    height: 16px;
+  }
+  .motion {
+    right: 9px;
+    width: 32px;
+  }
+  #say,
+  #art[data-pet='rabbit'] ~ #say {
+    top: auto;
+    bottom: 1%;
+    font-size: clamp(11px, 3cqw, 14px);
+    padding: 3px 8px;
+  }
+  #say:after {
+    top: -7px;
+    transform: rotate(225deg);
+  }
+}
+@container (max-width: 540px) {
+  :lang(en).weather #sun {
+    display: none;
   }
 }
 @media (max-width: 370px) {

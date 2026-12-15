@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f5fc">
-  <meta name="description" content="Meet a tiny pixel fox that grows with your public GitHub commits. Feed it a berry and take it home to your README.">
+  <meta name="description" content="Meet a tiny pixel pet that grows with your public GitHub commits. Feed it a berry and take it home to your README.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <title>SNFX-Pet · GitHub</title>
@@ -28,8 +28,11 @@
   </header>
   <main class="wrap">
     <div class="intro">
-      <h1><span data-t="title"></span><i data-icon="stars"></i></h1>
-      <p data-t="intro"></p>
+      <div>
+        <h1><span data-t="title"></span><i data-icon="stars"></i></h1>
+        <p data-t="intro"></p>
+      </div>
+      <fieldset id="friends"></fieldset>
     </div>
     <div class="layout">
       <section class="board">
@@ -85,6 +88,6 @@
       <p id="result" role="status"></p>
     </div>
   </dialog>
-  <noscript>Please enable JavaScript to meet your fox.</noscript>
+  <noscript>Please enable JavaScript to meet your pet.</noscript>
 </body>
 </html>

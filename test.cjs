@@ -229,3 +229,63 @@ test('a saved profile includes only allowlisted fields and no repository descrip
   assert.match(html, /"names":\["foo"\]/);
   assert.doesNotMatch(html, /skip-this-field/);
 });
+
+test('the four SNFX buddies have distinct faces, silhouettes and poses, including at level one', () => {
+  assert.deepEqual(pet.buddies, ['fox', 'cat', 'rabbit', 'puppy']);
+  const shape = (svg) => svg.replaceAll(/#[0-9a-f]{6}/gi, '#ffffff');
+  const portraits = pet.buddies.map((key) => shape(pet.icon(key)));
+  assert.equal(new Set(portraits).size, 4);
+  for (const total of [0, 19, 100]) {
+    for (const pose of ['eat', 'play', 'love', 'sleep']) {
+      const drawings = pet.buddies.map((key) => {
+        const scene = pet.scene({ ...data, total }, { ...opts, pet: key }, pose);
+        assert.doesNotMatch(scene, /undefined|NaN|<script|foreignObject|href=/);
+        return shape(scene);
+      });
+      assert.equal(new Set(drawings).size, 4);
+    }
+  }
+});
+
+test('both README editions use the selected buddy and handle older settings', () => {
+  const profile = pet.snapshot(data.user, []);
+  for (const key of pet.buddies) {
+    const prefs = { ...opts, pet: key, season: 'winter' };
+    const kit = pet.profileSet(data, prefs, profile, time);
+    assert.equal(kit.files['snfx/profile.svg'], pet.card(data, { ...prefs, profile }, time));
+    if (key !== 'fox') {
+      assert.notEqual(pet.card(data, prefs, time), pet.card(data, { ...prefs, pet: 'fox' }, time));
+      assert.notEqual(
+        kit.files['snfx/profile.svg'],
+        pet.profileSet(data, { ...prefs, pet: 'fox' }, profile, time).files['snfx/profile.svg'],
+      );
+    }
+  }
+  for (const bad of [undefined, 'unknown', 'toString', '__proto__', '<script>', ['cat']]) {
+    assert.equal(pet.icon(bad), pet.icon('fox'));
+    assert.equal(pet.card(data, { ...opts, pet: bad }, time), pet.card(data, opts, time));
+  }
+});
+
+test('portable updater preserves the chosen pet, nickname and scarf', async () => {
+  const now = Date.now();
+  for (const key of pet.buddies) {
+    const prefs = { ...opts, pet: key, name: '하루', color: 4, season: 'summer' };
+    const written = [];
+    await runInNewContext(pet.updater(data.user, prefs), {
+      module: { exports: {} },
+      console,
+      AbortSignal,
+      URLSearchParams,
+      __dirname,
+      fetch: async () =>
+        response({ total_count: 19, items: [{ commit: { author: { date: new Date(now).toISOString() } } }] }),
+      require: (id) =>
+        id === 'node:fs'
+          ? { lstatSync: () => undefined, writeFileSync: (file, s) => written.push(s) }
+          : require(id),
+    });
+    assert.equal(written.length, 1);
+    assert.equal(written[0], pet.card({ ...data, last: now }, prefs, now));
+  }
+});

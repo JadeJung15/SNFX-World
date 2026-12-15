@@ -1,6 +1,8 @@
 # 🦊 SNFX-Pet
 
-Meet Bori, a little pixel fox that eats strawberries after a commit and curls up under a blanket when you take a break.
+Pick a pixel pal for your GitHub profile. They eat strawberries after a commit and curl up under a blanket when you take a break.
+
+🦊 **Bori** the fox · 🐱 **Nabi** the cat · 🐰 **Mochi** the rabbit · 🐶 **Dubu** the puppy
 
 <p align="center">
   <img src="./example.svg" width="820" alt="Bori eating a strawberry on a cherry-blossom picnic at level 3. Illustration with sample data.">
@@ -8,19 +10,19 @@ Meet Bori, a little pixel fox that eats strawberries after a commit and curls up
 
 **English · 한국어 · 日本語** · [SNFX-Profile](https://github.com/JadeJung15/SNFX-Profile) · [MIT](./LICENSE)
 
-## Give your fox a home
+## Give your pet a home
 
-1. Download and extract the source, then open [index.html](./index.html) locally in a browser. The demo uses a sample total of 19 commits. Pet the fox, offer a berry or tuck it in.
-2. Load your GitHub username. Choose a scarf and tap the name to change it. Select **Add to README** to get an SVG or a ZIP.
+1. Download and extract the source, then open [index.html](./index.html) locally in a browser. The demo uses a sample total of 19 commits. Choose a pet, offer a berry or tuck your friend in.
+2. Load your GitHub username. Choose a scarf and tap the name to change it. Each friend keeps its own nickname until you reset or reload. Select **Add to README** to get an SVG or a ZIP.
 3. Put `snfx-pet.svg` next to your repository's root `README.md`. Check for a file with the same name first. Paste the following line into your README.
 
 ```md
 ![SNFX-Pet](./snfx-pet.svg)
 ```
 
-**한국어** · 압축을 풀고 `index.html`을 여세요. GitHub 아이디를 불러온 뒤 이름과 목도리를 골라 주세요. **README에 데려가기**에서 SVG를 내려받아 저장소 최상위에 넣고 위 한 줄을 README에 추가하세요.
+**한국어** · 압축을 풀고 `index.html`을 여세요. 여우 보리, 고양이 나비, 토끼 모찌, 강아지 두부 중 한 친구를 골라 주세요. GitHub 아이디를 불러온 뒤 이름과 목도리를 바꿀 수 있어요. **README에 데려가기**에서 SVG를 내려받아 저장소 최상위에 넣고 위 한 줄을 README에 추가하세요.
 
-**日本語** · 解凍して `index.html` を開き、GitHub のユーザー名を読み込みます。名前とマフラーを選んで **README に追加** を押してください。SVG をリポジトリ直下に置き、上の一行を README に追加します。
+**日本語** · 解凍して `index.html` を開き、GitHub のユーザー名を読み込みます。キツネ、ネコ、ウサギ、イヌから好きな子を選び、名前とマフラーを決めて **README に追加** を押してください。SVG をリポジトリ直下に置き、上の一行を README に追加します。
 
 ## 🌸 SNFX-Profile + SNFX-Pet
 
@@ -36,7 +38,7 @@ The set uses the first 100 repositories returned by GitHub in most recently push
 
 ## A day in the meadow
 
-| Time since the latest public commit | Bori |
+| Time since the latest public commit | Your pet |
 | --- | --- |
 | Under 24 hours | 🍓 Chews a strawberry |
 | 24 to under 48 hours | 🌸 Explores the meadow |
@@ -44,7 +46,7 @@ The set uses the first 100 repositories returned by GitHub in most recently push
 
 One indexed public commit gives 1 XP. The first four level-ups happen at 5, 15, 30 and 50 XP. A flower appears at level 3 and changes color at level 5. Time off never subtracts XP. The count can change if the underlying GitHub results change. Play buttons briefly change the scene. The saved pose always follows commit activity.
 
-## Refresh your fox
+## Refresh your pet
 
 The SVG is animated where supported. The activity data is a **snapshot**. To update it, load your username again and replace the SVG. You can also extract a personalized ZIP, review its `update.cjs` and run the command below with Node.js 20 or later. The demo ZIP omits the updater.
 
@@ -58,7 +60,7 @@ If a browser cannot load the search results, run the following from the source d
 
 ```sh
 node snapshot.cjs USERNAME
-node snapshot.cjs USERNAME my-new-fox.html
+node snapshot.cjs USERNAME my-new-pet.html
 ```
 
 한국어 · 브라우저에서 조회가 안 되면 소스 폴더에서 `node snapshot.cjs 내아이디`를 실행하고 만들어진 HTML을 여세요. README에 올린 SVG는 저장 당시 모습이에요. 최신 상태는 ZIP 안의 `node update.cjs`로 다시 만들 수 있어요.

@@ -416,7 +416,109 @@
     '..drrrdd..',
     '...dddd...',
   ]);
-  function face(state, level) {
+  // Keep the palette and animal keys in sync with the SNFX-Profile village.
+  const coats = {
+    fox: ink,
+    cat: { ...ink, f: '9691cc', s: '68639d', h: 'c3bcf5', c: 'dfd7fa' },
+    rabbit: { ...ink, f: 'fff4ef', s: 'dca8c2', h: 'ffffff', w: 'ffffff', c: 'ffd9dc' },
+    puppy: { ...ink, f: 'df925a', s: '9b543d', h: 'ffcc87' },
+  };
+  const buddies = Object.freeze(Object.keys(coats));
+  const buddy = (key) => (buddies.includes(key) ? key : 'fox');
+
+  // These rows replace the top of the fox head. Rows run from the left ear
+  // to the center seam, with eyes, cheeks and paws at shared coordinates.
+  const crowns = {
+    cat: [
+      '...##..............',
+      '..#hh##............',
+      '..#hhh###..........',
+      '.#hhffff##.........',
+      '.#hfppfff##...#####',
+      '.#hfpppffff###hhhhh',
+      '.#hfppppfffhhhhhsss',
+      '.#hfpppppfhhssfffss',
+      '.#hfpppffhhffssfffs',
+      '.#hfffffhhfffssfffs',
+      '.#hffffhhfffffsfffs',
+      '..#fffhhfffffffffff',
+    ],
+    rabbit: [
+      '...................',
+      '...................',
+      '...................',
+      '................###',
+      '............####hhh',
+      '.........###hhhhhhh',
+      '.......##hhhhffffff',
+      '......#hhhhffffffff',
+      '.....#hhhffffffffff',
+      '....#hhffffffffffff',
+      '...#hhfffffffffffff',
+      '...#hffffffffffffff',
+    ],
+    puppy: [
+      '...................',
+      '...................',
+      '................###',
+      '............####hhh',
+      '.........###hhhhhww',
+      '.......##hhhhhfffww',
+      '......#hhhhffffffww',
+      '.....#hhfffffffffww',
+      '....#hhffffffffffww',
+      '...#hhffffffffffwww',
+      '...#hfffffffffffwww',
+      '...#hfffffffffffwww',
+    ],
+  };
+  const longEar = sprite(
+    [
+      '...####.....',
+      '..#hhhh#....',
+      '.#hhfff##...',
+      '.#hfpppf#...',
+      '.#hfppppf#..',
+      '.#hfppppf#..',
+      '.#hfppppf#..',
+      '.#hfppppf#..',
+      '..#fppppff#.',
+      '..#fppppff#.',
+      '..#ffpppff#.',
+      '...#fpppff#.',
+      '...#ffppff#.',
+      '...#ffffff#.',
+      '....#fffff#.',
+      '.....#ffff#.',
+      '......####..',
+    ],
+    coats.rabbit,
+  );
+  const floppyEar = sprite(
+    [
+      '.........####',
+      '.......##hhff',
+      '......#hhfffs',
+      '.....#hhffss#',
+      '....#hhffsss#',
+      '...#hhffsss#.',
+      '..#hhffssss#.',
+      '..#hffsssss#.',
+      '.#hffsssss#..',
+      '.#hffsssss#..',
+      '#hffssssss#..',
+      '#ffssssss#...',
+      '#ffssssss#...',
+      '#fsssssss#...',
+      '#sssssss#....',
+      '.#ssssss#....',
+      '..##sss#.....',
+      '....###......',
+    ],
+    coats.puppy,
+  );
+  function face(state, level, pet) {
+    const coat = coats[pet];
     // Mirror the fur, but keep the eye highlights on the same side.
     const left = [
       '....###............',
@@ -449,31 +551,82 @@
       '.......###ccccccccc',
       '..........#########',
     ];
+    if (pet !== 'fox') left.splice(0, crowns[pet].length, ...crowns[pet]);
     const fur = left.map((row) => row + row.at(-1) + Array.from(row).reverse().join(''));
-    fur[3] = '..#hffffff##....##....#....##ffffffh#..';
-    fur[4] = '..#hffwwwfff####hh####h####fffwwwffh#..';
-    fur[5] = '..#hfwwwwwfffhhhhhhhhhhhhhhhfwwwwwfh#..';
+    if (pet === 'fox') {
+      fur[3] = '..#hffffff##....##....#....##ffffffh#..';
+      fur[4] = '..#hffwwwfff####hh####h####fffwwwffh#..';
+      fur[5] = '..#hfwwwwwfffhhhhhhhhhhhhhhhfwwwwwfh#..';
+    }
     const eye = sprite(['.###.', '#xx##', '#xx##', '#####', '###x#', '#bbb#', '.###.']);
     const shut = sprite(['#...#', '.###.']);
     const smiling = sprite(['.###.', '##.##', '#...#']);
     const blush = sprite(['.pppp.', 'pkpkpp', '.pppp.']);
     const p = art();
-    p.add(at(sprite(fur), -19, 0));
-    p.add(pair(sprite(['.hh.', 'hh..']), -12, 11));
+    if (pet === 'rabbit') p.add(pair(longEar, -16, -8));
+    p.add(at(sprite(fur, coat), -19, 0));
+    if (pet === 'puppy') {
+      p.add(pair(floppyEar, -23, 4));
+      p.add(
+        at(
+          sprite(
+            [
+              '...ssss...',
+              '..ssssss..',
+              '.ssssssss.',
+              'ssssssssss',
+              'ssssssssss',
+              'ssssssssss',
+              'ssssssssss',
+              '.ssssssss.',
+              '..ssssss..',
+              '...ssss...',
+            ],
+            coat,
+          ),
+          -14,
+          11,
+        ),
+      );
+      p.add(
+        at(
+          sprite([
+            '....wwwww....',
+            '....wwwww....',
+            '....wwwww....',
+            '....wwwww....',
+            '...wwwwwww...',
+            '..wwwwwwwww..',
+            '.wwwwwwwwwww.',
+            'wwwwwwwwwwwww',
+            'wwwwwwwwwwwww',
+          ]),
+          -6,
+          12,
+        ),
+      );
+    } else if (pet === 'cat') {
+      p.add(pair(sprite(['ss..', 'ssss', '.ss.'], coat), -17, 15));
+      p.add(at(sprite(['...w...', '..www..', '.wwwww.', 'wwwwwww']), -3, 17));
+    } else if (pet === 'fox') p.add(pair(sprite(['.hh.', 'hh..']), -12, 11));
     p.add(pair(blush, -15, 20));
     if (state === 'love' || state === 'sleep') p.add(pair(state === 'sleep' ? shut : smiling, -11, 17));
     else {
       p.add('<g class="look">' + at(eye, -11, 14) + at(eye, 7, 14) + '</g>');
       p.add('<g class="blink" opacity="0">' + pair(shut, -11, 17) + '</g>');
     }
-    p.add(at(sprite(['###', '.#.']), -1, 20));
-    p.add(
-      at(
-        sprite(state === 'eat' || state === 'love' ? ['#.#.#', '.###.', '.#r#.', '..#..'] : ['#.#.#', '.#.#.']),
-        -2,
-        22,
-      ),
-    );
+    if (pet === 'cat') p.add(pair(sprite(['###....', '...####', '.......', '..#####', '##.....']), -22, 19));
+    if (pet === 'rabbit') p.add(at(sprite(['ddd', '.d.']), -1, 20));
+    else if (pet === 'puppy') p.add(at(sprite(['.###.', '#x###', '.###.', '..#..']), -2, 18));
+    else p.add(at(sprite(['###', '.#.']), -1, 20));
+    const excited = state === 'eat' || state === 'love';
+    const mouth =
+      pet === 'puppy' && state !== 'sleep'
+        ? ['#..#..#', '.#####.', '.#ppp#.', '.#prp#.', '..###..']
+        : excited
+          ? ['#.#.#', '.###.', '.#r#.', '..#..']
+          : ['#.#.#', '.#.#.'];
+    p.add(at(sprite(mouth), -Math.floor(mouth[0].length / 2), 22));
     if (level >= 3) {
       p.add(
         at(
@@ -544,7 +697,82 @@
     '.......d.......',
   ]);
   const spark = sprite(['..w..', '..w..', 'wwyww', '..w..', '..w..']);
-  function bori(state, color, level) {
+  const tails = {
+    fox: tail,
+    cat: at(
+      sprite(
+        [
+          '.........####..',
+          '........#hhhh#.',
+          '.......#hhfffs#',
+          '.......#hffffs#',
+          '.......#ssssss#',
+          '.......#ssssss#',
+          '........#hfffs#',
+          '........#hfffs#',
+          '........#hfffs#',
+          '........#sssss#',
+          '.......#ssssss#',
+          '......#hhfffs#.',
+          '....##hhffffs#.',
+          '..##ssfffffs#..',
+          '##hhsssffss#...',
+          'ffffsssss##....',
+          'sssssss##......',
+          '#######........',
+        ],
+        coats.cat,
+      ),
+      0,
+      -1,
+    ),
+    rabbit: at(
+      sprite(
+        [
+          '....####....',
+          '..##hhhh##..',
+          '.#hhhhhhhf#.',
+          '.#hhffffhf#.',
+          '#hhfffffffc#',
+          '#hffffffffc#',
+          '#fffffffffc#',
+          '#ffffffffcs#',
+          '.#cfffffcs#.',
+          '.#ccccccss#.',
+          '..##ssss##..',
+          '....####....',
+        ],
+        coats.rabbit,
+      ),
+      0,
+      5,
+    ),
+    puppy: at(
+      sprite(
+        [
+          '......#####....',
+          '....##wwwww#...',
+          '...#wwwwwwww#..',
+          '..#wwwwwcccwf#.',
+          '..#wwc##wwfffs#',
+          '..#wc#..#hfffs#',
+          '...##...#hfffs#',
+          '.......#hhfffs#',
+          '......#hhffffs#',
+          '....##hhffffs#.',
+          '..##hhfffffss#.',
+          '##hhffffffss#..',
+          'ffffffffss##...',
+          'ssssssss##.....',
+          '########.......',
+        ],
+        coats.puppy,
+      ),
+      0,
+      2,
+    ),
+  };
+  function companion(state, color, level, pet) {
     const p = art(),
       colors = { ...ink, a: color };
     const nap = state === 'sleep',
@@ -564,7 +792,7 @@
           36,
         ),
       );
-      p.add(at(face(state, level), -7, 10, 1, 'breathe'));
+      p.add(at(face(state, level, pet), -7, 10, 1, 'breathe'));
       p.add(
         at(
           sprite(
@@ -604,22 +832,25 @@
       p.add(at(snooze, -21, 36));
       p.add(at(snooze, -3, 36));
     } else {
-      p.add(at(tail, 10, 23, 1, 'wag'));
-      const torso = sprite([
-        '.....###############.....',
-        '...##fffffffffffffff##...',
-        '..#ffffffwwwwwwwffffff#..',
-        '..#ffffwwwwwwwwwwwffff#..',
-        '.#ffffwwwwwwwwwwwwwffff#.',
-        '.#sfffwwwwwwwwwwwwwfffs#.',
-        '#ssfffwwwwwwwwwwwwwfffss#',
-        '#ssfffwwwwwwwwwwwwwfffss#',
-        '#sssffwwwwwwwwwwwwwffsss#',
-        '.#sssfwwwwwwwwwwwwwfsss#.',
-        '..##ssccwwwwwwwwwccss##..',
-        '....###ccccccccccc###....',
-        '.......###########.......',
-      ]);
+      p.add(at(tails[pet], 10, 23, 1, 'wag'));
+      const torso = sprite(
+        [
+          '.....###############.....',
+          '...##fffffffffffffff##...',
+          '..#ffffffwwwwwwwffffff#..',
+          '..#ffffwwwwwwwwwwwffff#..',
+          '.#ffffwwwwwwwwwwwwwffff#.',
+          '.#sfffwwwwwwwwwwwwwfffs#.',
+          '#ssfffwwwwwwwwwwwwwfffss#',
+          '#ssfffwwwwwwwwwwwwwfffss#',
+          '#sssffwwwwwwwwwwwwwffsss#',
+          '.#sssfwwwwwwwwwwwwwfsss#.',
+          '..##ssccwwwwwwwwwccss##..',
+          '....###ccccccccccc###....',
+          '.......###########.......',
+        ],
+        coats[pet],
+      );
       p.add(at(torso, -12, 28));
       p.add(
         at(
@@ -641,7 +872,7 @@
         ),
       );
       p.add(pair(foot, -12, 33));
-      p.add(at(face(state, level), 0, 0, 1, food ? 'bite' : 'breathe'));
+      p.add(at(face(state, level, pet), 0, 0, 1, food ? 'bite' : 'breathe'));
       if (food) p.add(at(at(fruit, -7, 27) + pair(paw, -11, 29), 0, 0, 1, 'snack'));
       else if (happy) p.add(pair(foot, -13, 26));
       else p.add(pair(paw, -8, 30));
@@ -778,7 +1009,10 @@
     const x = card ? 306 : 269,
       k = (card ? 2.35 : 2.6) * (level === 1 ? 0.88 : level === 2 ? 0.94 : 1);
     const y = Math.round(133 - 41 * k);
-    let art = fields.get(key) + picnic(x, night) + at(bori(state, color, level), night ? x + 4 : x - 4, y, k);
+    let art =
+      fields.get(key) +
+      picnic(x, night) +
+      at(companion(state, color, level, buddy(options.pet)), night ? x + 4 : x - 4, y, k);
     if (!night) {
       art += at(heart, x - 67, y + 8, 1.65, 'float');
       if (state === 'love')
@@ -1005,6 +1239,7 @@
     const settings = JSON.stringify({
       user: login(user),
       name: nickname(options.name),
+      pet: buddy(options.pet),
       color: tones[options.color] ? Number(options.color) : 0,
       lang: options.lang,
       season: options.season,
@@ -1028,11 +1263,19 @@ module.exports.lookup(config.user, AbortSignal.timeout(15000)).then(data => {
 `
     );
   }
-  const icon = () =>
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21 -2 43 33" shape-rendering="crispEdges">' +
-    face('play', 3) +
-    '</svg>';
+  const icon = (key) => {
+    const pet = buddy(key);
+    const box = pet === 'rabbit' ? '-23 -10 47 41' : pet === 'fox' ? '-21 -2 43 33' : '-24 -2 49 33';
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
+      box +
+      '" shape-rendering="crispEdges">' +
+      face('play', 3, pet) +
+      '</svg>'
+    );
+  };
   const api = {
+    buddies,
     profileSet,
     publicProfile,
     snapshot,
