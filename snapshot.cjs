@@ -13,7 +13,7 @@ function build(data, savedAt) {
     '\\u003c',
   );
   let html = read('index.html');
-  const font = fs.readFileSync(path.join(__dirname, 'Galmuri11-Bold.woff2')).toString('base64');
+  const font = fs.readFileSync(path.join(__dirname, 'Jua-Regular.ttf')).toString('base64');
   html = html
     .replaceAll(
       '"icon.svg"',
@@ -23,14 +23,14 @@ function build(data, savedAt) {
       '<link rel="stylesheet" href="style.css">',
       () =>
         '<style>' +
-        read('style.css').replace('url(Galmuri11-Bold.woff2)', 'url(data:font/woff2;base64,' + font + ')') +
+        read('style.css').replace('url(Jua-Regular.ttf)', 'url(data:font/ttf;base64,' + font + ')') +
         '</style>',
     )
     .replace(/<script defer src="(pet|zip|app)\.js"><\/script>/g, '');
   const source = ['window.savedPet = ' + snapshot + ';', read('pet.js'), read('zip.js'), read('app.js')].join(
     '\n',
   );
-  const licenses = read('LICENSE') + '\n' + read('OFL.txt');
+  const licenses = read('LICENSE') + '\n' + read('Jua-OFL.txt');
   return html.replace(
     '</body>',
     () =>

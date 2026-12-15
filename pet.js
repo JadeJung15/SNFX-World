@@ -71,421 +71,375 @@
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;')
       .replaceAll("'", '&apos;');
-  const ink = '482842';
+  // Original Bori artwork. Coordinates inside the face are relative to the nose bridge.
   const tones = ['f35879', '43baac', '9a79ee', '4186da'];
-  const rect = (x, y, w, h, c) =>
-    '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#' + c + '"/>';
-  const path = (d, c) => '<path fill="#' + c + '" d="' + d + '"/>';
-  const group = (content, x = 0, y = 0, cls = '', scale = 1) =>
-    '<g transform="translate(' +
-    x +
-    ' ' +
-    y +
-    ') scale(' +
-    scale +
-    ')">' +
-    (cls ? '<g class="' + cls + '">' + content + '</g>' : content) +
-    '</g>';
-  function sprite(rows, palette) {
-    const paths = {};
-    rows.forEach((row, y) => {
-      for (let x = 0, end; x < row.length; x = end) {
-        end = x + 1;
-        while (row[end] === row[x]) end++;
-        const color = palette[row[x]];
-        if (color) paths[color] = (paths[color] || '') + 'M' + x + ' ' + y + 'h' + (end - x) + 'v1H' + x + 'Z';
-      }
-    });
-    return Object.entries(paths)
-      .map(([c, d]) => path(d, c))
-      .join('');
+  const ink = '#693640',
+    cocoa = '#884336',
+    cream = '#fff9e9';
+  const rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#${c}"/>`;
+  const draw = (d, fill, line = 'none', width = 1) =>
+    `<path d="${d}" fill="${fill}" stroke="${line}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const oval = (x, y, rx, ry, fill, line = 'none', width = 1) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${line}" stroke-width="${width}"/>`;
+  const dot = (x, y, r, fill) => oval(x, y, r, r, fill);
+  const wrap = (content, transform = '', cls = '') =>
+    `<g transform="${transform}">${cls ? '<g class="' + cls + '">' + content + '</g>' : content}</g>`;
+  const at = (content, x = 0, y = 0, k = 1, angle = 0, cls = '') =>
+    wrap(content, `translate(${x} ${y}) rotate(${angle}) scale(${k})`, cls);
+  const both = (content) => content + wrap(content, 'scale(-1 1)');
+  const gradient = (id, colors, radial = false) => {
+    const kind = radial ? 'radialGradient' : 'linearGradient';
+    return (
+      '<' +
+      kind +
+      ' id="' +
+      id +
+      '" ' +
+      (radial ? '' : 'x2="0" y2="1"') +
+      '>' +
+      colors
+        .map((s, i) => '<stop offset="' + (100 * i) / (colors.length - 1) + '%" stop-color="' + s + '"/>')
+        .join('') +
+      '</' +
+      kind +
+      '>'
+    );
+  };
+  function paints() {
+    return (
+      gradient('coat', ['#ffd175', '#ffa24e', '#ff874e', '#f87844']) +
+      gradient('belly', ['#fffef3', '#fff4df', '#ffdbbe']) +
+      gradient('ear', ['#ff898d', '#ffc3bd', '#fff1d8']) +
+      gradient('pupil', ['#3b2030', '#512633', '#8d4030', '#dd8142']) +
+      gradient('berry', ['#ff95a0', '#ff5272', '#ee345b']) +
+      gradient('blush', ['#ff8993', '#ffac9f', '#ffdbc0'], true) +
+      gradient('dusk', ['#393678', '#9277ba', '#efb2c4'])
+    );
   }
-  const heart = sprite(['.dd..dd.', 'drrddrrd', 'dwrrrrrd', 'drrrrrrd', '.drrrrd.', '..drrd..', '...dd...'], {
-    d: 'ab3a5d',
-    r: 'ff6289',
-    w: 'fff7de',
-  });
-  const berry = sprite(
+  const shine = draw('M0 -4 Q.5 -.5 3.5 0Q.5 .45 0 4Q-.5 .5 -3.5 0Q-.5 -.5 0 -4Z', '#fffef1');
+  const smallHeart =
+    draw('M0 4C-11 -2 -3 -8 0 -3C3 -8 11 -2 0 4Z', '#ff6a8b', '#ce4665', 0.55) +
+    oval(-2.8, -2.1, 1, 0.65, '#ffe8e5');
+  const heart = at(smallHeart, 4, 3.5, 0.65);
+  function flower(light = '#fffcde', shadow = '#ffd4ba', center = '#ffb134') {
+    let petals = '';
+    for (let i = 0; i < 5; i++)
+      petals += at(draw('M0 0C-5 -2 -3 -7 0 -5.8C3 -7 5 -2 0 0', light, shadow, 0.38), 0, 0, 1, i * 72);
+    return petals + dot(0, 0, 2, center) + dot(-0.65, -0.7, 0.65, '#fff4ad');
+  }
+  const fruit =
+    draw(
+      'M-16 -4C-16 -14 -9 -16 0 -13C9 -16 16 -13 16 -4C16 5 6 16 0 16C-6 16 -16 5 -16 -4Z',
+      'url(#berry)',
+      '#a83246',
+      1.18,
+    ) +
+    draw('M-13 -5Q-12 -11 -8 -11', 'none', '#ffd4cb', 2.7) +
+    dot(-13.5, -0.5, 1, '#fff0db') +
     [
-      '....g.g...',
-      '..ggggggg.',
-      '..drggdrd.',
-      '.dwrgrrrrd',
-      'dwwrryrrrd',
-      'drryrrrrsd',
-      'drrrryrrsd',
-      '.drsrrysd.',
-      '..drsssd..',
-      '...dddd...',
-    ],
-    { d: ink, r: 'fc4d66', s: 'd63357', w: 'ffede1', g: '398961', y: 'fff69d' },
-  );
-  const star = path('M2 0h1v2h2v1H3v2H2V3H0V2h2Z', 'fff9b2');
+      [-9, -3],
+      [-5, 2],
+      [1, -3],
+      [8, -4],
+      [9, 2],
+      [3, 6],
+      [-3, 9],
+      [0.5, 12],
+      [-9, 5],
+      [11, -8],
+      [-5, -7],
+    ]
+      .map(([x, y]) => oval(x, y, 0.8, 1.18, '#fff59a'))
+      .join('') +
+    draw('M0 -14Q-2 -17 1 -18', 'none', '#55804b', 2.15) +
+    draw(
+      'M0 -14Q-9 -21 -12 -14L-6 -12Q-10 -11 -10 -7Q-4 -7 -1 -11Q0 -5 4 -6Q5 -10 3 -12Q9 -9 12 -11Q11 -15 5 -15Q8 -16 8 -18Q3 -18 0 -14Z',
+      '#8fcb69',
+      '#488149',
+      0.9,
+    ) +
+    draw('M-8 -14L-4 -14M-5 -10L-3 -12', 'none', '#d8ee86', 1.1);
+  const berry = at(fruit.replace('url(#berry)', '#ff5d75'), 5, 5.6, 0.26, -12);
+  function eye(state) {
+    if (state === 'sleep') return draw('M-5 -1Q0 4 5 -1M3 .5l1 1.2', 'none', ink, 1.8);
+    if (state === 'love') return draw('M-5 1Q-.5 -6 5 1', 'none', ink, 2.2);
+    return (
+      '<g class="blink">' +
+      oval(0, 0, 5.65, 6.85, 'url(#pupil)', '#4f2930', 1) +
+      oval(-0.5, 1, 3.7, 4.1, '#482332') +
+      oval(-1.75, -2.9, 2.2, 2.14, '#fffefa') +
+      dot(2.5, 0.25, 0.95, 'white') +
+      oval(0.7, 4.4, 1.65, 0.8, '#ffbf78') +
+      dot(-2.2, 3.4, 0.64, '#fff4cb') +
+      '</g>'
+    );
+  }
+  function face(state, level) {
+    const sleep = state === 'sleep',
+      happy = state === 'love';
+    const ear =
+      draw('M-38 -6Q-46 -24 -42 -44C-40 -55 -35 -55 -28 -50Q-16 -43 -10 -30Z', 'url(#coat)', cocoa, 1.65) +
+      draw('M-36 -15Q-43 -33 -37 -45Q-34 -47 -28 -41L-17 -28Z', 'url(#ear)', '#ce683f', 1.08) +
+      draw('M-37 -19L-37 -31L-33 -28L-31 -36L-27 -30L-23 -32L-21 -24Z', cream) +
+      draw('M-40 -42Q-39 -49 -36 -49', 'none', '#ffeaab', 1.5);
+    const shape =
+      'M-38 -14Q-34 -26 -15 -31Q-18 -35 -22 -34Q-15 -40 -5 -34Q-5 -37 -8 -40Q1 -40 5 -33Q10 -37 14 -36Q12 -34 11 -32Q31 -30 38 -14Q43 -6 43 2Q46 5 49 4Q48 9 44 11Q48 11 49 14Q46 17 41 18Q43 19 43 21Q30 32 0 32Q-30 32 -43 21Q-43 19 -41 18Q-46 17 -49 14Q-48 11 -44 11Q-48 9 -49 4Q-46 5 -43 2Q-43 -6 -38 -14Z';
+    const muzzle =
+      'M-47 7C-40 6 -32 5 -26 9C-18 14 -14 13 -8 10Q0 5 8 10C14 13 18 14 26 9C32 5 40 6 47 7L42 12L47 14L39 18L42 21Q27 31 0 31Q-27 31 -42 21L-39 18L-47 14L-42 12Z';
+    let head =
+      both(ear) +
+      draw(shape, 'url(#coat)', cocoa, 1.8) +
+      draw('M-32 -18Q-24 -28 -11 -29L-14 -33Q-9 -33 -4 -30L-3 -36L3 -29Q-19 -28 -32 -18', '#ffdc89') +
+      draw(muzzle, 'url(#belly)') +
+      draw(shape, 'none', cocoa, 1.75);
+    head += both(
+      oval(-28, 13.3, 8.6, 4.65, 'url(#blush)') +
+        draw('M-31 12l-1 2m4 -2 -1 2m4 -2 -1 2', 'none', '#f67483', 1.05) +
+        draw('M-24 -6Q-21 -8.8 -18 -8', 'none', '#fff2bf', 2.7) +
+        oval(-32, -2, 1.8, 1.2, '#ffc175') +
+        dot(-28, -3, 0.8, '#ffe5a2'),
+    );
+    for (const x of [-18, 18]) head += at(eye(state), x, sleep ? 7 : 5.5);
+    head +=
+      draw('M-3 10Q0 8.6 3 10Q3.5 11.4 0 13Q-3.5 11.4 -3 10Z', ink, ink, 0.55) +
+      oval(-1, 10.45, 0.8, 0.42, '#dc8b79');
+    if (happy || state === 'eat') {
+      head +=
+        draw('M-4 15Q-3 23 0 23Q3 23 4 15Z', '#753340', ink, 0.9) +
+        draw('M-2.7 20Q0 17 2.7 20Q0 25 -2.7 20', '#ff90a0');
+    }
+    head += draw('M-5 14Q-3.2 17 0 14Q3.2 17 5 14', 'none', ink, 1.22);
+    if (level >= 3) {
+      head += at(
+        draw('M-1 0Q-5 -9 4 -12Q7 -4 -1 0M3 0Q8 -8 15 -5Q12 1 3 0', '#88bf67', '#689750', 0.98) +
+          at(flower(level >= 5 ? '#ff9fbb' : '#fff6dc', '#bf6844', '#ffb329'), 0, 0, 1.5, 14) +
+          at(flower('#ffafb9', '#ce6763', '#fff0a3'), 8, 6, 0.76, 13),
+        28,
+        -22,
+        1,
+        -6,
+      );
+    }
+    return head;
+  }
   function fox(state, color, level) {
     const sleeping = state === 'sleep',
-      eating = state === 'eat',
-      happy = state === 'love';
-    const palette = {
-      d: ink,
-      o: 'ff9136',
-      l: 'ffba4d',
-      s: 'ea5c2c',
-      w: 'fff9dc',
-      c: 'ffdcad',
-      i: 'ff9196',
-      p: 'ff717e',
-      b: '943d3d',
-      y: 'ffd95a',
-    };
-    const tail = sprite(
-      [
-        '............ddd....',
-        '..........ddwwwd...',
-        '.........dwwwwwd...',
-        '........dwwwwwwd...',
-        '.......dwwwwwwwd...',
-        '......dwwwwwwwwd...',
-        '......dwowwwowwd...',
-        '.....dloooowooocd..',
-        '.....dloooooooood..',
-        '....dllooooooossd..',
-        '...dlloooooooossd..',
-        '..dlooooooooossd...',
-        '.dooooooooosssd....',
-        'doooooooosssdd.....',
-        'dssssssssddd.......',
-        '.dddddddd..........',
-      ],
-      palette,
-    );
-    let art = group(tail, 6, -17, 'tail');
-    const body = sprite(
-      [
-        '.....ddddddddddd.....',
-        '...ddooooooooooodd...',
-        '..doooooowwwooooood..',
-        '.dooooowwwwwwwoooood.',
-        '.doooodwwwwwwwdoooobd',
-        'dooooodwwwwwwwdoooosd',
-        'dooooodwwwwwwwdoooosd',
-        'dsoooobwwwwwwwboooosd',
-        'dsoooobwwwwwwwbooossd',
-        '.dbbbbdccwwwccdbbbbd.',
-        '.dbbbbdcccccccdbbbbd.',
-        '..ddddddddddddddddd..',
-        '..dwwwd.......dwwwd..',
-        '.dwwwwd.......dwwwwd.',
-        '.dddddd.......dddddd.',
-      ],
-      palette,
-    );
-    art += group(body, -10, -15);
-    const ear = sprite(
-      [
-        '..ddd......',
-        '.dllldd....',
-        '.dloolld...',
-        'dlooooold..',
-        'dlwwwooood.',
-        'dlwiwwoood.',
-        'dlwiiwwoood',
-        'dlwiiiwsood',
-        'dooiiisoooo',
-        'doosiisoooo',
-        'dossssooooo',
-        'doossoooooo',
-        'dosoooooooo',
-      ],
-      palette,
-    );
-    let face = group(ear, -15, -26) + '<g transform="translate(16 -26) scale(-1 1)">' + ear + '</g>';
-    const head = sprite(
-      [
-        '.........ddddddddddddd.........',
-        '.......doolllllllllllood.......',
-        '....doooooooooooooooooooood....',
-        '...doooooooooooooooooooooood...',
-        '...dooooooollooolloooooooood...',
-        '..dooooooollllooolloooooooood..',
-        '..doooooooooooooooooooooooood..',
-        '.doooooooooooooooooooooooooood.',
-        '.doooooooooooooooooooooooooood.',
-        '.doooooooooooooooooooooooooood.',
-        'dwwooooooooooooooooooooooooowwd',
-        'dwwwwooooooooooooooooooooowwwwd',
-        'dwwwwwwwoooooowowoooooowwwwwwwd',
-        '.dwwwwwwwwowwwwwwwwwowwwwwwwwd.',
-        '..dwwwwwwwwwwwwwwwwwwwwwwwwwd..',
-        '...ddwwwwwwwwwwwwwwwwwwwwwdd...',
-        '.....ddcwwwwwwwwwwwwwwwcdd.....',
-        '.......dddcccccccccccddd.......',
-        '..........ddddddddddd..........',
-      ],
-      palette,
-    );
-    // Let both ear bases blend into the cheeks.
-    face += group(head, -15, -19);
-    face += path('M-14 -16h5v4h-5zM10 -16h5v4h-5z', palette.o);
-    let eyes = '';
-    for (const x of [-9, 7]) {
-      const closed = path('M0 0h1v1h3v-1h1v2H0Z', ink);
-      const smile = path('M1 0h3v1h1v2H4V2H1v1H0V1h1Z', ink);
-      const open =
-        path('M1 0h2v1h1v4H3v1H1V5H0V1h1Z', ink) + rect(1, 1, 2, 2, 'ffffff') + rect(2, 4, 1, 1, 'ad5759');
-      eyes += group(
-        sleeping ? closed : happy ? smile : '<g class="blink">' + open + '</g>',
-        x - 1,
-        sleeping || happy ? -11 : -14,
-      );
-      face += rect(x - 2, -8, 5, 2, palette.i) + rect(x - 1, -8, 1, 1, 'ffcdc0');
-    }
-    face += eyes + path('M-1 -9h3v1H1v1H0v-1h-1Z', ink);
-    face +=
-      happy || eating
-        ? path('M-2 -7h5v2H2v1h-3v-1h-1Z', ink) + rect(-1, -6, 3, 1, 'ff8492')
-        : path('M0 -7h1v1h2v-1h1v1H3v1H1v-1H0v1h-2v-1h-1v-1h1v1h2Z', ink);
-    if (level >= 3) {
-      const flower = sprite(['..ddd..', '.dwwwd.', 'dwwwwwd', 'dwwywwd', 'dwwwwwd', '.dwwwd.', '..ddd..'], {
-        d: ink,
-        w: level >= 5 ? 'ffa4d0' : 'fffbe5',
-        y: 'ffae33',
-      });
-      face += group(flower, 8, -20);
-    }
-    const scarf =
-      path('M-9 -13h19v5H7v4H4v-4H-9Z', ink) +
-      rect(-8, -12, 17, 3, color) +
-      rect(-6, -12, 5, 1, 'ffded9') +
-      rect(5, -9, 2, 4, color) +
-      rect(-1, -10, 3, 3, ink) +
-      rect(-1, -10, 2, 2, 'ffd04c');
+      happy = state === 'love',
+      eating = state === 'eat';
+    const tail =
+      draw(
+        'M13 53C21 29 39 42 43 16Q43 13 46 18Q51 15 51 1C75 15 74 40 58 53Q38 67 13 53Z',
+        'url(#coat)',
+        cocoa,
+        1.9,
+      ) +
+      draw('M44 18L47 20Q52 17 52 3Q69 16 67 33L61 30L61 35L53 28L50 33L46 27L40 29Z', 'url(#belly)') +
+      draw('M51 1C75 15 74 40 58 53Q38 67 13 53', 'none', cocoa, 1.9) +
+      draw('M40 54Q50 53 57 46', 'none', '#ffb361', 3.4);
+    const foot =
+      oval(0, 0, 9.3, 10.2, 'url(#belly)', cocoa, 1.5) +
+      oval(0, 2.4, 4.25, 3.3, '#ff9b99') +
+      dot(-4, -1.9, 1.65, '#ffaba1') +
+      dot(0, -3.7, 1.8, '#ffaba1') +
+      dot(4, -1.9, 1.65, '#ffaba1');
     if (sleeping) {
-      art += path('M-20 -6h2v-3h34v2h3v6h-2v2h-36v-2h-1Z', ink) + rect(-19, -6, 37, 5, 'fff3dc');
-      art += group(face, -9, -1, 'breath');
-      art +=
-        path('M4 -15h11v1h3v2h3v3h2v3h1v5h-2v2H-2v-4h3v-5h3Z', ink) +
-        path('M5 -14h10v1h2v2h3v3h2v3h1v3h-2v2H-1v-2h3v-5h3Z', color) +
-        path('M5 -14h3v7H5v5H3v2h-4v-2h3v-5h3Z', 'fff5da') +
-        group(star, 9, -10) +
-        group(star, 15, -6);
-      art += group(path('M0 0h5v1H4v1H3v1H2v1h3v1H0V4h1V3h1V2h1V1H0Z', 'fff3cc'), 17, -24, 'float');
-      art += group(path('M0 0h5v1H4v1H3v1H2v1h3v1H0V4h1V3h1V2h1V1H0Z', 'fff3cc'), 22, -31, 'float', 1.4);
+      let z = draw('M-3 -3H3L-3 3H3', 'none', '#fff4ae', 1.75);
+      return (
+        oval(-17, 50, 50, 11, '#e4cffa', '#9d7caa', 1.3) +
+        draw('M-14 55Q-19 4 29 1C54 -1 66 20 66 45Q63 59 23 60Z', '#' + color, '#653f68', 1.8) +
+        draw('M7 13Q45 -6 59 31Q51 24 44 31Q30 17 7 24Z', '#ffffff42') +
+        at(face('sleep', level), -16, 24, 0.98, -6, 'breath') +
+        draw('M11 57Q30 36 22 8Q27 2 33 5Q43 30 25 59Z', '#fff6dd', '#976578', 1.1) +
+        at(shine, 47, 24, 1.6) +
+        at(shine, 52, 39, 1.1) +
+        at(shine, 37, 46, 0.92) +
+        [-34, 13]
+          .map((x) =>
+            at(oval(0, 0, 7, 4.6, cream, cocoa, 1.3) + draw('M-2 1v3M2 1v3', 'none', '#e39671', 0.9), x, 56),
+          )
+          .join('') +
+        at(z, 23, -9, 0.78, -9, 'float') +
+        at(z, 34, -16, 1.15, 8, 'float late') +
+        at(z, 48, -24, 1.5, 10, 'float later')
+      );
+    }
+    let art =
+      at(tail, 12, -1, 0.96, 0, 'tail') +
+      oval(0, 38, 29, 23, 'url(#coat)', cocoa, 1.8) +
+      oval(0, 43, 19, 16, 'url(#belly)') +
+      draw('M12 34Q23 32 33 47L28 56Q15 51 12 34Z', '#' + color, cocoa, 1.25) +
+      draw('M26 50l4 -5', 'none', '#ffffffb0', 2.8) +
+      oval(0, 30, 28, 8.8, '#' + color, cocoa, 1.6) +
+      draw('M-22 32Q0 38 23 31', 'none', '#ffffff77', 1.8) +
+      both(at(foot, -21.5, 52, 0.99, -28)) +
+      at(face(state, level), 0, 0, 1, happy ? -7 : -2, eating ? 'bite' : 'breath');
+    if (eating) {
+      const paws = both(
+        at(
+          oval(0, 0, 6.4, 7.9, 'url(#belly)', cocoa, 1.35) +
+            draw('M0 -4l1 -2M3 -2l1 -2', 'none', '#e6926c', 1.05),
+          -15,
+          40,
+          1,
+          25,
+        ),
+      );
+      art += at(at(fruit, 0, 39, 1.04, -39) + paws, 0, 0, 1, 0, 'snack');
     } else {
-      art += scarf + group(face, 0, -12, eating ? 'bite' : 'breath');
-      if (eating) {
-        art += group(
-          group(berry, -5, -16) +
-            group(
-              sprite(['.ddd.......ddd.', 'dwwwd.....dwwwd', 'dwwwd.....dwwwd', '.ddd.......ddd.'], palette),
-              -7,
-              -12,
-            ),
-          0,
-          0,
-          'snack',
-        );
-      }
-      if (happy) art += group(heart, 16, -36, 'float') + group(heart, -24, -29, 'sparkle', 0.8);
-      if (level >= 5) art += group(star, -21, -20, 'sparkle');
+      art += both(at(foot, happy ? -22 : -11, happy ? 32 : 40, 0.69, happy ? -25 : 18));
+      art += at(smallHeart, 0, 38, 1.1);
     }
     return art;
   }
-
-  // A deterministic meadow means updating the same pet produces an identical file.
   function meadow(night) {
-    let seed = 732;
-    const rand = (n) => {
-      seed = (seed * 16807) % 2147483647;
-      return seed % n;
-    };
-    const t = night
-      ? [
-          '34346f',
-          '655291',
-          'c78ab2',
-          '9392cc',
-          '5f64a1',
-          '474385',
-          '353f72',
-          '27607a',
-          '387a82',
-          '58a799',
-          '537d96',
-          '928abb',
-          '7896cb',
-          'adacce',
-        ]
-      : [
-          '6fcaf4',
-          'a3e5fa',
-          'fff5cb',
-          'fffceb',
-          'acdcd8',
-          '81c1af',
-          '499b85',
-          '66b965',
-          '96d761',
-          'c2e874',
-          '73c7e1',
-          'c5f9fa',
-          'fbe6e5',
-          'ffffff',
-        ];
-    let g =
-      '<defs><linearGradient id="sky" x2="0" y2="1">' +
-      [0, 1, 2].map((i) => '<stop offset="' + i * 50 + '%" stop-color="#' + t[i] + '"/>').join('') +
-      '</linearGradient></defs>' +
-      '<rect width="240" height="94" fill="url(#sky)"/>';
-    const blob = (x, y, w, h, c) =>
-      path(
-        'M' +
-          (x + 4) +
-          ' ' +
-          y +
-          'h' +
-          (w - 8) +
-          'v2h3v3h1v' +
-          (h - 10) +
-          'h-1v3h-3v2H' +
-          (x + 4) +
-          'v-2h-3v-3h-1v-' +
-          (h - 10) +
-          'h1v-3h3Z',
-        c,
-      );
+    const sky = ['#9edffc', '#e4f9f8', '#fff5d9'];
+    const trees = night
+      ? ['#805e9f', '#af74af', '#cb8bbc', '#efadd4']
+      : ['#f28baa', '#ffaabe', '#ffc4d2', '#ffdfdf'];
+    const grass = night ? ['#6d83a3', '#405c85', '#3c486e'] : ['#c4e997', '#a4d988', '#71bc83'];
+    const white = night ? '#ffeeba' : '#fffdfa';
+    let out =
+      '<defs>' +
+      paints() +
+      gradient('sky', sky) +
+      gradient('lawn', grass) +
+      '<pattern id="check" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(-17)"><rect width="9" height="9" fill="#fff6e7"/><path d="M0 0h4.5v9H0ZM0 0h9v4.5H0Z" fill="#ff769e" fill-opacity=".37" fill-rule="evenodd"/><path d="M0 0h4.5v4.5H0Z" fill="#ff97ac"/></pattern></defs>' +
+      '<rect width="240" height="150" fill="url(#' +
+      (night ? 'dusk' : 'sky') +
+      ')"/>';
+    let random = 99;
+    const rand = (n) => ((random = (random * 16807) % 2147483647) / 2147483647) * n;
+    const cloud = draw(
+      'M0 0C-8 0 -6 -8 1 -8Q4 -17 14 -12C25 -34 43 -21 41 -12Q50 -16 53 -8C66 -11 66 1 57 0Z',
+      '#ffffffce',
+    );
     if (night) {
-      for (let i = 0; i < 45; i++) g += rect(rand(240), rand(75), 1, 1, 'fff6c7');
-      g += group(star, 72, 16, 'sparkle') + group(star, 154, 43, 'sparkle');
+      out += draw('M166 15A13 13 0 1 0 181 32Q162 33 166 15Z', '#ffefaa');
+      for (let i = 0; i < 46; i++) out += dot(rand(240), rand(70), rand(0.56) + 0.18, white);
+    } else {
+      out +=
+        at(cloud, 29, 45, 0.85, 0, 'drift') +
+        at(cloud, 143, 25, 0.53, 0, 'drift') +
+        at(cloud, 160, 57, 1.06, 0, 'drift');
     }
-    g += blob(164, 13, 22, 22, night ? 'fff4bc' : 'fff3a1');
-    if (night) g += blob(161, 11, 18, 19, t[0]);
-    const cloud = path('M0 12h4V9h4V6h7V3h3V1h10v2h4v6h7v2h4v3H0Z', t[3]) + rect(6, 15, 27, 1, t[3]);
-    for (const [x, y, k] of [
-      [24, 24, 1.3],
-      [68, 9, 0.52],
-      [142, 27, 0.66],
-      [180, 27, 1.26],
-      [51, 50, 0.65],
-      [194, 13, 0.45],
-    ])
-      g += group(cloud, x, y, 'drift', k);
-    for (let layer = 0; layer < 2; layer++) {
-      for (let x = 0; x < 240; x += 3) {
-        const y =
-          Math.round(
-            64 + layer * 11 + Math.sin(x / 16 + layer * 3) * 5 + Math.sin(x / 9) * 3 - 8 * Math.cos(x / 42),
-          ) + rand(2);
-        g += rect(x, y, 3, 95 - y, t[4 + layer]);
-      }
+    out +=
+      draw('M0 60Q32 47 83 74Q119 90 155 63Q197 40 240 64V114H0Z', night ? '#786799' : '#a8d9ba') +
+      draw('M0 58Q48 90 93 77Q141 68 170 78Q203 93 240 60V116H0Z', night ? '#66669c' : '#83c8a0');
+    for (let i = 0; i < 30; i++) out += dot(i * 9, 84 + rand(4), rand(6) + 7, night ? '#595789' : '#72b590');
+    out += draw('M0 84Q45 90 110 86Q175 82 240 87V120H0Z', night ? '#9a9ad1' : '#a0e1eb');
+    for (let i = 0; i < 26; i++) {
+      const x = rand(235),
+        y = 88 + rand(10);
+      out += draw('M' + x + ' ' + y + 'h' + (1 + rand(9)), 'none', '#fffaf280', 0.7);
     }
-    for (let x = 0; x < 240; x += 6) g += blob(x - 2, 76 + rand(6), 13 + rand(7), 14, t[6]);
-    g += rect(0, 86, 240, 13, t[10]) + rect(0, 86, 240, 1, t[11]);
-    for (let i = 0; i < 30; i++) g += rect(rand(240), 87 + rand(10), rand(10) + 3, 1, i % 4 ? t[11] : t[5]);
-    g += rect(0, 97, 240, 55, t[8]) + rect(0, 98, 240, 5, t[9]) + rect(0, 139, 240, 13, t[7]);
-    for (let i = 0; i < 180; i++) {
-      const x = rand(240),
-        y = rand(52) + 98;
-      g += rect(x, y, 2 + rand(6), 1, [t[9], t[7], t[8]][rand(3)]);
-      if (i % 5 === 0) g += rect(x + 1, y - 1, 1, 2, t[7]);
-    }
-    const fence = night ? ['523653', '935875', 'bd7790'] : ['a45742', 'e49b60', 'ffda91'];
-    for (let x of [-11, 166]) {
-      for (let y of [88, 95])
-        g += rect(x, y, 85, 4, fence[0]) + rect(x, y, 85, 2, fence[2]) + rect(x, y + 1, 85, 2, fence[1]);
-      for (let i = 0; i < 5; i++) {
-        const a = x + i * 19;
-        g +=
-          rect(a, 84, 6, 20, fence[0]) +
-          rect(a + 1, 82, 4, 2, fence[0]) +
-          rect(a + 1, 84, 4, 18, fence[1]) +
-          rect(a + 2, 83, 2, 1, fence[2]) +
-          rect(a + 1, 84, 1, 16, fence[2]) +
-          rect(a + 3, 89, 1, 1, fence[0]);
-      }
-    }
-    const bush = (x, y) => {
-      let b = '';
-      for (let i = 0; i < 6; i++) b += blob(x + i * 6, y + rand(5), 13, 14, t[6]);
-      for (let i = 0; i < 12; i++) b += rect(x + rand(38), y + rand(7) + 5, 2, 2, i % 3 ? t[7] : t[9]);
-      return b;
-    };
-    g += bush(0, 91) + bush(31, 96) + bush(176, 95) + bush(207, 89);
-    for (const flip of [false, true]) {
+    out += draw('M0 90Q61 101 106 98T240 91V150H0Z', 'url(#lawn)');
+    for (const side of [1, -1]) {
       let tree =
-        path('M0 38h15v36h2V63h4v-5h6v-7h7v10h-5v5h-4v6h-5v8h-3v20h6v4H0Z', night ? '473754' : '904655') +
-        path('M3 49h8v29h-1v11h3v10h4v4H1Z', night ? '734867' : 'bb6656');
-      const pink = night
-        ? ['594074', '834f85', 'a36899', 'd082aa', 'e8adbc']
-        : ['bf5370', 'ee7790', 'ff91a3', 'ffb9ba', 'ffdad0'];
-      for (let band = 0; band < 4; band++) {
-        for (let x = -10; x < 64; x += 9) {
-          const y = Math.round(53 - x * 0.76 + Math.sin(x / 4) * 2) + rand(6) - band * 10;
-          tree += blob(x, y, 23, 19, pink[band]) + blob(x + 3, y - 2, 13, 16, pink[band + 1]);
-          for (let j = 0; j < 7; j++)
-            tree += rect(x + rand(16), y + 6 + rand(9), rand(3) + 1, rand(2) + 1, pink[band + 1]);
+        draw('M0 23H13C5 36 53 17 55 9Q55 35 21 39Q12 75 35 99L0 105Z', night ? '#664e75' : '#b66b59') +
+        draw('M6 29Q9 69 20 91', 'none', night ? '#936784' : '#dd8c69', 6);
+      for (let j = 0; j < 4; j++) {
+        for (let i = 0; i < 10; i++) {
+          const x = i * 8 + rand(5) - 6;
+          const y = 55 - 1.02 * x + rand(7) - j * 9;
+          tree += dot(x, y, 12 + rand(8), trees[j]);
+          if (j > 0) tree += dot(x + 6, y + 10, rand(3) + 1, trees[Math.min(3, j + 1)]);
         }
       }
-      tree += path('M0 0h49v6H32v8H18v7H0Z', pink[3]);
-      for (let j = 0; j < 34; j++) tree += rect(rand(38), rand(18), 3, 2, pink[4]);
-      g += flip ? '<g transform="translate(240 0) scale(-1 1)">' + tree + '</g>' : tree;
+      for (let i = 0; i < 15; i++) {
+        const x = rand(57),
+          y = rand(60 - x);
+        tree += at(flower('#ffebef', '#ffb4c2', '#ff9f9b'), x, y, 0.28 + rand(0.35), rand(45));
+      }
+      for (let i = 0; i < 10; i++) tree += dot(i * 5, 94 + rand(8), rand(5) + 6, night ? '#455b7f' : '#77c58d');
+      for (let i = 0; i < 12; i++)
+        tree += at(
+          flower(i % 3 ? '#fffadb' : '#ffc2d0', '#ffffff55', '#ffbc4e'),
+          rand(48),
+          94 + rand(12),
+          rand(0.3) + 0.24,
+        );
+      out += wrap(tree, side === 1 ? '' : 'translate(240 0) scale(-1 1)');
     }
-    for (let i = 0; i < 32; i++) {
-      const x = rand(234),
-        y = 104 + rand(43);
-      if (x > 74 && x < 176 && y < 135) continue;
-      const c = [t[13], 'ff9ba7', 'ffda5e', t[12]][rand(4)];
-      g += group(
-        sprite(['..w..', '.www.', 'wwyww', '.www.', '..w.g', '.ggg.', '..g..'], { g: t[6], w: c, y: 'ffad32' }),
+    for (let i = 0; i < 120; i++) {
+      out += oval(rand(240), 100 + rand(48), rand(1.9) + 0.7, 0.55, i % 2 ? '#fffbd96b' : '#45845335');
+    }
+    out +=
+      oval(121, 122, 82, 14, night ? '#26325960' : '#60874640') +
+      draw(
+        'M66 107Q115 104 171 107Q175 107 177 110L200 132Q203 136 194 136Q117 141 47 136Q38 136 45 131Z',
+        night ? '#bc9ad7' : 'url(#check)',
+        night ? '#ffd3ee' : '#fff5d9',
+        1.1,
+      );
+    if (night) for (let x = 62; x < 196; x += 8) out += dot(x, 132 + Math.cos(x) * 1.4, 0.8, '#efd4ff');
+    for (let i = 0; i < 20; i++) {
+      const x = i % 2 ? rand(39) : 240 - rand(39);
+      out += at(
+        flower(i % 4 ? '#fff7dd' : '#ffa6b7', '#f4c689', '#ffbb42'),
         x,
-        y,
-        '',
-        i % 4 ? 1 : 1.5,
+        108 + rand(33),
+        0.33 + rand(0.45),
+        rand(42),
       );
     }
-    g += bush(-4, 133) + bush(210, 133);
-    const cap = sprite(
-      [
-        '...rrr...',
-        '..rwwrr..',
-        '.rrwwrrr.',
-        'rrrwwwrwr',
-        'rwwrrrrrr',
-        'sssssssss',
-        '..wccw...',
-        '..wwww...',
-        '..cccc...',
-      ],
-      { r: 'f45360', s: 'b33c54', w: 'fff4cc', c: 'f7be8b' },
-    );
-    g += group(cap, 35, 130, '', 1.5) + group(cap, 47, 134) + group(cap, 200, 128, '', 1.3);
-    for (let i = 0; i < 12; i++)
-      g += group(
-        path('M0 1h2V0h1v2H1v1H0Z', night ? 'e9bcde' : 'ff9fad'),
-        rand(232),
-        rand(120),
+    for (const x of [0, 240]) {
+      out += dot(x, 151, 21, grass[2]) + dot(x + (x ? -20 : 20), 156, 16, grass[1]);
+      for (let k = 0; k < 5; k++) {
+        out += at(
+          flower(k % 2 ? '#ffb2c5' : '#fff7e0', '#fbaaba', '#ffa227'),
+          x + (x ? -1 : 1) * rand(35),
+          137 + rand(14),
+          0.46 + rand(0.7),
+          rand(90),
+        );
+      }
+    }
+    for (let i = 0; i < 19; i++) {
+      const x = i % 2 ? rand(73) : 168 + rand(72);
+      out += at(
+        draw('M0 -2Q4 0 0 2Q-3 2 -1.5 -1L-.6 -.5Z', night ? '#e2bbee' : '#ff9eba'),
+        x,
+        17 + rand(117),
+        0.6 + rand(0.6),
+        rand(150),
         'petal p' + (i % 4),
       );
-    return g;
+    }
+    for (const [x, y, s] of [
+      [58, 53, 1.1],
+      [61, 59, 0.46],
+      [174, 63, 0.78],
+      [177, 57, 0.48],
+      [53, 86, 0.68],
+      [83, 16, 0.48],
+      [131, 15, 0.69],
+      [190, 85, 0.7],
+      [152, 38, 0.7],
+    ])
+      out += at(shine, x, y, s, 0, 'twinkle');
+    return out;
   }
   const motion = `<style>
-    @media (prefers-reduced-motion:no-preference) {
-      .breath,.bite,.snack,.tail,.float,.petal,.drift,.sparkle,.blink{animation:hop 2.6s steps(2) infinite}
-      .tail{animation-name:wag;transform-origin:2px 13px;animation-duration:1.6s}
-      .blink{animation:blink 5s steps(1) infinite;transform-origin:2px 3px}
-      .snack{animation:snack 1.7s steps(4) infinite}.bite{animation:bite 1.7s steps(3) infinite}
-      .petal{animation:petal 9s steps(36) infinite}.p1{animation-delay:-2s}.p2{animation-delay:-4s}.p3{animation-delay:-7s}
-      .float{animation:rise 2s steps(9) infinite}.sparkle{animation:shine 1.5s steps(3) infinite}
-      .drift{animation:drift 21s linear infinite alternate}
-    }
-    @keyframes hop{50%{transform:translateY(-1px)}}
-    @keyframes wag{50%{transform:rotate(-9deg)}}
-    @keyframes blink{93%,97%{transform:scaleY(1)}94%{transform:scaleY(.25)}}
-    @keyframes snack{25%,50%{transform:translateY(-4px)}}
-    @keyframes bite{25%,46%{transform:translateY(1px)}35%{transform:translateY(2px)}}
-    @keyframes petal{0%{opacity:0;transform:translate(0,-18px)}20%,78%{opacity:1}100%{opacity:0;transform:translate(-16px,26px)}}
-    @keyframes rise{0%{opacity:0}25%,65%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
-    @keyframes shine{50%{opacity:.26}}
-    @keyframes drift{to{transform:translateX(10px)}}
+  @media (prefers-reduced-motion:no-preference){
+    .breath{animation:breathe 3.2s ease-in-out infinite}
+    .tail{transform-origin:19px 46px;animation:wag 2.9s ease-in-out infinite}
+    .blink{animation:blink 5.4s ease-in-out infinite}
+    .snack{animation:nibble 3.3s ease-in-out infinite}
+    .bite{animation:chew 3.3s ease-in-out infinite}
+    .twinkle{animation:glow 2.6s ease-in-out infinite}
+    .petal{animation:fall 9s ease-in-out infinite}.p1{animation-delay:-2s}.p2{animation-delay:-4s}.p3{animation-delay:-7s}
+    .float{animation:rise 3.2s ease-in-out infinite}.late{animation-delay:-1s}.later{animation-delay:-2s}
+    .drift{animation:drift 18s ease-in-out infinite alternate}
+  }
+  @keyframes breathe{50%{transform:translateY(1.55px) rotate(1.5deg)}}
+  @keyframes wag{50%{transform:rotate(-7deg)}}
+  @keyframes blink{0%,31%,35%,94%,98%,100%{transform:scaleY(1)}33%,96%{transform:scaleY(.08)}}
+  @keyframes nibble{28%,54%{transform:translateY(-3.4px)}40%{transform:translateY(-1.7px)}}
+  @keyframes chew{28%,54%{transform:translateY(2.1px) rotate(1.8deg)}40%{transform:translateY(0)}}
+  @keyframes fall{0%{opacity:0;transform:translate(-8px,-12px)}22%,75%{opacity:.95}100%{opacity:0;transform:translate(12px,24px) rotate(120deg)}}
+  @keyframes rise{50%{transform:translateY(-3.8px) rotate(5deg)}}
+  @keyframes glow{50%{opacity:.4;transform:scale(.68)}}
+  @keyframes drift{to{transform:translateX(7px)}}
   </style>`;
   const fields = new Map();
   const words = {
@@ -502,20 +456,20 @@
     const night = state === 'sleep';
     if (!fields.has(night)) fields.set(night, meadow(night));
     const desc = name + ' · Lv.' + level + ' · ' + label + ' · ' + data.total + ' ' + dictionary[4];
-    let art = fields.get(night) + path('M89 120h6v-2h48v2h9v4h-6v2H94v-2h-5Z', night ? '30586d' : '65b85e');
-    art += group(
-      fox(state, color, level),
-      night ? 119 : 116,
-      122,
-      '',
-      level === 1 ? 1.45 : level === 2 ? 1.55 : 1.65,
-    );
-    if (!night) art += group(heart, 112, level === 1 ? 51 : 45, 'float', 1.25);
+    const k = level === 1 ? 0.75 : level === 2 ? 0.81 : 0.865;
+    let art = fields.get(night) + oval(121, 125, night ? 55 : 43, 6.5, night ? '#56418263' : '#bd4d5252');
+    art += at(fox(state, color, level), night ? 122 : 115, 127 - 60 * k, k);
+    if (!night) {
+      art += at(smallHeart, 161, 44, state === 'love' ? 1.6 : 1.05, 15, 'float');
+      if (state === 'love')
+        art +=
+          at(smallHeart, 65, 57, 1.45, -14, 'float late') + at(smallHeart, 171, 34, 0.92, 22, 'float later');
+    }
     const height = card ? 182 : 150;
     if (card) {
       art +=
-        '<g font-family="Verdana, sans-serif" font-size="7" fill="#482842">' +
-        rect(0, 150, 240, 32, 'fff8e9') +
+        '<g font-family="Trebuchet MS, Verdana, sans-serif" font-size="7" fill="#482842">' +
+        rect(0, 150, 240, 32, 'fff9f5') +
         '<text x="9" y="163" font-weight="bold">' +
         name +
         ' · Lv.' +
@@ -528,8 +482,12 @@
         ' ' +
         dictionary[4] +
         '</text>' +
-        rect(9, 170, 111, 5, 'ebdacc') +
-        rect(9, 170, (111 * earned) / need, 5, color) +
+        '<rect x="9" y="170" width="111" height="5" rx="2.5" fill="#efdbd7"/>' +
+        '<rect x="9" y="170" width="' +
+        (111 * earned) / need +
+        '" height="5" rx="2.5" fill="#' +
+        color +
+        '"/>' +
         '</g>';
     }
     return (
@@ -543,7 +501,7 @@
       desc +
       '</title>' +
       motion +
-      '<g shape-rendering="crispEdges">' +
+      '<g shape-rendering="geometricPrecision">' +
       art +
       '</g></svg>'
     );
@@ -577,7 +535,13 @@ module.exports.lookup(config.user, AbortSignal.timeout(15000)).then(data => {
 `
     );
   }
-  const api = { updater, lookup, login, nickname, progress, mood, tones, scene, card, berry, heart };
+  const icon = () =>
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-53 -55 106 92"><defs>' +
+    paints() +
+    '</defs>' +
+    face('play', 3) +
+    '</svg>';
+  const api = { icon, updater, lookup, login, nickname, progress, mood, tones, scene, card, berry, heart };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Pet = api;
 })(globalThis);

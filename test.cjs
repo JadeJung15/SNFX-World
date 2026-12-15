@@ -147,7 +147,7 @@ test('portable copy includes local assets and only the necessary public stats', 
   const build = require('./snapshot.cjs');
   const html = build({ ...data, privateField: 'never-render-this' }, time);
   assert.match(html, /window.savedPet = \{"user":"JadeJung15","total":19/);
-  assert.match(html, /data:font\/woff2;base64,/);
+  assert.match(html, /data:font\/ttf;base64,/);
   assert.doesNotMatch(html, /never-render-this|<script[^>]+src=|href="style.css"|src="icon.svg"/);
   assert.throws(() => build({ ...data, user: 'bad name' }, time));
 });
@@ -156,8 +156,22 @@ test('retry a partial search once and never save the partial total', async () =>
   const result = await pet.lookup(data.user, null, async () => {
     calls++;
     if (calls === 1) return response({ incomplete_results: true, total_count: 2, items: [] });
-    return response({ total_count: 19, items: [{ commit: { author: { date: new Date(time).toISOString() } } }] });
+    return response({
+      total_count: 19,
+      items: [{ commit: { author: { date: new Date(time).toISOString() } } }],
+    });
   });
   assert.equal(calls, 2);
   assert.deepEqual(result, data);
+});
+test('illustrated poses and the app icon stay in sync with the card renderer', () => {
+  assert.equal(fs.readFileSync(__dirname + '/icon.svg', 'utf8'), pet.icon());
+  const scenes = ['eat', 'play', 'love', 'sleep'].map((pose) => pet.scene(data, opts, pose));
+  assert.equal(new Set(scenes).size, 4);
+  for (const scene of scenes) {
+    const ids = [...scene.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(ids.length, new Set(ids).size);
+    for (const ref of scene.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(ref[1]));
+    assert.doesNotMatch(scene, /NaN|undefined|<script|<image |foreignObject|href=/);
+  }
 });

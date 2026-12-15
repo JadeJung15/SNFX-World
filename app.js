@@ -2,8 +2,8 @@
 const $ = (id) => document.getElementById(id);
 const labels = {
   ko: {
-    title: '나의 커밋 여우',
-    intro: '커밋을 먹고 자라는 작은 여우를 GitHub 프로필에 데려가세요.',
+    title: '우리 집 꼬마 여우',
+    intro: '커밋 하나에 딸기 한 알! 나만의 여우를 GitHub 프로필에 데려가세요.',
     guide: '키우는 법',
     place: '벚꽃 초원',
     night: '달빛 초원',
@@ -56,7 +56,7 @@ const labels = {
     },
   },
   en: {
-    title: 'My commit fox',
+    title: 'My little fox',
     intro: 'Grow a little fox with your commits and give it a home in your GitHub README.',
     guide: 'How to play',
     place: 'Blossom meadow',
@@ -110,7 +110,7 @@ const labels = {
     },
   },
   ja: {
-    title: 'わたしのコミット狐',
+    title: 'うちの子ぎつね',
     intro: 'コミットで育つ小さなキツネを GitHub のプロフィールに迎えよう。',
     guide: '育て方',
     place: '桜の草原',
@@ -179,7 +179,7 @@ const paths = {
 };
 const specials = {
   stars:
-    '<path fill="#ffc64d" stroke="#563545" stroke-width="1.3" d="M9 3v4H7v3H4v2H2v2h3v2h2v3h2v3h2v-4h2v-2h2v-2h3v-2h-3v-2h-2V7h-2V3Z"/><path fill="#ed6787" d="M18 0h2v3h3v2h-3v3h-2V5h-3V3h3zM20 17h2v2h2v2h-2v2h-2v-2h-2v-2h2Z"/>',
+    '<path d="M9 2Q9 12 18 13Q10 13 9 23Q8 13 0 13Q9 12 9 2Z" fill="#ffbd48" stroke="#ef8c31" stroke-width=".65"/><path d="M18 0Q18 5 23 5Q18 5 18 10Q18 5 13 5Q18 5 18 0Z" fill="#fa7094"/><circle cx="20" cy="18" r="1.65" fill="#ff9daf"/>',
   moon: '<path d="M15 2a10 10 0 1 0 7 14A10 10 0 0 1 15 2Z" fill="#ffcf69" stroke="#49283f" stroke-width="2"/><path d="M19 3v6m-3-3h6" stroke="#9e62ce" stroke-width="2"/>',
   sun: '<circle cx="12" cy="12" r="5" fill="#ffcf4a" stroke="#c06522" stroke-width="2"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" stroke="#df7628" stroke-width="2"/>',
   github:
@@ -196,15 +196,7 @@ function icon(key) {
         '" fill="none" stroke="currentColor" stroke-width="' +
         (key === 'pause' ? 4 : 2) +
         '" stroke-linecap="round" stroke-linejoin="round"/>';
-  return (
-    '<svg aria-hidden="true" viewBox="' +
-    view +
-    '" ' +
-    (tiny ? 'shape-rendering="crispEdges"' : '') +
-    '>' +
-    inner +
-    '</svg>'
-  );
+  return '<svg aria-hidden="true" viewBox="' + view + '">' + inner + '</svg>';
 }
 
 const langKey = navigator.language.slice(0, 2);
@@ -275,7 +267,7 @@ function draw() {
 function resizeName() {
   const el = $('name');
   const ctx = document.createElement('canvas').getContext('2d');
-  ctx.font = '700 26px Galmuri, monospace';
+  ctx.font = '700 30px Jua, sans-serif';
   el.style.width = Math.max(39, ctx.measureText(el.value || t.default).width + 5) + 'px';
 }
 function display() {

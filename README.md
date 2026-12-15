@@ -1,6 +1,6 @@
 # 🦊 SNFX-Pet
 
-Meet Bori, a little pixel fox that eats strawberries after a commit and curls up under a blanket when you take a break.
+Meet Bori, a little fox that eats strawberries after a commit and curls up under a blanket when you take a break.
 
 <p align="center">
   <img src="./example.svg" width="480" alt="Bori eating a strawberry under cherry blossoms at level 3. Illustration with sample data.">
@@ -57,4 +57,4 @@ The editor and command-line tools ask GitHub for [public commits by author](http
 
 No tokens, account passwords, trackers or third-party font requests. The browser sends the entered login to GitHub on load. Saved image content includes the pet name and public count. The personalized updater also contains the GitHub login.
 
-Run the offline tests with `node --test test.cjs`. The editor and updater share `pet.js`. The ZIP writer and pixel icon are adapted from SNFX-Profile. Source and original artwork are licensed under [MIT](./LICENSE). [Galmuri11 Bold](https://github.com/quiple/galmuri) by Lee Minseo is bundled under the [SIL Open Font License 1.1](./OFL.txt).
+Run the offline tests with `node --test test.cjs`. The editor and updater share `pet.js`. The ZIP writer is adapted from SNFX-Profile. The artwork is drawn with SVG and animated with CSS. Source and original artwork are licensed under [MIT](./LICENSE). [Jua](https://fonts.google.com/specimen/Jua) and [Galmuri11 Bold](https://github.com/quiple/galmuri) are distributed with their respective [Jua](./Jua-OFL.txt) and [Galmuri](./OFL.txt) font licenses.

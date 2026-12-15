@@ -1,18 +1,18 @@
 @font-face {
-  font-family: Galmuri;
-  src: url(Galmuri11-Bold.woff2) format('woff2');
-  font-weight: 700;
+  font-family: Jua;
+  src: url(Jua-Regular.ttf) format('truetype');
+  font-weight: 400 800;
   font-display: swap;
 }
 :root {
-  --ink: #422d3e;
-  --muted: #795e68;
-  --paper: #fffdf7;
-  --line: #efdfd4;
-  --rose: #ff89a2;
-  --pixel: Galmuri, 'Malgun Gothic', monospace;
-  --shadow: 0 5px 0 #51333f;
-  --edge: 3px solid var(--ink);
+  --ink: #553342;
+  --muted: #785969;
+  --paper: #fffefd;
+  --line: #f4dedc;
+  --rose: #ff7792;
+  --round: Jua, 'Malgun Gothic', sans-serif;
+  --shadow: 0 6px 0 #f6dcd5, 0 12px 26px #bb5e6815;
+  --edge: 2px solid #f0c9c4;
 }
 * {
   box-sizing: border-box;
@@ -24,10 +24,10 @@ body {
     16px/1.55 'Segoe UI',
     'Malgun Gothic',
     sans-serif;
-  background-color: #fff8ed;
-  background-image:
-    linear-gradient(#e3b48e24 1px, transparent 1px), linear-gradient(90deg, #e3b48e24 1px, transparent 1px);
-  background-size: 24px 24px;
+  background:
+    radial-gradient(circle, #efb1b33b 1.35px, transparent 1.5px) 0 0/25px 25px,
+    #fff8f3;
+  word-break: keep-all;
 }
 .wrap {
   width: min(1140px, 92%);
@@ -67,11 +67,11 @@ button {
   min-height: 43px;
   cursor: pointer;
   background: var(--paper);
-  border: 2px solid var(--ink);
-  border-radius: 11px;
-  box-shadow: 0 3px var(--ink);
+  border: 1.5px solid #edc6c4;
+  border-radius: 18px;
+  box-shadow: 0 3px #edc5c2;
   padding: 8px 16px;
-  font: 700 15px/1.45 var(--pixel);
+  font: 700 15px/1.45 var(--round);
   transition:
     transform 0.14s,
     box-shadow 0.14s,
@@ -79,11 +79,11 @@ button {
 }
 button:not(.fox, .plain):hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px var(--ink);
+  box-shadow: 0 5px #edc5c2;
 }
 button:not(.fox, .plain):active {
   transform: translateY(2px);
-  box-shadow: 0 1px var(--ink);
+  box-shadow: 0 1px #edc5c2;
 }
 button:disabled {
   opacity: 0.65;
@@ -118,21 +118,21 @@ i svg {
   display: none !important;
 }
 header {
-  background: #fffdf6e6;
-  border-bottom: 2px solid #edddcf;
+  background: #fffdfb;
+  border-bottom: 1px solid #f6ded7;
 }
 .bar {
   height: 76px;
 }
 .brand {
   gap: 9px;
-  font: 700 21px/1 var(--pixel);
+  font: 700 27px/1 var(--round);
 }
 .brand > svg {
-  width: 91px;
+  width: 85px;
 }
 .brand span {
-  color: #d74864;
+  color: #f15a7d;
   margin-left: 1px;
 }
 nav {
@@ -147,7 +147,7 @@ nav {
 }
 .plain,
 .language {
-  font: 700 14px var(--pixel);
+  font: 700 16px var(--round);
 }
 .language {
   position: relative;
@@ -172,7 +172,7 @@ select {
   padding: 8px 21px 8px 28px;
 }
 .intro {
-  padding: clamp(28px, 5vh, 56px) 0 29px;
+  padding: clamp(20px, 3.5vh, 40px) 0 24px;
 }
 h1,
 h2,
@@ -186,11 +186,11 @@ strong,
 legend,
 #account label,
 .weather {
-  font: 700 16px/1.4 var(--pixel);
+  font: 700 16px/1.4 var(--round);
 }
 h1 {
-  font-size: clamp(30px, 3.6vw, 44px);
-  letter-spacing: -0.045em;
+  font-size: clamp(34px, 3.6vw, 48px);
+  letter-spacing: -0.02em;
   gap: 14px;
 }
 h1 svg {
@@ -200,7 +200,7 @@ h1 svg {
 .intro p {
   color: #6d5260;
   font-weight: 500;
-  margin-top: 9px;
+  margin-top: 3px;
   font-size: 17px;
   letter-spacing: -0.02em;
 }
@@ -215,7 +215,7 @@ h1 svg {
 dialog {
   background: var(--paper);
   border: var(--edge);
-  border-radius: 22px;
+  border-radius: 30px;
   overflow: hidden;
   box-shadow: var(--shadow);
 }
@@ -224,7 +224,7 @@ dialog {
   aspect-ratio: 8/5;
   isolation: isolate;
   background: #a3e5fa;
-  border-bottom: var(--edge);
+  border-bottom: 0;
   box-sizing: content-box;
 }
 #art,
@@ -241,10 +241,10 @@ dialog {
 .motion {
   position: absolute;
   top: 19px;
-  background: #fffdf0f5;
-  border: 2px solid var(--ink);
-  box-shadow: 0 2px var(--ink);
-  border-radius: 10px;
+  background: #fffef5ed;
+  border: 1px solid #ffffffd6;
+  box-shadow: 0 2px 8px #6740501a;
+  border-radius: 17px;
   min-height: 38px;
   font-size: 14px;
   padding: 6px 12px;
@@ -260,26 +260,26 @@ dialog {
 }
 .fox {
   position: absolute;
-  width: 35%;
-  height: 53%;
-  top: 31%;
-  left: 32.5%;
+  width: 44%;
+  height: 68%;
+  top: 18%;
+  left: 26%;
   border-radius: 45%;
   touch-action: manipulation;
 }
 #say {
   position: absolute;
-  top: 18%;
+  top: 5%;
   left: 50%;
   transform: translateX(-50%);
   background: var(--paper);
   padding: 7px 14px;
-  border: 2px solid var(--ink);
+  border: 1.5px solid #edc6c4;
   border-radius: 12px;
-  font: 700 15px/1.4 var(--pixel);
+  font: 700 15px/1.4 var(--round);
   pointer-events: none;
   white-space: nowrap;
-  box-shadow: 0 2px var(--ink);
+  box-shadow: 0 2px 8px #6740501a;
 }
 #say:after {
   content: '';
@@ -287,7 +287,7 @@ dialog {
   left: 48%;
   bottom: -7px;
   background: var(--paper);
-  border: solid var(--ink);
+  border: solid #edc6c4;
   border-width: 0 2px 2px 0;
   width: 9px;
   height: 9px;
@@ -300,11 +300,12 @@ dialog {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  padding: 21px 22px 24px;
+  padding: 20px 24px 23px;
 }
 .play button {
   min-height: 51px;
-  font-size: 16px;
+  border-radius: 20px;
+  font-size: 19px;
   padding: 8px 4px;
 }
 .play i svg {
@@ -312,13 +313,22 @@ dialog {
   height: 25px;
 }
 #pat {
-  background: #ffdbe4;
+  background: #ffe0e9;
+  border-color: #ffc4d6;
+  color: #98415f;
+  box-shadow: 0 3px #ffc2d3;
 }
 #feed {
-  background: #ffe5ad;
+  background: #fff0c9;
+  border-color: #ffdc9f;
+  color: #83462e;
+  box-shadow: 0 3px #f6cd94;
 }
 #rest {
-  background: #e6defd;
+  background: #eee6ff;
+  border-color: #d9c7fe;
+  color: #635190;
+  box-shadow: 0 3px #d9c7fe;
 }
 .sheet {
   padding: 26px 26px 28px;
@@ -337,7 +347,7 @@ dialog {
   background: none;
   border: 0;
   max-width: calc(100% - 32px);
-  font: 700 26px/1.45 var(--pixel);
+  font: 700 30px/1.3 var(--round);
   padding: 0;
 }
 #edit {
@@ -351,7 +361,7 @@ dialog {
 #mode {
   font-size: 13px;
   font-weight: 700;
-  border-radius: 7px;
+  border-radius: 14px;
   padding: 4px 9px;
   color: #95481b;
   background: #ffedc6;
@@ -370,30 +380,29 @@ dialog {
   border-bottom: 2px dashed var(--line);
 }
 strong {
-  font-size: 20px;
+  font-size: 22px;
 }
 #xp {
-  font: 700 13px var(--pixel);
+  font: 700 13px var(--round);
   color: var(--muted);
 }
 progress {
   display: block;
   appearance: none;
   width: 100%;
-  height: 19px;
-  border: 2px solid var(--ink);
-  background: #f6e7dd;
-  border-radius: 6px;
+  height: 17px;
+  border: 1px solid #f4dacf;
+  background: #fff0ea;
+  border-radius: 16px;
   margin: 11px 0;
   overflow: hidden;
 }
 progress::-webkit-progress-bar {
-  background: #f6e7dd;
+  background: #fff0ea;
 }
 progress::-webkit-progress-value {
-  background:
-    repeating-linear-gradient(90deg, transparent 0 19px, #fff8ea66 19px 21px),
-    linear-gradient(#ffacb6 30%, #fa7193 30%);
+  background: repeating-linear-gradient(120deg, #ff8da5 0 7px, #ffa7b9 7px 14px);
+  border-radius: 16px;
 }
 progress::-moz-progress-bar {
   background: #fa7193;
@@ -424,8 +433,8 @@ progress::-moz-progress-bar {
   width: 100%;
   min-width: 0;
   padding: 11px 12px;
-  border: 2px solid #b49ba0;
-  border-radius: 10px;
+  border: 1.5px solid #e6ced1;
+  border-radius: 17px;
   background: white;
   font-size: 16px;
 }
@@ -434,9 +443,9 @@ progress::-moz-progress-bar {
 }
 .field button {
   flex-shrink: 0;
-  background: #ffdc84;
+  background: #ffe0e5;
   padding-inline: 13px;
-  font-size: 14px;
+  font-size: 16px;
 }
 #notice,
 #result {
@@ -469,7 +478,7 @@ legend {
 #colors input {
   margin: 0;
   appearance: none;
-  border: 2px solid var(--ink);
+  border: 2px solid #6430201c;
   border-radius: 50%;
   background: var(--tone);
   width: 34px;
@@ -479,7 +488,7 @@ legend {
 #colors input:checked {
   box-shadow:
     0 0 0 3px var(--paper),
-    0 0 0 5px var(--ink);
+    0 0 0 5px var(--tone);
 }
 #colors i {
   position: absolute;
@@ -494,9 +503,12 @@ legend {
 }
 .cta,
 .field .cta {
-  background: var(--rose);
+  background: #b83760;
+  border-color: #a32c51;
+  box-shadow: 0 3px #8f2849;
+  color: white;
   min-height: 53px;
-  font-size: 16px;
+  font-size: 19px;
 }
 footer {
   margin: 23px 3px 28px;
@@ -504,7 +516,7 @@ footer {
   font-size: 14px;
 }
 footer b {
-  font: 700 14px var(--pixel);
+  font: 700 16px var(--round);
 }
 footer .plain {
   font-size: 13px;
@@ -546,7 +558,7 @@ dialog a {
   width: min(100%, 332px);
   height: auto;
   margin: 10px auto 0;
-  border: 2px solid var(--ink);
+  border: 1.5px solid #edc6c4;
   border-radius: 12px;
 }
 #take .cta,
@@ -584,7 +596,7 @@ dialog a {
     gap: 10px;
   }
   .play button {
-    font-size: 14px;
+    font-size: 16px;
     gap: 5px;
   }
 }
@@ -640,7 +652,7 @@ dialog a {
     font-size: 13px;
   }
   h1 {
-    font-size: clamp(22px, 6.4vw, 31px);
+    font-size: clamp(26px, 8.4vw, 34px);
     gap: 7px;
   }
   h1 svg {
@@ -654,14 +666,14 @@ dialog a {
   }
   .board,
   .sheet {
-    border-radius: 16px;
+    border-radius: 23px;
   }
   .play {
     padding: 13px 10px 16px;
     gap: 7px;
   }
   .play button {
-    font-size: 13px;
+    font-size: 15px;
     gap: 4px;
     min-height: 42px;
     line-height: 1.3;
@@ -691,7 +703,7 @@ dialog a {
     width: 32px;
   }
   #say {
-    top: 21%;
+    top: 6%;
     font-size: 12px;
     padding: 4px 8px;
   }
