@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5fc">
+<meta name="description" content="Create a pixel pet for your GitHub README. Turn your public repositories into a tiny village. Free, no sign-in.">
+<title>Fox Profile Generator</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./fox.js"></script>
+<script defer src="./pack.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><img src="icon.svg" width="38" height="38" alt="">Fox<span>Profile</span></div>
+<nav><button class="plain" data-icon="book" data-action="help" data-t="guide"></button><label class="lang"><span data-icon="globe"></span><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select><span data-icon="down"></span></label></nav>
+</div></header>
+<main class="wrap">
+<div class="title"><div><h1 data-t="title"></h1><p data-t="intro"></p></div><div class="actions"><button class="mini" data-icon="shuffle" data-action="shuffle" data-t="shuffle"></button><button class="mini" data-icon="reset" data-action="reset" data-t="reset"></button></div></div>
+<div class="layout">
+<section class="panel settings" aria-label="Editor">
+<form id="account" novalidate>
+<label for="login" class="label" data-icon="github" data-t="account"></label>
+<div class="row"><div class="field"><span>@</span><input id="login" type="text" name="username" placeholder="JadeJung15" autocorrect="off" autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="state"></div><button class="load" id="load" type="submit" data-t="load"></button></div>
+<p id="state" role="status"></p>
+</form>
+<div class="block"><h2 data-icon="paw" data-t="pet"></h2><div class="choices" id="pet"></div></div>
+<div class="block"><div class="row between"><h2 data-icon="scene" data-t="season"></h2><label class="toggle"><span data-t="auto"></span><input type="checkbox" id="auto"></label></div>
+<div class="choices" id="season"></div></div>
+<div class="block"><h2 data-icon="palette" data-t="accent"></h2><div id="accent"></div></div>
+<div class="block toggles"><label class="toggle"><span data-t="motion"></span><input type="checkbox" id="animate" checked></label>
+<label class="toggle"><span data-t="badges"></span><input type="checkbox" id="badges" checked></label>
+<label class="toggle"><span data-t="village"></span><input type="checkbox" id="village" checked></label></div>
+</section>
+<div class="output">
+<section class="panel">
+<div class="previewTop"><h2><i></i><span data-t="preview"></span></h2>
+<div class="seg"><button data-mode="light" data-icon="sun"></button><button data-mode="dark" data-icon="moon"></button></div></div>
+<div id="stage">
+<div id="view"></div>
+<div id="town"><div class="townTop"><span data-icon="home" data-t="projects"></span><small id="meta"></small></div><div id="houses"></div></div>
+</div>
+<div class="under"><span id="report"></span><button class="plain" data-action="stats" data-icon="info" data-t="about"></button></div>
+</section>
+<section class="panel export">
+<div class="row between"><h2 data-icon="code">README.md</h2><button class="plain" id="inspect" data-action="inspect" aria-expanded="false" data-t="see"></button></div>
+<textarea id="source" aria-label="Markdown" readonly hidden spellcheck="false"></textarea>
+<div class="exports"><button class="solid" id="zip" data-icon="download" data-action="zip" data-t="download"></button><button class="alt" id="copy" data-icon="copy" data-action="copy" data-t="copy"></button></div>
+<p class="tip" data-icon="bulb" data-t="tip"></p>
+<div id="result" role="status"></div>
+</section>
+</div>
+</div>
+<footer><span>Fox Profile Generator</span><span data-t="privacy"></span></footer>
+</main>
+<dialog id="modal"><div class="row between"><h2 id="modalTitle"></h2><button data-action="close" class="plain" data-icon="x" aria-label="Close"></button></div><div id="content"></div></dialog>
+</body>
+</html>
