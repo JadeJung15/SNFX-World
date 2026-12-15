@@ -6,7 +6,7 @@
 
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
-[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 밤에는 천문대에서 나만의 별자리를 만날 수 있어요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
 
 ## 🍓 Pick a place
 
@@ -19,6 +19,32 @@ Take a pixel scene home to your GitHub README. Pick a place below or extract the
 | 🛏️ Decorate a room and spin a record. | 🌷 Grow a flower with every public commit. |
 
 Both [Profile](https://jadejung15.github.io/SNFX-World/profile/) and [Pet](https://jadejung15.github.io/SNFX-World/pet/) are part of SNFX World.
+
+## 🌠 [SNFX-Sky](https://jadejung15.github.io/SNFX-World/sky/)
+
+[![Bori, Nabi, Mochi and Dubu watch four animal constellations rise over the village](art/sky.svg)](https://jadejung15.github.io/SNFX-World/sky/)
+
+[한국어](https://jadejung15.github.io/SNFX-World/sky/?lang=ko) · [English](https://jadejung15.github.io/SNFX-World/sky/?lang=en) · [日本語](https://jadejung15.github.io/SNFX-World/sky/?lang=ja)
+
+공개 커밋으로 별을 모으고, 하늘의 별자리를 눌러 연결된 저장소를 확인하세요. 스타가 없어도 천체 도감을 모두 채울 수 있어요.
+
+公開コミットで星を集めよう。星座をタップすると、対応するリポジトリがわかります。スターがなくても天体図鑑を完成できます。
+
+1. Try the demo from zero or load a GitHub username. Each indexed public commit adds a star. The latest 96 shine against a fixed field of stardust. GitHub search can lag, so refresh after a new commit appears there.
+2. Tap a constellation for the repository name, stars, language, description and GitHub link. The observatory maps up to 100 recently pushed public repositories owned by the account, four per sky. A short page repeats its repositories to fill the sky. The star total counts each just once. A refresh may reorder the skies.
+3. GitHub stars brighten individual constellations. All nine discoveries are possible with zero stars, even without any public repositories. Choose sunset, a starry night, the Milky Way or the aurora.
+
+| Public commits | 0 | 1 | 3 | 4 | 7 | 9 | 12 | 16 | 25 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Discovery | Crescent | Fox | Meteors | Cat | Ringed planet | Rabbit | Comet | Puppy | Wish star |
+
+Save the SVG next to your profile README and add this line.
+
+```md
+![SNFX-Sky](./snfx-sky.svg)
+```
+
+The SVG is a snapshot. Repository details are interactive in the observatory. To refresh the picture, export again or extract the personalized ZIP and run `node update.cjs` with Node.js 20+. It includes your public username and updates the adjacent SVG with the chosen sky, page and motion setting. Review the image and commit it yourself. The demo ZIP omits the updater.
 
 ## 🚂 [SNFX-Train](https://jadejung15.github.io/SNFX-World/train/)
 
@@ -116,10 +142,9 @@ The SVG is a snapshot. Download it again to refresh it, or extract the personali
 
 | Place | Status | Plan |
 | --- | --- | --- |
-| 🌠 SNFX-Sky | 개발 중 | Constellations made of stars |
 | 🐣 SNFX-Farm | 개발 중 | A farm that grows as you code |
 
-These two places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
+Farm is marked on the map as a future stop. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
 
 ## 🎧 Room
 
@@ -135,6 +160,6 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

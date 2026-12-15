@@ -44,9 +44,9 @@ const places = [
   ],
   [
     'Sky',
-    'GitHub 스타를 이어 그리는 별자리',
-    'Constellations made of GitHub stars',
-    'スターをつないで描く星座',
+    '천문대에서 내 저장소의 별자리를 찾아요.',
+    'Find your repositories in the night sky.',
+    '天文台でリポジトリの星座を探そう。',
   ],
   ['Farm', '개발 기록으로 가꾸는 작은 농장', 'A farm that grows as you code', '開発の記録で育つ農場'],
 ];
@@ -92,7 +92,7 @@ function render(lang) {
   for (const key of ['active', 'future']) $(key).replaceChildren();
   places.forEach((spec) => {
     const key = spec[0].toLowerCase(),
-      active = ['profile', 'pet', 'room', 'garden', 'aquarium', 'cafe', 'train'].includes(key),
+      active = ['profile', 'pet', 'room', 'garden', 'aquarium', 'cafe', 'train', 'sky'].includes(key),
       status = key === 'room' ? 'peek' : active ? 'open' : 'wip';
     const el = document.createElement(active ? 'a' : 'article');
     if (active) el.href = key + '/index.html?lang=' + lang;
@@ -101,7 +101,7 @@ function render(lang) {
       '<img src="art/' +
       key +
       '.svg' +
-      (key === 'garden' ? '?v=77184b3' : ['aquarium', 'cafe', 'train'].includes(key) ? '?v=' + key : '') +
+      (key === 'garden' ? '?v=77184b3' : ['aquarium', 'cafe', 'train', 'sky'].includes(key) ? '?v=' + key : '') +
       '" alt=""><div class="placeBody"><div class="line"><h3>SNFX-' +
       spec[0] +
       '</h3><span class="tag ' +

@@ -3,6 +3,7 @@
 const fs = require('node:fs'),
   path = require('node:path');
 const pet = require('./pet/pet.js'),
+  observatory = require('./sky/sky.js'),
   train = require('./train/train.js'),
   cafe = require('./cafe/cafe.js'),
   aquarium = require('./aquarium/aquarium.js'),
@@ -44,6 +45,7 @@ write('world', wrap(500, 110, world));
 write('garden', garden.scene({ total: 24 }));
 write('aquarium', aquarium.scene({ total: 10, pal: 'cat' }));
 write('cafe', cafe.scene({ total: 35, special: 11 }));
+write('sky', observatory.scene({ total: 41, repos: [{ name: 'SNFX-World', stars: 4 }] }));
 write('train', train.scene({ total: 5, repos: ['SNFX-World'] }));
 write('room', room.scene({ pet: 'fox', time: 'night', theme: 'lavender', total: 24 }));
 write(
@@ -91,20 +93,6 @@ const colors = {
   x: 'ffffff',
 };
 const icons = {
-  sky: [
-    '.......##....',
-    '......#yy#...',
-    '......#xy#...',
-    '.....#xyyy#..',
-    '.####xyyyy###',
-    '#yyyyyyyyyyy#',
-    '.#oyyyyyyyy#.',
-    '..#oyyyyyy#..',
-    '...#yyyyyy#..',
-    '..#yyyoyyy#..',
-    '..#yo###oy#..',
-    '..##....###..',
-  ],
   farm: [
     '....###......',
     '..##yoy###...',
