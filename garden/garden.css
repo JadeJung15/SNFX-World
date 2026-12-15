@@ -1,0 +1,254 @@
+/* The shared World and Room styles supply the editor layout and controls. */
+.toolbar {
+  align-items: center;
+  background: #fffbf6;
+  gap: 10px;
+}
+#grow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #d9faea;
+  color: #175f4a;
+  border-color: #8ed6b7;
+  box-shadow: 0 3px #8ed6b7;
+}
+#can {
+  width: 30px;
+}
+#empty {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding-inline: 5px;
+}
+#empty:hover {
+  text-decoration: underline;
+}
+#motion {
+  margin-left: auto;
+}
+.record {
+  padding: 16px 24px 19px;
+}
+#story,
+#next {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+#total {
+  color: #315e50;
+}
+#stage .pal {
+  cursor: pointer;
+}
+#owner {
+  margin-left: 8px;
+}
+#visited {
+  font-size: 15px;
+  color: #7046da;
+}
+.edit h2 {
+  font-size: 18px;
+}
+#friends {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+#friends button {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 2px;
+  color: #513c78;
+  font-size: 13px;
+  background: #fffbf6;
+  border-color: #f1d5b9;
+  box-shadow: 0 3px #f4e0cc;
+}
+#friends button:hover:enabled {
+  border-color: #ea9c55;
+}
+#friends img {
+  width: 51px;
+  height: 43px;
+  object-fit: contain;
+}
+#friends small {
+  font:
+    650 12px/1.4 'Segoe UI',
+    sans-serif;
+  color: #216759;
+}
+#friends button:disabled {
+  opacity: 1;
+  color: #68627a;
+  background: #f7f6fc;
+  border-color: #e5e3f2;
+  box-shadow: 0 3px #e5e3f2;
+}
+#friends :disabled img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+#friends :disabled small {
+  color: var(--muted);
+}
+#view label {
+  padding: 4px 4px 8px;
+  gap: 8px;
+}
+#view i {
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(var(--sky), var(--horizon) 80%, var(--ground) 80%);
+}
+#view .spring {
+  --sky: #9984eb;
+  --horizon: #ffd6cb;
+  --ground: #88c18c;
+}
+#view .summer {
+  --sky: #53aff8;
+  --horizon: #adf4ef;
+  --ground: #64bb76;
+}
+#view .autumn {
+  --sky: #f38ab1;
+  --horizon: #ffe281;
+  --ground: #ee874c;
+}
+#view .night {
+  --sky: #34305e;
+  --horizon: #8177c0;
+  --ground: #495889;
+}
+#mix svg {
+  width: 30px;
+  height: 28px;
+}
+#mix label,
+#view label {
+  font-size: 13px;
+}
+.collect,
+.edit {
+  min-width: 0;
+}
+.edit {
+  gap: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .greet {
+    animation: hop 0.6s steps(6);
+  }
+  @keyframes hop {
+    35% {
+      transform: translateY(-8px);
+    }
+    65% {
+      transform: translateY(0);
+    }
+    85% {
+      transform: translateY(-3px);
+    }
+  }
+}
+@media (max-width: 860px) {
+  .illustration {
+    position: static;
+  }
+  .collect {
+    order: 0;
+  }
+  .edit {
+    gap: 18px;
+  }
+  .toolbar {
+    padding-inline: 15px;
+  }
+  .record {
+    padding: 13px 16px 15px;
+  }
+}
+@media (max-width: 560px) {
+  .roomTop {
+    align-items: flex-start;
+  }
+  .roomTop p {
+    max-width: 27em;
+  }
+  .toolbar {
+    padding: 10px 9px 13px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-size: 12px;
+    min-height: 40px;
+    padding: 5px 7px;
+  }
+  #can {
+    width: 22px;
+  }
+  #grow {
+    gap: 4px;
+  }
+  #empty {
+    padding-inline: 2px;
+  }
+  #mix label,
+  #view label,
+  #friends button {
+    font-size: 12px;
+  }
+  #next,
+  #story {
+    font-size: 13px;
+  }
+  #friends {
+    gap: 6px;
+  }
+  #friends img {
+    width: 44px;
+    height: 36px;
+  }
+  .record {
+    padding: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #can {
+    display: none;
+  }
+  .language select {
+    padding-inline: 0;
+  }
+  .brand > img {
+    width: 26px;
+  }
+  .brand > svg {
+    width: 52px;
+  }
+  #view label,
+  #mix label {
+    font-size: 11px;
+  }
+  #friends small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 480px) and (min-height: 730px) {
+  .illustration {
+    position: sticky;
+  }
+  html {
+    scroll-padding-top: calc(49vw + 172px);
+  }
+}

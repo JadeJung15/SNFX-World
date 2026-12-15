@@ -1277,6 +1277,8 @@ module.exports.lookup(config.user, AbortSignal.timeout(15000)).then(data => {
   const api = {
     // SNFX-World shares the same drawing primitives and character sprites.
     studio: { art, random, at, companion, paw, heart, berry, landscape, motion, sprite },
+    // Embed the identical lookup and sprites in Garden's offline update.cjs.
+    source: () => makePet.toString(),
     buddies,
     profileSet,
     publicProfile,

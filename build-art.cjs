@@ -3,6 +3,7 @@
 const fs = require('node:fs'),
   path = require('node:path');
 const pet = require('./pet/pet.js'),
+  garden = require('./garden/garden.js'),
   room = require('./room/room.js'),
   profile = require('./profile/fox.js');
 const { art, companion, at, landscape, motion, heart, berry, sprite } = pet.studio;
@@ -37,6 +38,7 @@ world +=
   at(berry, 290, 92, 1.1) +
   at(berry, 394, 94, 1);
 write('world', wrap(500, 110, world));
+write('garden', garden.scene({ total: 24 }));
 write('room', room.scene({ pet: 'fox', time: 'night', theme: 'lavender', total: 24 }));
 write(
   'pet',
@@ -83,22 +85,6 @@ const colors = {
   x: 'ffffff',
 };
 const icons = {
-  garden: [
-    '.....###.....',
-    '..##.#p#.##..',
-    '.#pp#ppp#pp#.',
-    '.#xppppppps#.',
-    '..#ppyyyps#..',
-    '.#ppyxyyypp#.',
-    '.#spy yyyp s#.',
-    '..#sppppps#..',
-    '...##sss##...',
-    '..##.###.##..',
-    '.#mm##g##mm#.',
-    '..#mg#g#gm#..',
-    '...###g###...',
-    '.....###.....',
-  ],
   aquarium: [
     '........##....',
     '.......#cc#...',

@@ -197,8 +197,8 @@ footer a {
 }
 .destinations {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 .destination {
   border-radius: 17px;
@@ -219,14 +219,15 @@ footer a {
   object-fit: cover;
 }
 .place {
-  padding: 15px 17px 18px;
+  padding: 14px 12px 17px;
   flex: 1;
 }
 .place .line {
   gap: 6px;
+  flex-wrap: wrap;
 }
 .place h3 {
-  font-size: clamp(17px, 1.7vw, 21px);
+  font-size: clamp(17px, 1.55vw, 19px);
   letter-spacing: -0.025em;
 }
 .place p,
@@ -297,6 +298,7 @@ footer a {
 }
 @media (max-width: 1040px) {
   .destinations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .place {
@@ -304,9 +306,6 @@ footer a {
   }
   .upcoming {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .place .line {
-    flex-wrap: wrap;
   }
   .welcome p {
     margin-top: 5px;

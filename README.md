@@ -6,30 +6,49 @@
 
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
-[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방을 꾸며 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭을 꾸며 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
 
 ## 🍓 Pick a place
 
-| [SNFX-Profile](https://jadejung15.github.io/SNFX-World/profile/) | [SNFX-Pet](https://jadejung15.github.io/SNFX-World/pet/) | [SNFX-Room](https://jadejung15.github.io/SNFX-World/room/) |
-| --- | --- | --- |
-| [![A little house](art/profile.svg)](https://jadejung15.github.io/SNFX-World/profile/) | [![Nabi's picnic](art/pet.svg)](https://jadejung15.github.io/SNFX-World/pet/) | [![Bori's desk at night](art/room.svg)](https://jadejung15.github.io/SNFX-World/room/) |
-| 🏡 Open · 입장 가능 | 🐾 Open · 입장 가능 | 🛏️ Preview · 미리보기 |
-| Build a village from public repositories. | Raise a pet with public commits. | Decorate a room and spin a record. |
+| [SNFX-Profile](https://jadejung15.github.io/SNFX-World/profile/) | [SNFX-Pet](https://jadejung15.github.io/SNFX-World/pet/) |
+| --- | --- |
+| [![A little house](art/profile.svg)](https://jadejung15.github.io/SNFX-World/profile/) | [![Nabi's picnic](art/pet.svg)](https://jadejung15.github.io/SNFX-World/pet/) |
+| 🏡 Build a village from public repositories. | 🐾 Raise a pet with public commits. |
+| **[SNFX-Room](https://jadejung15.github.io/SNFX-World/room/)** · Preview | **[SNFX-Garden](https://jadejung15.github.io/SNFX-World/garden/)** |
+| [![Bori's desk at night](art/room.svg)](https://jadejung15.github.io/SNFX-World/room/) | [![Four pals visiting a full flower garden](art/garden.svg)](https://jadejung15.github.io/SNFX-World/garden/) |
+| 🛏️ Decorate a room and spin a record. | 🌷 Grow a flower with every public commit. |
 
-The original [Profile](https://jadejung15.github.io/SNFX-Profile/) and [Pet](https://jadejung15.github.io/SNFX-Pet/) sites remain available. This repository brings both editors and their Git histories together with the first Room preview.
+The original [Profile](https://jadejung15.github.io/SNFX-Profile/) and [Pet](https://jadejung15.github.io/SNFX-Pet/) sites remain available.
+
+## 🌷 Garden
+
+[한국어](https://jadejung15.github.io/SNFX-World/garden/?lang=ko) · [English](https://jadejung15.github.io/SNFX-World/garden/?lang=en) · [日本語](https://jadejung15.github.io/SNFX-World/garden/?lang=ja)
+
+1. In the demo, choose **Start at 0** and **Grow a bloom**. Bori, Nabi, Mochi and Dubu arrive at 1, 5, 10 and 20 flowers. Tap a pal to say hello.
+2. Load your GitHub username. Each indexed public commit adds a flower. The beds show the latest 24 blooms, with each new one replacing the oldest. Use **Refresh garden** after committing. Search indexing can lag, and this count can differ from the contribution graph.
+3. Pick your colors and scenery, then select **Add to README**. Put the SVG next to your README and paste the line below.
+
+```md
+![SNFX-Garden](./snfx-garden.svg)
+```
+
+The SVG is a snapshot. Download it again to refresh it, or extract the personalized ZIP and run `node update.cjs` with Node.js 20+. The updater contains your public username and replaces only the neighboring `snfx-garden.svg`. Review and commit the updated image yourself. The demo ZIP omits the updater.
+
+**한국어** · 체험 정원에서 **씨앗부터 → 한 송이 피우기**를 눌러 보세요. 아이디를 불러오면 공개 커밋 한 개마다 꽃 한 송이가 피고, 꽃밭에는 최근 24송이가 남아요. 새 커밋은 **다시 불러오기**로 확인하세요. README에는 새 SVG를 교체해 올려 주세요.
+
+**日本語** · お試しの庭で **種から → 一輪咲かせる** を押してみよう。ユーザー名を読み込むと公開コミットごとに一輪咲き、最近の24輪が花壇に残ります。コミット後は再読み込みして README の SVG を入れ替えてください。
 
 ## 🚧 In development
 
 | Place | Status | Plan |
 | --- | --- | --- |
-| 🌷 SNFX-Garden | 개발 중 | A flower for each commit |
 | 🐠 SNFX-Aquarium | 개발 중 | Fish swimming across your profile |
 | ☕ SNFX-Cafe | 개발 중 | A café run by pixel pals |
 | 🚂 SNFX-Train | 개발 중 | A train between repositories |
 | 🌠 SNFX-Sky | 개발 중 | Constellations made of stars |
 | 🐣 SNFX-Farm | 개발 중 | A farm that grows as you code |
 
-These six places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
+These five places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
 
 ## 🎧 Room
 
@@ -45,6 +64,6 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Room can share Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

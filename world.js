@@ -18,7 +18,12 @@ const places = [
     'Let it snow outside and spin a record with Bori.',
     '窓の外に雪を降らせて、ボリと音楽を聴こう。',
   ],
-  ['Garden', '커밋할 때마다 한 송이씩 피는 정원', 'A new bloom for every commit', 'コミットのたびに花が咲く庭'],
+  [
+    'Garden',
+    '커밋으로 꽃을 피우고 놀러 온 친구들을 만나요.',
+    'Grow a flower per commit and meet visiting pals.',
+    'コミットで花を咲かせ、遊びに来た仲間に会おう。',
+  ],
   ['Aquarium', '물고기가 헤엄치는 작은 수족관', 'A tiny tank of swimming fish', '魚が泳ぐ小さな水族館'],
   ['Cafe', '동물 친구들이 운영하는 카페', 'A café run by your pixel pals', '動物たちのカフェ'],
   ['Train', '저장소 사이를 달리는 꼬마 기차', 'A train from repo to repo', 'リポジトリを巡る列車'],
@@ -70,17 +75,18 @@ function render(lang) {
   $('lang').value = lang;
   document.querySelectorAll('[data-i]').forEach((el) => (el.textContent = t[el.dataset.i]));
   for (const key of ['active', 'future']) $(key).replaceChildren();
-  places.forEach((spec, i) => {
+  places.forEach((spec) => {
     const key = spec[0].toLowerCase(),
-      active = i < 3,
-      status = i < 2 ? 'open' : active ? 'peek' : 'wip';
+      active = ['profile', 'pet', 'room', 'garden'].includes(key),
+      status = key === 'room' ? 'peek' : active ? 'open' : 'wip';
     const el = document.createElement(active ? 'a' : 'article');
     if (active) el.href = key + '/index.html?lang=' + lang;
     el.className = active ? 'destination' : 'future';
     el.innerHTML =
       '<img src="art/' +
       key +
-      '.svg" alt=""><div class="placeBody"><div class="line"><h3>SNFX-' +
+      (key === 'garden' ? '.svg?v=77184b3' : '.svg') +
+      '" alt=""><div class="placeBody"><div class="line"><h3>SNFX-' +
       spec[0] +
       '</h3><span class="tag ' +
       status +
