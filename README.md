@@ -2,17 +2,26 @@
 
 Pick a pixel pal for your GitHub profile. They eat strawberries after a commit and curl up under a blanket when you take a break.
 
-🦊 **Bori** the fox · 🐱 **Nabi** the cat · 🐰 **Mochi** the rabbit · 🐶 **Dubu** the puppy
+**[Play with a pet](https://jadejung15.github.io/SNFX-Pet/)** · [Source ZIP](https://github.com/JadeJung15/SNFX-Pet/archive/refs/heads/main.zip) · [SNFX-Profile](https://github.com/JadeJung15/SNFX-Profile) · [MIT](./LICENSE)
 
 <p align="center">
-  <img src="./example.svg" width="820" alt="Bori eating a strawberry on a cherry-blossom picnic at level 3. Illustration with sample data.">
+  <a href="https://jadejung15.github.io/SNFX-Pet/"><img src="./example.svg" width="820" alt="Bori eating a strawberry on a cherry-blossom picnic at level 3. Illustration with sample data."></a>
 </p>
 
-**English · 한국어 · 日本語** · [SNFX-Profile](https://github.com/JadeJung15/SNFX-Profile) · [MIT](./LICENSE)
+<p align="center">
+  <a href="https://jadejung15.github.io/SNFX-Pet/?pet=fox"><img src="assets/fox.svg" height="38" alt="Bori the fox"></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://jadejung15.github.io/SNFX-Pet/?pet=cat"><img src="assets/cat.svg" height="38" alt="Nabi the cat"></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://jadejung15.github.io/SNFX-Pet/?pet=rabbit"><img src="assets/rabbit.svg" height="38" alt="Mochi the rabbit"></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://jadejung15.github.io/SNFX-Pet/?pet=puppy"><img src="assets/puppy.svg" height="38" alt="Dubu the puppy"></a>
+</p>
+
+<p align="center">Click a face to meet Bori, Nabi, Mochi or Dubu. 🐾</p>
+
+**English · 한국어 · 日本語**
 
 ## Give your pet a home
 
-1. Download and extract the source, then open [index.html](./index.html) locally in a browser. The demo uses a sample total of 19 commits. Choose a pet, offer a berry or tuck your friend in.
+1. [Open the meadow](https://jadejung15.github.io/SNFX-Pet/) or extract the source ZIP and open `index.html` locally. The demo uses a sample total of 19 commits. Choose a pet, offer a berry or tuck your friend in.
 2. Load your GitHub username. Choose a scarf and tap the name to change it. Each friend keeps its own nickname until you reset or reload. Select **Add to README** to get an SVG or a ZIP.
 3. Put `snfx-pet.svg` next to your repository's root `README.md`. Check for a file with the same name first. Paste the following line into your README.
 
@@ -20,9 +29,9 @@ Pick a pixel pal for your GitHub profile. They eat strawberries after a commit a
 ![SNFX-Pet](./snfx-pet.svg)
 ```
 
-**한국어** · 압축을 풀고 `index.html`을 여세요. 여우 보리, 고양이 나비, 토끼 모찌, 강아지 두부 중 한 친구를 골라 주세요. GitHub 아이디를 불러온 뒤 이름과 목도리를 바꿀 수 있어요. **README에 데려가기**에서 SVG를 내려받아 저장소 최상위에 넣고 위 한 줄을 README에 추가하세요.
+**한국어** · [체험 페이지](https://jadejung15.github.io/SNFX-Pet/)를 열어 보세요. 여우 보리, 고양이 나비, 토끼 모찌, 강아지 두부 중 한 친구를 골라 주세요. GitHub 아이디를 불러온 뒤 이름과 목도리를 바꿀 수 있어요. **README에 데려가기**에서 SVG를 내려받아 저장소 최상위에 넣고 위 한 줄을 README에 추가하세요.
 
-**日本語** · 解凍して `index.html` を開き、GitHub のユーザー名を読み込みます。キツネ、ネコ、ウサギ、イヌから好きな子を選び、名前とマフラーを決めて **README に追加** を押してください。SVG をリポジトリ直下に置き、上の一行を README に追加します。
+**日本語** · [体験ページ](https://jadejung15.github.io/SNFX-Pet/)を開き、GitHub のユーザー名を読み込みます。キツネ、ネコ、ウサギ、イヌから好きな子を選び、名前とマフラーを決めて **README に追加** を押してください。SVG をリポジトリ直下に置き、上の一行を README に追加します。
 
 ## 🌸 SNFX-Profile + SNFX-Pet
 

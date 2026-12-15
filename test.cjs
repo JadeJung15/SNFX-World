@@ -289,3 +289,16 @@ test('portable updater preserves the chosen pet, nickname and scarf', async () =
     assert.equal(written[0], pet.card({ ...data, last: now }, prefs, now));
   }
 });
+
+test('the published README opens all four pets with matching portraits', () => {
+  const readme = fs.readFileSync(__dirname + '/README.md', 'utf8');
+  for (const petKey of pet.buddies) {
+    const asset = 'assets/' + petKey + '.svg';
+    assert.equal(fs.readFileSync(__dirname + '/' + asset, 'utf8'), pet.icon(petKey));
+    assert.ok(
+      readme.includes(
+        'href="https://jadejung15.github.io/SNFX-Pet/?pet=' + petKey + '"><img src="' + asset + '"',
+      ),
+    );
+  }
+});

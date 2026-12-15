@@ -245,7 +245,8 @@ function icon(key) {
 const langKey = navigator.language.slice(0, 2);
 let lang = Object.hasOwn(labels, langKey) ? langKey : 'en';
 const nicknames = new Map();
-let pet = 'fox';
+const requestedPet = new URLSearchParams(window.location.search).get('pet');
+let pet = Pet.buddies.includes(requestedPet) ? requestedPet : 'fox';
 const defaultName = () => t.pets[pet][1];
 let t = labels[lang],
   color = 0,
