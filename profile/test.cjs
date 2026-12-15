@@ -141,7 +141,7 @@ test('ZIP has standard CRC and directory signatures', async () => {
 });
 test('portable updater looks up the chosen account and leaves README alone', async () => {
   const browser = {};
-  vm.runInNewContext(fs.readFileSync('fox.js', 'utf8'), browser);
+  vm.runInNewContext(fs.readFileSync(__dirname + '/fox.js', 'utf8'), browser);
   const kit = pack.bundle(data, options, browser.FOX_SOURCE);
   const writes = {};
   const env = {
@@ -172,8 +172,8 @@ test('portable updater looks up the chosen account and leaves README alone', asy
 
 test('the portable updater includes the project license', () => {
   const browser = {};
-  vm.runInNewContext(fs.readFileSync('fox.js', 'utf8'), browser);
+  vm.runInNewContext(fs.readFileSync(__dirname + '/fox.js', 'utf8'), browser);
   const kit = pack.bundle(data, options, browser.FOX_SOURCE);
-  const notice = fs.readFileSync('LICENSE', 'utf8').replaceAll('\r\n', '\n').trim();
+  const notice = fs.readFileSync(__dirname + '/LICENSE', 'utf8').replaceAll('\r\n', '\n').trim();
   assert.ok(kit['fox-update.cjs'].startsWith('/*\n' + notice + '\n*/'));
 });

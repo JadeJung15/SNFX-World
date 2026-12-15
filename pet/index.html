@@ -15,11 +15,11 @@
 <body>
   <header>
     <div class="wrap bar">
-      <div class="brand"><img src="icon.svg" alt="" width="45" height="44">
+      <a class="brand" id="worldLink" aria-label="SNFX World" href="../index.html" style="text-decoration:none"><img src="icon.svg" alt="" width="45" height="44">
         <svg viewBox="0 0 39 10" aria-label="SNFX" role="img" fill="currentColor">
           <path d="M2 0h7v2H2v2h5v1h2v4H7v1H0V8h7V6H2V5H0V1h2zM11 10V0h2v1h1v2h1v1h1v2h1V0h2v10h-2V9h-1V7h-1V6h-1V4h-1v6zM21 10V0h8v2h-6v2h5v2h-5v4z"/><path fill="#7046da" d="M31 0h2v2h1v1h2V2h1V0h2v3h-1v1h-1v2h1v1h1v3h-2V8h-1V7h-2v1h-1v2h-2V7h1V6h1V4h-1V3h-1z"/>
         </svg><span>Pet</span>
-      </div>
+      </a>
       <nav>
         <button id="help" class="plain"><i data-icon="book"></i><span data-t="guide"></span></button>
         <label class="language"><i data-icon="globe"></i><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select><i data-icon="down"></i></label>
@@ -72,7 +72,7 @@
         <button class="cta" id="export"><i data-icon="download"></i><span data-t="export"></span></button>
       </section>
     </div>
-    <footer><span><b>SNFX-Pet</b> &nbsp;·&nbsp; <a href="https://github.com/JadeJung15" rel="noopener" target="_blank">JadeJung15</a></span><button class="plain" id="reset"><i data-icon="reset"></i><span data-t="reset"></span></button></footer>
+    <footer><span><a id="worldFoot" href="../index.html">← World</a> &nbsp;·&nbsp; <a href="https://github.com/JadeJung15" rel="noopener" target="_blank">JadeJung15</a></span><button class="plain" id="reset"><i data-icon="reset"></i><span data-t="reset"></span></button></footer>
   </main>
   <dialog id="dialog" aria-labelledby="heading">
     <div class="row"><h2 id="heading"></h2><button class="plain" id="close"><i data-icon="x"></i></button></div>

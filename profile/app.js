@@ -228,9 +228,10 @@ const defaults = () => ({
   village: true,
   badges: true,
 });
+const requestedLanguage = new URLSearchParams(location.search).get('lang') || navigator.language.slice(0, 2);
 let o = defaults(),
   d = sample,
-  locale = { ko: 'ko', en: 'en', ja: 'ja' }[navigator.language.slice(0, 2)] || 'en',
+  locale = ['ko', 'en', 'ja'].includes(requestedLanguage) ? requestedLanguage : 'en',
   phase = 'sample',
   pending = null,
   mode = 'light';
@@ -253,6 +254,7 @@ function status() {
 }
 function translate() {
   document.documentElement.lang = locale;
+  for (const id of ['worldLink', 'worldFoot']) $(id).href = '../index.html?lang=' + locale;
   $('lang').value = locale;
   for (const el of document.querySelectorAll('[data-t],[data-icon]')) {
     const { icon: k, t: id } = el.dataset;

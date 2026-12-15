@@ -242,7 +242,7 @@ function icon(key) {
   return '<svg aria-hidden="true" viewBox="' + view + '">' + inner + '</svg>';
 }
 
-const langKey = navigator.language.slice(0, 2);
+const langKey = new URLSearchParams(window.location.search).get('lang') || navigator.language.slice(0, 2);
 let lang = Object.hasOwn(labels, langKey) ? langKey : 'en';
 const nicknames = new Map();
 const requestedPet = new URLSearchParams(window.location.search).get('pet');
@@ -341,6 +341,9 @@ function translate() {
   $('season').value = season;
   $('season').setAttribute('aria-label', t.season);
   document.documentElement.lang = lang;
+  if ($('worldLink') && $('worldFoot')) {
+    for (const id of ['worldLink','worldFoot']) $(id).href = '../index.html?lang=' + lang;
+  }
   document.title = 'SNFX-Pet · ' + t.title;
   $('lang').value = lang;
   document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t[el.dataset.t]));

@@ -15,7 +15,9 @@ function build(data, savedAt, profile) {
     savedAt,
     profile: profile ? Pet.publicProfile(data, profile) : undefined,
   }).replaceAll('<', '\\u003c');
-  let html = read('index.html');
+  let html = read('index.html')
+    .replace(/<a class="brand" id="worldLink"[^>]*>([\s\S]*?)<\/a>/, '<div class="brand">$1</div>')
+    .replace(/<a id="worldFoot"[^>]*>[^<]*<\/a>/, '<b>SNFX-Pet</b>');
   const font = fs.readFileSync(path.join(__dirname, 'Galmuri11-Bold.woff2')).toString('base64');
   html = html
     .replaceAll(

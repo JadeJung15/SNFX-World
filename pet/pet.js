@@ -1275,6 +1275,8 @@ module.exports.lookup(config.user, AbortSignal.timeout(15000)).then(data => {
     );
   };
   const api = {
+    // SNFX-World shares the same drawing primitives and character sprites.
+    studio: { art, random, at, companion, paw, heart, berry, landscape, motion, sprite },
     buddies,
     profileSet,
     publicProfile,
