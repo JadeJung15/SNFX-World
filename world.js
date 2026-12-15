@@ -36,7 +36,12 @@ const places = [
     'Welcome a guest per commit and collect recipes.',
     'コミットでお客さんを迎え、レシピを集めよう。',
   ],
-  ['Train', '저장소 사이를 달리는 꼬마 기차', 'A train from repo to repo', 'リポジトリを巡る列車'],
+  [
+    'Train',
+    '보리와 저장소 역을 여행하며 스탬프를 모아요.',
+    'Ride with Bori and collect a stamp at each stop.',
+    'ボリとリポジトリの駅を巡り、スタンプを集めよう。',
+  ],
   [
     'Sky',
     'GitHub 스타를 이어 그리는 별자리',
@@ -87,7 +92,7 @@ function render(lang) {
   for (const key of ['active', 'future']) $(key).replaceChildren();
   places.forEach((spec) => {
     const key = spec[0].toLowerCase(),
-      active = ['profile', 'pet', 'room', 'garden', 'aquarium', 'cafe'].includes(key),
+      active = ['profile', 'pet', 'room', 'garden', 'aquarium', 'cafe', 'train'].includes(key),
       status = key === 'room' ? 'peek' : active ? 'open' : 'wip';
     const el = document.createElement(active ? 'a' : 'article');
     if (active) el.href = key + '/index.html?lang=' + lang;
@@ -96,7 +101,7 @@ function render(lang) {
       '<img src="art/' +
       key +
       '.svg' +
-      (key === 'garden' ? '?v=77184b3' : ['aquarium', 'cafe'].includes(key) ? '?v=' + key : '') +
+      (key === 'garden' ? '?v=77184b3' : ['aquarium', 'cafe', 'train'].includes(key) ? '?v=' + key : '') +
       '" alt=""><div class="placeBody"><div class="line"><h3>SNFX-' +
       spec[0] +
       '</h3><span class="tag ' +

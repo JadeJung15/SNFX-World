@@ -6,7 +6,7 @@
 
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
-[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸며 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
 
 ## 🍓 Pick a place
 
@@ -19,6 +19,40 @@ Take a pixel scene home to your GitHub README. Pick a place below or extract the
 | 🛏️ Decorate a room and spin a record. | 🌷 Grow a flower with every public commit. |
 
 Both [Profile](https://jadejung15.github.io/SNFX-World/profile/) and [Pet](https://jadejung15.github.io/SNFX-World/pet/) are part of SNFX World.
+
+## 🚂 [SNFX-Train](https://jadejung15.github.io/SNFX-World/train/)
+
+[![Bori drives a little red train through the cherry blossoms with Nabi, Mochi and Dubu](art/train.svg)](https://jadejung15.github.io/SNFX-World/train/)
+
+[한국어](https://jadejung15.github.io/SNFX-World/train/?lang=ko) · [English](https://jadejung15.github.io/SNFX-World/train/?lang=en) · [日本語](https://jadejung15.github.io/SNFX-World/train/?lang=ja)
+
+1. Try **Start at 0 → Ride 10 km** or load your GitHub username. Each public commit found by GitHub search adds 10 km. Use **Refresh** after committing. Search indexing can lag and totals can change.
+2. The train cycles through up to six public repository names from your 100 most recently pushed repositories, excluding forks and archives. The names are reassigned on refresh. They need not match the repository of a particular commit. Without an eligible repository the train uses the destination name.
+3. Collect all nine stamps and souvenirs. Tap a stamp to revisit your first arrival, or use the arrows to travel one commit at a time. After 340 km the train loops through all nine destinations, one per commit.
+
+| Distance | Destination | Souvenir |
+| --- | --- | --- |
+| 10 km | Meadow | Four-leaf clover |
+| 30 km | [Garden](https://jadejung15.github.io/SNFX-World/garden/) | Strawberry |
+| 50 km | Cherry blossom village | Flower charm |
+| 80 km | Seaside | Pearl shell |
+| 120 km | [Aquarium](https://jadejung15.github.io/SNFX-World/aquarium/) | Fish pin |
+| 160 km | Maple woods | Maple leaf |
+| 210 km | [Cafe](https://jadejung15.github.io/SNFX-World/cafe/) | Heart mug |
+| 270 km | Snow peak | Snowflake |
+| 340 km | Starlight city | Wishing star |
+
+Choose **Add to README** to capture the station on screen. Save the SVG next to your README and insert this line.
+
+```md
+![SNFX-Train](./snfx-train.svg)
+```
+
+For a newer picture, export again or extract the personalized ZIP and run `node update.cjs` with Node.js 20+. The updater includes your public username. It refreshes the adjacent SVG at the latest station and keeps your train color, lighting and motion setting. Review and commit it yourself. The demo ZIP omits the updater.
+
+**한국어** · **출발역으로 → 10km 출발**로 체험하거나 GitHub 아이디를 불러오세요. 공개 커밋마다 10km씩 달리고 최근 공개 저장소 이름을 최대 6개까지 역명으로 사용해요. 스탬프를 누르면 첫 방문 거리로 돌아가요. 정원과 수족관, 카페에서는 해당 장소에 놀러 갈 수 있어요. 새 커밋은 **다시 불러오기**로 확인한 뒤 README의 SVG를 교체하세요.
+
+**日本語** · **始発駅へ → 10km進む** で体験するか、GitHub ユーザー名を読み込んでください。公開コミットごとに10km進み、最近の公開リポジトリ名を最大6件まで駅名に使います。スタンプで初回の訪問地点に戻れます。庭、水族館、カフェにも遊びに行けます。コミット後は再読み込みして README の SVG を入れ替えてください。
 
 ## ☕ [SNFX-Cafe](https://jadejung15.github.io/SNFX-World/cafe/)
 
@@ -82,11 +116,10 @@ The SVG is a snapshot. Download it again to refresh it, or extract the personali
 
 | Place | Status | Plan |
 | --- | --- | --- |
-| 🚂 SNFX-Train | 개발 중 | A train between repositories |
 | 🌠 SNFX-Sky | 개발 중 | Constellations made of stars |
 | 🐣 SNFX-Farm | 개발 중 | A farm that grows as you code |
 
-These three places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
+These two places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
 
 ## 🎧 Room
 
@@ -102,6 +135,6 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)
