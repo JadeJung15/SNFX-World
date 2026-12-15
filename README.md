@@ -18,7 +18,7 @@ Take a pixel scene home to your GitHub README. Pick a place below or extract the
 | [![Bori's desk at night](art/room.svg)](https://jadejung15.github.io/SNFX-World/room/) | [![Four pals visiting a full flower garden](art/garden.svg)](https://jadejung15.github.io/SNFX-World/garden/) |
 | 🛏️ Decorate a room and spin a record. | 🌷 Grow a flower with every public commit. |
 
-The original [Profile](https://jadejung15.github.io/SNFX-Profile/) and [Pet](https://jadejung15.github.io/SNFX-Pet/) sites remain available.
+Both [Profile](https://jadejung15.github.io/SNFX-World/profile/) and [Pet](https://jadejung15.github.io/SNFX-World/pet/) are part of SNFX World.
 
 ## 🐠 [SNFX-Aquarium](https://jadejung15.github.io/SNFX-World/aquarium/)
 

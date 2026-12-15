@@ -297,7 +297,7 @@ test('the published README opens all four pets with matching portraits', () => {
     assert.equal(fs.readFileSync(__dirname + '/' + asset, 'utf8'), pet.icon(petKey));
     assert.ok(
       readme.includes(
-        'href="https://jadejung15.github.io/SNFX-Pet/?pet=' + petKey + '"><img src="' + asset + '"',
+        'href="https://jadejung15.github.io/SNFX-World/pet/?pet=' + petKey + '"><img src="' + asset + '"',
       ),
     );
   }

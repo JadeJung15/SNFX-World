@@ -2,17 +2,17 @@
 
 Pick a pixel pal for your GitHub profile. They eat strawberries after a commit and curl up under a blanket when you take a break.
 
-**[Play with a pet](https://jadejung15.github.io/SNFX-Pet/)** · [Source ZIP](https://github.com/JadeJung15/SNFX-Pet/archive/refs/heads/main.zip) · [SNFX-Profile](https://github.com/JadeJung15/SNFX-Profile) · [MIT](./LICENSE)
+**[Play with a pet](https://jadejung15.github.io/SNFX-World/pet/)** · [Source ZIP](https://github.com/JadeJung15/SNFX-World/archive/refs/heads/main.zip) · [SNFX-Profile](https://github.com/JadeJung15/SNFX-World/tree/main/profile) · [MIT](./LICENSE)
 
 <p align="center">
-  <a href="https://jadejung15.github.io/SNFX-Pet/"><img src="./example.svg" width="820" alt="Bori eating a strawberry on a cherry-blossom picnic at level 3. Illustration with sample data."></a>
+  <a href="https://jadejung15.github.io/SNFX-World/pet/"><img src="./example.svg" width="820" alt="Bori eating a strawberry on a cherry-blossom picnic at level 3. Illustration with sample data."></a>
 </p>
 
 <p align="center">
-  <a href="https://jadejung15.github.io/SNFX-Pet/?pet=fox"><img src="assets/fox.svg" height="38" alt="Bori the fox"></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://jadejung15.github.io/SNFX-Pet/?pet=cat"><img src="assets/cat.svg" height="38" alt="Nabi the cat"></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://jadejung15.github.io/SNFX-Pet/?pet=rabbit"><img src="assets/rabbit.svg" height="38" alt="Mochi the rabbit"></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://jadejung15.github.io/SNFX-Pet/?pet=puppy"><img src="assets/puppy.svg" height="38" alt="Dubu the puppy"></a>
+  <a href="https://jadejung15.github.io/SNFX-World/pet/?pet=fox"><img src="assets/fox.svg" height="38" alt="Bori the fox"></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://jadejung15.github.io/SNFX-World/pet/?pet=cat"><img src="assets/cat.svg" height="38" alt="Nabi the cat"></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://jadejung15.github.io/SNFX-World/pet/?pet=rabbit"><img src="assets/rabbit.svg" height="38" alt="Mochi the rabbit"></a>&nbsp;&nbsp;&nbsp;
+  <a href="https://jadejung15.github.io/SNFX-World/pet/?pet=puppy"><img src="assets/puppy.svg" height="38" alt="Dubu the puppy"></a>
 </p>
 
 <p align="center">Click a face to meet Bori, Nabi, Mochi or Dubu. 🐾</p>
@@ -21,7 +21,7 @@ Pick a pixel pal for your GitHub profile. They eat strawberries after a commit a
 
 ## Give your pet a home
 
-1. [Open the meadow](https://jadejung15.github.io/SNFX-Pet/) or extract the source ZIP and open `index.html` locally. The demo uses a sample total of 19 commits. Choose a pet, offer a berry or tuck your friend in.
+1. [Open the meadow](https://jadejung15.github.io/SNFX-World/pet/) or extract the SNFX World source ZIP and open `pet/index.html` locally. The demo uses a sample total of 19 commits. Choose a pet, offer a berry or tuck your friend in.
 2. Load your GitHub username. Choose a scarf and tap the name to change it. Each friend keeps its own nickname until you reset or reload. Select **Add to README** to get an SVG or a ZIP.
 3. Put `snfx-pet.svg` next to your repository's root `README.md`. Check for a file with the same name first. Paste the following line into your README.
 
@@ -29,9 +29,9 @@ Pick a pixel pal for your GitHub profile. They eat strawberries after a commit a
 ![SNFX-Pet](./snfx-pet.svg)
 ```
 
-**한국어** · [체험 페이지](https://jadejung15.github.io/SNFX-Pet/)를 열어 보세요. 여우 보리, 고양이 나비, 토끼 모찌, 강아지 두부 중 한 친구를 골라 주세요. GitHub 아이디를 불러온 뒤 이름과 목도리를 바꿀 수 있어요. **README에 데려가기**에서 SVG를 내려받아 저장소 최상위에 넣고 위 한 줄을 README에 추가하세요.
+**한국어** · [체험 페이지](https://jadejung15.github.io/SNFX-World/pet/)를 열어 보세요. 여우 보리, 고양이 나비, 토끼 모찌, 강아지 두부 중 한 친구를 골라 주세요. GitHub 아이디를 불러온 뒤 이름과 목도리를 바꿀 수 있어요. **README에 데려가기**에서 SVG를 내려받아 저장소 최상위에 넣고 위 한 줄을 README에 추가하세요.
 
-**日本語** · [体験ページ](https://jadejung15.github.io/SNFX-Pet/)を開き、GitHub のユーザー名を読み込みます。キツネ、ネコ、ウサギ、イヌから好きな子を選び、名前とマフラーを決めて **README に追加** を押してください。SVG をリポジトリ直下に置き、上の一行を README に追加します。
+**日本語** · [体験ページ](https://jadejung15.github.io/SNFX-World/pet/)を開き、GitHub のユーザー名を読み込みます。キツネ、ネコ、ウサギ、イヌから好きな子を選び、名前とマフラーを決めて **README に追加** を押してください。SVG をリポジトリ直下に置き、上の一行を README に追加します。
 
 ## 🌸 SNFX-Profile + SNFX-Pet
 
@@ -65,7 +65,7 @@ node update.cjs
 
 The updater reads public data and replaces only the sibling `snfx-pet.svg`. Review the result and commit the SVG yourself. No scheduled job or repository write access is needed.
 
-If a browser cannot load the search results, run the following from the source directory, replacing `USERNAME` with the login. Open the resulting `SNFX-Pet-USERNAME.html` in a browser. This portable file includes the username, count, latest commit time, snapshot time and local assets. Use a new filename to save another edition.
+If a browser cannot load the search results, run the following from the `pet/` directory, replacing `USERNAME` with the login. Open the resulting `SNFX-Pet-USERNAME.html` in a browser. This portable file includes the username, count, latest commit time, snapshot time and local assets. Use a new filename to save another edition.
 
 ```sh
 node snapshot.cjs USERNAME
@@ -80,4 +80,4 @@ The editor and command-line tools ask GitHub for [public commits by author](http
 
 No tokens, account passwords, trackers or third-party font requests. The browser sends the entered login to GitHub on load. Saved image content includes the pet name and public count. The personalized updater also contains the GitHub login.
 
-Run the offline tests with `node --test test.cjs`. The editor and updater share `pet.js`. The ZIP writer, seasonal landscape, palettes and village sprites are adapted from SNFX-Profile (b7300f8). The artwork is drawn with SVG and animated with CSS. Source and original artwork are licensed under [MIT](./LICENSE). [Jua](https://fonts.google.com/specimen/Jua) and [Galmuri11 Bold](https://github.com/quiple/galmuri) are distributed with their respective [Jua](./Jua-OFL.txt) and [Galmuri](./OFL.txt) font licenses.
+From `pet/`, run the offline tests with `node --test test.cjs`. The editor and updater share `pet.js`. The ZIP writer, seasonal landscape, palettes and village sprites are adapted from SNFX-Profile (b7300f8). The artwork is drawn with SVG and animated with CSS. Source and original artwork are licensed under [MIT](./LICENSE). [Jua](https://fonts.google.com/specimen/Jua) and [Galmuri11 Bold](https://github.com/quiple/galmuri) are distributed with their respective [Jua](./Jua-OFL.txt) and [Galmuri](./OFL.txt) font licenses.
