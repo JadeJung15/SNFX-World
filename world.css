@@ -197,7 +197,7 @@ footer a {
 }
 .destinations {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
 }
 .destination {
@@ -260,7 +260,7 @@ footer a {
 }
 .upcoming {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 18px;
 }
 .future {
@@ -296,16 +296,31 @@ footer a {
 .future .tag {
   font-size: 11px;
 }
+@media (min-width: 1041px) {
+  .place {
+    display: flex;
+    flex-direction: column;
+  }
+  .place .line { display: contents; }
+  .place h3 { font-size: 17px; }
+  .place p { flex: 1; }
+  .place .tag {
+    order: 1;
+    margin-top: 12px;
+    align-self: flex-start;
+  }
+}
+@media (min-width: 791px) and (max-width: 1040px) {
+  .destination { grid-column: span 2; }
+  .destination:nth-child(4) { grid-column: 2 / span 2; }
+}
 @media (max-width: 1040px) {
   .destinations {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 14px;
   }
   .place {
     padding: 12px;
-  }
-  .upcoming {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .welcome p {
     margin-top: 5px;

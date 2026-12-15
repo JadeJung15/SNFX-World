@@ -1,0 +1,293 @@
+/* Match World and Room's editor controls with lagoon accents. */
+.stage {
+  background: #51d4dd;
+}
+.fish {
+  cursor: pointer;
+}
+.reaction {
+  pointer-events: none;
+}
+.toolbar {
+  padding: 14px 19px 17px;
+  align-items: center;
+  gap: 12px;
+  background: #f4fbff;
+}
+#grow,
+#feed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+#grow {
+  color: #135177;
+  background: #d6f6ff;
+  border-color: #85d6e8;
+  box-shadow: 0 3px #85d6e8;
+}
+#newFish svg {
+  width: 32px;
+  height: 22px;
+}
+#feed {
+  color: #94403d;
+  background: #fff1dd;
+  border-color: #ffc38b;
+  box-shadow: 0 3px #ffc38b;
+}
+#empty {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding-inline: 5px;
+}
+#empty:hover {
+  text-decoration: underline;
+}
+#motion {
+  margin-left: auto;
+}
+.record {
+  padding: 15px 22px 17px;
+}
+#story,
+#next {
+  color: var(--muted);
+  font-size: 14px;
+}
+.details,
+#tanks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.details {
+  justify-content: space-between;
+  margin-top: 7px;
+  flex-wrap: wrap;
+}
+#tanks {
+  font-size: 13px;
+  color: #375587;
+  margin-left: auto;
+}
+#tanks button {
+  font: bold 23px/1 sans-serif;
+  padding: 0 8px;
+  min-height: 34px;
+  min-width: 35px;
+}
+#tanks button:disabled {
+  opacity: 0.42;
+}
+#total {
+  color: #174f74;
+}
+#owner {
+  margin-left: 8px;
+}
+#visited {
+  font-size: 15px;
+  color: var(--violet);
+}
+.edit h2 {
+  font-size: 18px;
+}
+.edit {
+  min-width: 0;
+  gap: 18px;
+}
+#book {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 7px;
+  margin: 12px 0 14px;
+}
+#book button {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  padding: 6px 1px 7px;
+  gap: 3px;
+  font-size: 12px;
+  color: #234a75;
+  background: #f5fbff;
+  border-color: #c5e5f4;
+  box-shadow: 0 3px #d7eef8;
+}
+#book svg {
+  width: 46px;
+  height: 33px;
+}
+#book small {
+  font:
+    650 12px/1.25 'Segoe UI',
+    sans-serif;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#book button:hover:enabled,
+#book button[aria-pressed='true'] {
+  background: #dcf7ff;
+  border-color: #418ab4;
+  box-shadow: 0 3px #6cbdd7;
+}
+#book button:disabled {
+  background: #f7f6fc;
+  border-color: var(--edge);
+  box-shadow: 0 3px var(--edge);
+  color: #67657c;
+  opacity: 1;
+}
+#book :disabled svg {
+  filter: brightness(0.48) grayscale(1);
+  opacity: 0.45;
+}
+#view i {
+  display: block;
+  width: 100%;
+  height: 24px;
+}
+#view label {
+  padding: 4px 4px 7px;
+}
+#pal label,
+#view label {
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thanks {
+    animation: thank 2.2s steps(10) both;
+  }
+  .snackDrop {
+    animation: pellet 0.74s steps(12) both;
+  }
+  @keyframes thank {
+    0%,
+    32% {
+      opacity: 0;
+    }
+    37%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-6px);
+      opacity: 0;
+    }
+  }
+  @keyframes pellet {
+    from {
+      transform: translateY(-30px);
+    }
+    90% {
+      opacity: 1;
+    }
+    to {
+      transform: translateY(7px);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 860px) {
+  .illustration {
+    position: static;
+  }
+  .collect {
+    order: 0;
+  }
+  .toolbar {
+    padding: 11px 13px 14px;
+  }
+  .record {
+    padding: 14px 16px;
+  }
+}
+@media (max-width: 560px) {
+  .roomTop {
+    align-items: flex-start;
+  }
+  .toolbar {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 10px 9px 13px;
+  }
+  .toolbar button {
+    font-size: 12px;
+    min-height: 39px;
+    padding: 6px 8px;
+  }
+  #empty {
+    padding-inline: 2px;
+  }
+  #newFish svg {
+    width: 23px;
+  }
+  #grow {
+    gap: 4px;
+  }
+  .record {
+    padding: 12px;
+  }
+  #next,
+  #story {
+    font-size: 13px;
+  }
+  #tanks {
+    font-size: 12px;
+    gap: 6px;
+  }
+  #pal label,
+  #view label {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 13px;
+  }
+}
+@media (max-width: 395px) {
+  #newFish {
+    display: none;
+  }
+  #book button {
+    font-size: 11px;
+  }
+  #book button:lang(ja) span {
+    font: 700 10px/1.5 'Yu Gothic UI', Meiryo, sans-serif;
+    letter-spacing: -0.7px;
+  }
+  .toolbar button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  .brand > svg {
+    width: 53px;
+  }
+  .brand > img {
+    width: 26px;
+  }
+  .language select {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 350px) {
+  #book button:lang(en) {
+    font-size: 10px;
+  }
+  .brand > img {
+    display: none;
+  }
+  .toolbar {
+    gap: 4px;
+  }
+}
+@media (max-width: 480px) and (min-height: 760px) {
+  .illustration {
+    position: sticky;
+  }
+  html {
+    scroll-padding-top: calc(49vw + 188px);
+  }
+}

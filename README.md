@@ -6,7 +6,7 @@
 
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
-[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭을 꾸며 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관을 꾸며 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
 
 ## 🍓 Pick a place
 
@@ -19,6 +19,26 @@ Take a pixel scene home to your GitHub README. Pick a place below or extract the
 | 🛏️ Decorate a room and spin a record. | 🌷 Grow a flower with every public commit. |
 
 The original [Profile](https://jadejung15.github.io/SNFX-Profile/) and [Pet](https://jadejung15.github.io/SNFX-Pet/) sites remain available.
+
+## 🐠 [SNFX-Aquarium](https://jadejung15.github.io/SNFX-World/aquarium/)
+
+[![Nabi dives among tropical fish above a coral reef](art/aquarium.svg)](https://jadejung15.github.io/SNFX-World/aquarium/)
+
+[한국어](https://jadejung15.github.io/SNFX-World/aquarium/?lang=ko) · [English](https://jadejung15.github.io/SNFX-World/aquarium/?lang=en) · [日本語](https://jadejung15.github.io/SNFX-World/aquarium/?lang=ja)
+
+1. Try **Start at 0 → Invite a fish** or load your GitHub username. Each indexed public commit adds one fish. Use **Refresh** after committing. Search indexing can lag and totals can change if commits stop appearing in public search.
+2. The first tank shows the latest 12 arrivals. Use the arrows to see earlier fish. Pick a diving buddy, feed the fish or find one of eight species in the guide.
+3. Choose **Add to README** to save the current tank. Put the SVG next to your README and paste this line.
+
+```md
+![SNFX-Aquarium](./snfx-aquarium.svg)
+```
+
+The SVG is a snapshot. Download it again or extract the personalized ZIP and run `node update.cjs` with Node.js 20+. The updater includes your public username and refreshes only the adjacent aquarium SVG with the latest tank. Review and commit the new image yourself. The demo ZIP omits the updater.
+
+**한국어** · **0마리부터 → 한 마리 초대**로 체험하거나 GitHub 아이디를 불러오세요. 공개 커밋마다 한 마리씩 찾아와요. 수조마다 최대 12마리씩 헤엄치고, 화살표로 먼저 온 물고기도 볼 수 있어요. 새 커밋은 **다시 불러오기**로 확인하고 README의 SVG를 교체하세요.
+
+**日本語** · **0匹から → 一匹呼ぶ** で体験するか、GitHub ユーザー名を読み込んでください。公開コミットごとに一匹増えます。水槽には最大12匹ずつ、先に来た魚も矢印で見られます。コミット後は再読み込みして README の SVG を入れ替えてください。
 
 ## 🌷 Garden
 
@@ -42,13 +62,12 @@ The SVG is a snapshot. Download it again to refresh it, or extract the personali
 
 | Place | Status | Plan |
 | --- | --- | --- |
-| 🐠 SNFX-Aquarium | 개발 중 | Fish swimming across your profile |
 | ☕ SNFX-Cafe | 개발 중 | A café run by pixel pals |
 | 🚂 SNFX-Train | 개발 중 | A train between repositories |
 | 🌠 SNFX-Sky | 개발 중 | Constellations made of stars |
 | 🐣 SNFX-Farm | 개발 중 | A farm that grows as you code |
 
-These five places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
+These four places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
 
 ## 🎧 Room
 
@@ -64,6 +83,6 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

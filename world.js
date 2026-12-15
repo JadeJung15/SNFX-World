@@ -24,7 +24,12 @@ const places = [
     'Grow a flower per commit and meet visiting pals.',
     'コミットで花を咲かせ、遊びに来た仲間に会おう。',
   ],
-  ['Aquarium', '물고기가 헤엄치는 작은 수족관', 'A tiny tank of swimming fish', '魚が泳ぐ小さな水族館'],
+  [
+    'Aquarium',
+    '커밋마다 찾아온 물고기에게 먹이를 주세요.',
+    'A new fish swims in with every commit.',
+    'コミットごとにやって来る魚にえさをあげよう。',
+  ],
   ['Cafe', '동물 친구들이 운영하는 카페', 'A café run by your pixel pals', '動物たちのカフェ'],
   ['Train', '저장소 사이를 달리는 꼬마 기차', 'A train from repo to repo', 'リポジトリを巡る列車'],
   [
@@ -77,7 +82,7 @@ function render(lang) {
   for (const key of ['active', 'future']) $(key).replaceChildren();
   places.forEach((spec) => {
     const key = spec[0].toLowerCase(),
-      active = ['profile', 'pet', 'room', 'garden'].includes(key),
+      active = ['profile', 'pet', 'room', 'garden', 'aquarium'].includes(key),
       status = key === 'room' ? 'peek' : active ? 'open' : 'wip';
     const el = document.createElement(active ? 'a' : 'article');
     if (active) el.href = key + '/index.html?lang=' + lang;
@@ -85,7 +90,7 @@ function render(lang) {
     el.innerHTML =
       '<img src="art/' +
       key +
-      (key === 'garden' ? '.svg?v=77184b3' : '.svg') +
+      (key === 'garden' ? '.svg?v=77184b3' : key === 'aquarium' ? '.svg?v=aquarium' : '.svg') +
       '" alt=""><div class="placeBody"><div class="line"><h3>SNFX-' +
       spec[0] +
       '</h3><span class="tag ' +

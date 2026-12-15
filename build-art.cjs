@@ -3,6 +3,7 @@
 const fs = require('node:fs'),
   path = require('node:path');
 const pet = require('./pet/pet.js'),
+  aquarium = require('./aquarium/aquarium.js'),
   garden = require('./garden/garden.js'),
   room = require('./room/room.js'),
   profile = require('./profile/fox.js');
@@ -39,6 +40,7 @@ world +=
   at(berry, 394, 94, 1);
 write('world', wrap(500, 110, world));
 write('garden', garden.scene({ total: 24 }));
+write('aquarium', aquarium.scene({ total: 10, pal: 'cat' }));
 write('room', room.scene({ pet: 'fox', time: 'night', theme: 'lavender', total: 24 }));
 write(
   'pet',
@@ -85,19 +87,6 @@ const colors = {
   x: 'ffffff',
 };
 const icons = {
-  aquarium: [
-    '........##....',
-    '.......#cc#...',
-    '....###.##....',
-    '...#oyo###..##',
-    '..#yyyyoyo##c#',
-    '.#yx#yyowyobb#',
-    '.#yy#yyowyoob#',
-    '..#yyyyowy##c#',
-    '...#ooooy#..##',
-    '....##oo#.....',
-    '......##......',
-  ],
   cafe: [
     '....#...#.....',
     '...#...#......',
