@@ -3,6 +3,7 @@
 const fs = require('node:fs'),
   path = require('node:path');
 const pet = require('./pet/pet.js'),
+  farm = require('./farm/farm.js'),
   observatory = require('./sky/sky.js'),
   train = require('./train/train.js'),
   cafe = require('./cafe/cafe.js'),
@@ -10,7 +11,7 @@ const pet = require('./pet/pet.js'),
   garden = require('./garden/garden.js'),
   room = require('./room/room.js'),
   profile = require('./profile/fox.js');
-const { art, companion, at, landscape, motion, heart, berry, sprite } = pet.studio;
+const { art, companion, at, landscape, motion, heart, berry } = pet.studio;
 const base = path.join(__dirname, 'art');
 fs.mkdirSync(base, { recursive: true });
 const write = (file, s) => fs.writeFileSync(path.join(base, file + '.svg'), s);
@@ -77,42 +78,4 @@ town +=
   at(berry, 117, 62, 0.65) +
   '</g></svg>';
 write('profile', town);
-const colors = {
-  '#': '382b51',
-  w: 'fff9e7',
-  p: 'ff849a',
-  s: 'db497e',
-  y: 'ffcb5a',
-  o: 'ed8558',
-  v: '9c80ec',
-  d: '6751a2',
-  m: '5dc79b',
-  g: '338878',
-  c: '90dcff',
-  b: '4180d1',
-  x: 'ffffff',
-};
-const icons = {
-  farm: [
-    '....###......',
-    '..##yoy###...',
-    '.#xyyyyyyy#..',
-    '.#yyyyyyyyy#.',
-    '#yy#yyyy#yy#.',
-    '#yyyoooo yyy#',
-    '#yppyooyppy#',
-    '. #yyyyyyyy#..',
-    '#w#yyyyyy#w#.',
-    '#ww##yy##ww#.',
-    '.#wwwwwwww#..',
-    '..########...',
-  ],
-};
-for (const [k, rows] of Object.entries(icons)) {
-  const normalized = rows.map((s) => s.replaceAll(' ', ''));
-  const w = Math.max(...normalized.map((s) => s.length));
-  write(
-    k,
-    wrap(16, 16, at(sprite(normalized, colors), Math.floor((16 - w) / 2), Math.floor((16 - rows.length) / 2))),
-  );
-}
+write('farm', farm.scene({ total: 42 }));

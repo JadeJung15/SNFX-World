@@ -6,7 +6,7 @@
 
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
-[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 밤에는 천문대에서 나만의 별자리를 만날 수 있어요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 농장에서 친구들과 작물을 수확하고, 밤에는 천문대에서 나만의 별자리를 만날 수 있어요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
 
 ## 🍓 Pick a place
 
@@ -19,6 +19,32 @@ Take a pixel scene home to your GitHub README. Pick a place below or extract the
 | 🛏️ Decorate a room and spin a record. | 🌷 Grow a flower with every public commit. |
 
 Both [Profile](https://jadejung15.github.io/SNFX-World/profile/) and [Pet](https://jadejung15.github.io/SNFX-World/pet/) are part of SNFX World.
+
+## 🌾 [SNFX-Farm](https://jadejung15.github.io/SNFX-World/farm/)
+
+[![Bori waters a spring field while Nabi feeds the chicks, Mochi pulls carrots and Dubu packs the harvest for the café](art/farm.svg)](https://jadejung15.github.io/SNFX-World/farm/)
+
+[한국어](https://jadejung15.github.io/SNFX-World/farm/?lang=ko) · [English](https://jadejung15.github.io/SNFX-World/farm/?lang=en) · [日本語](https://jadejung15.github.io/SNFX-World/farm/?lang=ja)
+
+공개 커밋 하나에 씨앗 한 알을 심어요. 세 번 더 커밋하면 수확할 수 있고, 물을 주면 한 단계 빨리 자라요. 동물에게 먹이를 주고 사계절의 농장을 README에 담아 보세요.
+
+公開コミットごとに種をまき、さらに3回のコミットで収穫できます。水やりで一段階成長します。動物にえさをあげて、好きな季節の農園を README に飾ろう。
+
+1. Start the demo at zero or load a GitHub username. Every indexed public commit plants one seed, cycling through strawberries, carrots, tomatoes, corn, potatoes and pumpkins. After three more commits it is ripe. **Water** advances growth one stage for the current commit. **Harvest** picks the oldest ripe crop. When the 36 plots fill up, replanting a plot automatically collects its previous crop.
+2. Collect 19 journal entries. Hens, cows and sheep produce an egg, milk and wool on arrival and every six commits after that. **Feed** adds one extra of each available product. Water and feed once per commit. The weather changes the scenery. It leaves your crop schedule intact.
+3. On a loaded account, care progress is stored locally in this browser under the public username. The demo has separate, temporary progress. Refresh after GitHub search indexes new public commits. No token or private data is required. The editor never writes to GitHub.
+
+| Public commits | 0 | 3 | 4 | 8 | 9 | 12 | 14 | 18 | 24 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| New arrivals | Chick | Hen | Barn | Cow | Orchard | Duck pond | Sheep | Greenhouse | Windmill |
+
+Choose a season, time of day and weather. Save the SVG beside your profile README and include this line.
+
+```md
+![SNFX-Farm](./snfx-farm.svg)
+```
+
+The SVG is a snapshot. Export again to include new chores, or extract your personalized ZIP and run `node update.cjs` with Node.js 20+ to refresh the adjacent SVG with new public commits. The updater contains your public username, care progress at export and scene settings. Review the image and commit it yourself. The demo ZIP omits the updater.
 
 ## 🌠 [SNFX-Sky](https://jadejung15.github.io/SNFX-World/sky/)
 
@@ -138,14 +164,6 @@ The SVG is a snapshot. Download it again to refresh it, or extract the personali
 
 **日本語** · お試しの庭で **種から → 一輪咲かせる** を押してみよう。ユーザー名を読み込むと公開コミットごとに一輪咲き、最近の24輪が花壇に残ります。コミット後は再読み込みして README の SVG を入れ替えてください。
 
-## 🚧 In development
-
-| Place | Status | Plan |
-| --- | --- | --- |
-| 🐣 SNFX-Farm | 개발 중 | A farm that grows as you code |
-
-Farm is marked on the map as a future stop. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
-
 ## 🎧 Room
 
 1. [Open Room](https://jadejung15.github.io/SNFX-World/room/) and pick a friend, an activity, a color and the weather. Live time follows your device. Rain and snow are manual choices.
@@ -160,6 +178,6 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

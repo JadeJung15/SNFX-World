@@ -197,7 +197,7 @@ footer a {
 }
 .destinations {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .destination {
@@ -230,8 +230,7 @@ footer a {
   font-size: clamp(17px, 1.55vw, 19px);
   letter-spacing: -0.025em;
 }
-.place p,
-.future p {
+.place p {
   margin-top: 6px;
   font-size: 14px;
   line-height: 1.5;
@@ -253,54 +252,6 @@ footer a {
 .peek {
   color: #6936bd;
   background: #efe6ff;
-}
-.wip {
-  color: #89500e;
-  background: #fff1c8;
-}
-.upcoming {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 520px;
-  gap: 12px 18px;
-}
-.future {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 15px;
-  background: #fff;
-  border-radius: 14px;
-  border: 1px solid var(--edge);
-}
-.future img {
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-  flex: none;
-}
-.future div {
-  flex: 1;
-  min-width: 0;
-}
-.future h3 {
-  font-size: 17px;
-}
-.future p {
-  font-size: 13px;
-  margin-top: 4px;
-}
-.future .line {
-  gap: 5px;
-  flex-wrap: wrap;
-}
-.future .tag {
-  font-size: 11px;
-}
-@media (min-width: 791px) and (max-width: 1060px) {
-  .destinations {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (max-width: 1040px) {
   .destinations {
@@ -336,7 +287,6 @@ footer a {
   .brand > img {
     width: 34px;
   }
-  .upcoming,
   .destinations {
     grid-template-columns: 1fr;
   }
@@ -361,14 +311,6 @@ footer a {
   }
   .heading h2 {
     font-size: 21px;
-  }
-  .future {
-    gap: 9px;
-    padding: 13px 11px;
-  }
-  .future img {
-    width: 43px;
-    height: 43px;
   }
   .journey > img {
     height: auto;
@@ -421,17 +363,6 @@ footer a {
     margin-top: 4px;
     max-width: none;
     text-wrap: initial;
-  }
-  .upcoming {
-    grid-template-columns: 1fr;
-    gap: 9px;
-  }
-  .future {
-    gap: 16px;
-  }
-  .future img {
-    width: 47px;
-    height: 47px;
   }
   .destination > img {
     width: 39%;

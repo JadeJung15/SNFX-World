@@ -48,61 +48,58 @@ const places = [
     'Find your repositories in the night sky.',
     '天文台でリポジトリの星座を探そう。',
   ],
-  ['Farm', '개발 기록으로 가꾸는 작은 농장', 'A farm that grows as you code', '開発の記録で育つ農場'],
+  [
+    'Farm',
+    '친구들과 밭을 돌보고 작물을 수확해요.',
+    'Tend the fields and bring in the harvest.',
+    '仲間と畑を育てて、作物を収穫しよう。',
+  ],
 ];
 const labels = {
   ko: {
     intro: 'GitHub 프로필에 담을 작은 픽셀 세상. 오늘은 어디에서 놀까요?',
     go: '놀러 가기',
-    soon: '만들고 있어요',
     open: '입장하기 ↗',
     peek: '미리보기 ↗',
-    wip: '개발 중',
     end: '마음에 드는 풍경을 README에 담아 보세요.',
   },
   en: {
     intro: 'A tiny pixel world for your GitHub profile. Where shall we go today?',
     go: 'Pick a place',
-    soon: 'Under construction',
     open: 'Enter ↗',
     peek: 'Preview ↗',
-    wip: 'In development',
     end: 'Take a little scene home to your README.',
   },
   ja: {
     intro: 'GitHub プロフィールに飾れる小さなドット絵の世界。今日はどこで遊ぶ？',
     go: '遊びに行く',
-    soon: 'ただいま制作中',
     open: '入る ↗',
     peek: 'プレビュー ↗',
-    wip: '開発中',
     end: '好きな景色を README に飾ろう。',
   },
 };
 const $ = (id) => document.getElementById(id);
 const requested = new URLSearchParams(location.search).get('lang') || navigator.language.slice(0, 2);
 $('heart').innerHTML = Pet.heart;
-$('berry').innerHTML = Pet.berry;
 function render(lang) {
   const t = labels[lang],
     index = ['ko', 'en', 'ja'].indexOf(lang) + 1;
   document.documentElement.lang = lang;
   $('lang').value = lang;
   document.querySelectorAll('[data-i]').forEach((el) => (el.textContent = t[el.dataset.i]));
-  for (const key of ['active', 'future']) $(key).replaceChildren();
+  $('active').replaceChildren();
   places.forEach((spec) => {
     const key = spec[0].toLowerCase(),
-      active = ['profile', 'pet', 'room', 'garden', 'aquarium', 'cafe', 'train', 'sky'].includes(key),
-      status = key === 'room' ? 'peek' : active ? 'open' : 'wip';
-    const el = document.createElement(active ? 'a' : 'article');
-    if (active) el.href = key + '/index.html?lang=' + lang;
-    el.className = active ? 'destination' : 'future';
+      status = key === 'room' ? 'peek' : 'open';
+    const el = document.createElement('a');
+    el.href = key + '/index.html?lang=' + lang;
+    el.className = 'destination';
     el.innerHTML =
       '<img src="art/' +
       key +
       '.svg' +
-      (key === 'garden' ? '?v=77184b3' : ['aquarium', 'cafe', 'train', 'sky'].includes(key) ? '?v=' + key : '') +
-      '" alt=""><div class="placeBody"><div class="line"><h3>SNFX-' +
+      (key === 'garden' ? '?v=77184b3' : ['aquarium', 'cafe', 'train', 'sky', 'farm'].includes(key) ? '?v=' + key : '') +
+      '" alt=""><div class="place"><div class="line"><h3>SNFX-' +
       spec[0] +
       '</h3><span class="tag ' +
       status +
@@ -111,8 +108,7 @@ function render(lang) {
       '</span></div><p>' +
       spec[index] +
       '</p></div>';
-    if (active) el.lastChild.className = 'place';
-    $(active ? 'active' : 'future').append(el);
+    $('active').append(el);
   });
 }
 $('lang').onchange = (e) => render(e.target.value);
