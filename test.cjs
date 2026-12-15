@@ -74,13 +74,15 @@ test('preview tiles and portable Pet edition are self-contained', () => {
     assert.doesNotMatch(svg, /undefined|NaN|<script|<image/);
   }
 });
-test('the README opens Garden and Aquarium and lists four future stops without a launch link', () => {
+test('the README opens Garden, Aquarium and Cafe and lists three future stops without a launch link', () => {
   const markdown = read('README.md');
   assert.ok(markdown.includes('[SNFX-Garden](https://jadejung15.github.io/SNFX-World/garden/)'));
   assert.ok(read('index.html').includes('href="garden/index.html"'));
   assert.ok(markdown.includes('[SNFX-Aquarium](https://jadejung15.github.io/SNFX-World/aquarium/)'));
   assert.ok(read('index.html').includes('href="aquarium/index.html"'));
-  for (const k of ['Cafe', 'Train', 'Sky', 'Farm']) {
+  assert.ok(markdown.includes('[SNFX-Cafe](https://jadejung15.github.io/SNFX-World/cafe/)'));
+  assert.ok(read('index.html').includes('href="cafe/index.html"'));
+  for (const k of ['Train', 'Sky', 'Farm']) {
     const line = markdown.split('\n').find((s) => s.includes('SNFX-' + k));
     assert.ok(line && line.includes('개발 중') && !line.includes(']('));
   }

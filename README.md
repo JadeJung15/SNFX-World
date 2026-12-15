@@ -6,7 +6,7 @@
 
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
-[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관을 꾸며 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸며 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
 
 ## 🍓 Pick a place
 
@@ -19,6 +19,26 @@ Take a pixel scene home to your GitHub README. Pick a place below or extract the
 | 🛏️ Decorate a room and spin a record. | 🌷 Grow a flower with every public commit. |
 
 Both [Profile](https://jadejung15.github.io/SNFX-World/profile/) and [Pet](https://jadejung15.github.io/SNFX-World/pet/) are part of SNFX World.
+
+## ☕ [SNFX-Cafe](https://jadejung15.github.io/SNFX-World/cafe/)
+
+[![Bori and Nabi prepare drinks while Mochi and Dubu serve sweets](art/cafe.svg)](https://jadejung15.github.io/SNFX-World/cafe/)
+
+[한국어](https://jadejung15.github.io/SNFX-World/cafe/?lang=ko) · [English](https://jadejung15.github.io/SNFX-World/cafe/?lang=en) · [日本語](https://jadejung15.github.io/SNFX-World/cafe/?lang=ja)
+
+1. Choose **Start at 0 → Invite a guest**, or load your GitHub username. Each indexed public commit brings one guest. The latest three sit at the tables. Use **Refresh** after committing. GitHub search can lag and the total can change if commits stop appearing in public search.
+2. Discover 12 recipes from coffee to parfait. Pick a recipe to see its ingredients and instructions. **Serve** gives it to the newest guest at the middle table. Decorations arrive at 1, 3, 5, 10, 20 and 30 visits.
+3. Pick daylight, sunset or night and choose **Add to README**. Place the SVG beside your README and insert the line below.
+
+```md
+![SNFX-Cafe](./snfx-cafe.svg)
+```
+
+The SVG captures the current scene, including the dish you served. Download it again to refresh it, or extract your personalized ZIP and run `node update.cjs` with Node.js 20+. The updater contains your public username and refreshes only the adjacent SVG with the latest guests and their original orders. Review and commit the updated image yourself. Demo ZIPs omit the updater.
+
+**한국어** · **0명부터 → 손님 초대**로 시작하거나 GitHub 아이디를 불러오세요. 공개 커밋마다 손님 한 명이 찾아와요. 도감에서 레시피를 골라 **대접하기**를 누르면 가운데 손님이 맛을 봐요. 새 커밋을 반영하려면 **다시 불러오기**로 갱신한 뒤 README의 SVG를 교체하세요.
+
+**日本語** · **0人から → 一人呼ぶ** で体験するか、GitHub ユーザー名を読み込んでください。公開コミットごとにお客さんが一人増えます。図鑑でレシピを選び、真ん中のお客さんにごちそうしましょう。コミット後は再読み込みして README の SVG を入れ替えてください。
 
 ## 🐠 [SNFX-Aquarium](https://jadejung15.github.io/SNFX-World/aquarium/)
 
@@ -62,12 +82,11 @@ The SVG is a snapshot. Download it again to refresh it, or extract the personali
 
 | Place | Status | Plan |
 | --- | --- | --- |
-| ☕ SNFX-Cafe | 개발 중 | A café run by pixel pals |
 | 🚂 SNFX-Train | 개발 중 | A train between repositories |
 | 🌠 SNFX-Sky | 개발 중 | Constellations made of stars |
 | 🐣 SNFX-Farm | 개발 중 | A farm that grows as you code |
 
-These four places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
+These three places are on the map as placeholders. A walkable SNFX World game is a future idea. Imagine riding the train with Bori and bringing strawberries from the garden to the café.
 
 ## 🎧 Room
 
@@ -83,6 +102,6 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)
