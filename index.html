@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffbf2">
+  <meta name="description" content="Meet a tiny pixel fox that grows with your public GitHub commits. Feed it a berry and take it home to your README.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>SNFX-Pet · GitHub</title>
+  <script defer src="pet.js"></script>
+  <script defer src="zip.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="icon.svg" alt="" width="45" height="44">
+        <svg viewBox="0 0 39 10" aria-label="SNFX" role="img" fill="currentColor">
+          <path d="M2 0h7v2H2v2h5v1h2v4H7v1H0V8h7V6H2V5H0V1h2zM11 10V0h2v1h1v2h1v1h1v2h1V0h2v10h-2V9h-1V7h-1V6h-1V4h-1v6zM21 10V0h8v2h-6v2h5v2h-5v4zM31 0h2v2h1v1h2V2h1V0h2v3h-1v1h-1v2h1v1h1v3h-2V8h-1V7h-2v1h-1v2h-2V7h1V6h1V4h-1V3h-1z"/>
+        </svg><span>Pet</span>
+      </div>
+      <nav>
+        <button id="help" class="plain"><i data-icon="book"></i><span data-t="guide"></span></button>
+        <label class="language"><i data-icon="globe"></i><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select><i data-icon="down"></i></label>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1><span data-t="title"></span><i data-icon="stars"></i></h1>
+      <p data-t="intro"></p>
+    </div>
+    <div class="layout">
+      <section class="board">
+        <div class="stage">
+          <div id="art"></div>
+          <div class="weather"><i data-icon="sun" id="sun"></i><span id="place"></span></div>
+          <button class="motion" id="motion"></button>
+          <button class="fox" id="fox"></button>
+          <div role="status" id="say"></div>
+        </div>
+        <div class="play">
+          <button id="pat"><i data-icon="heart"></i><span data-t="pat"></span></button>
+          <button id="feed"><i data-icon="berry"></i><span data-t="feed"></span></button>
+          <button id="rest"><i id="sleepIcon"></i><span id="restLabel"></span></button>
+        </div>
+      </section>
+      <section class="sheet">
+        <div class="row identity">
+          <div class="name"><input id="name" autocomplete="off" maxlength="24" size="6" spellcheck="false"><label for="name" id="edit"><i data-icon="edit"></i></label></div>
+          <span id="mode"></span>
+        </div>
+        <div class="growth">
+          <div class="row"><strong id="level"></strong><span id="xp"></span></div>
+          <progress id="meter"></progress>
+          <div class="row history"><span id="count"></span><span id="mood"></span></div>
+        </div>
+        <form id="account" novalidate>
+          <label for="username"><i data-icon="github"></i><span data-t="github"></span></label>
+          <div class="field"><input type="text" id="username" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="JadeJung15" maxlength="40"><button type="submit" id="load" data-t="load"></button></div>
+          <p id="notice" role="status"></p>
+        </form>
+        <fieldset>
+          <legend data-t="scarf"></legend>
+          <div id="colors"></div>
+        </fieldset>
+        <button class="cta" id="export"><i data-icon="download"></i><span data-t="export"></span></button>
+      </section>
+    </div>
+    <footer><span><b>SNFX-Pet</b> &nbsp;·&nbsp; <a href="https://github.com/JadeJung15" rel="noopener" target="_blank">JadeJung15</a></span><button class="plain" id="reset"><i data-icon="reset"></i><span data-t="reset"></span></button></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="heading">
+    <div class="row"><h2 id="heading"></h2><button class="plain" id="close"><i data-icon="x"></i></button></div>
+    <div id="instructions"><ol id="steps"></ol><p data-t="privacy"></p><a href="https://docs.github.com/en/search-github/searching-on-github/searching-commits" target="_blank" rel="noopener" data-t="docs"></a></div>
+    <div id="take">
+      <img id="preview" alt="" width="960" height="728">
+      <p id="snapshot"></p>
+      <div class="field"><button id="svg" class="cta"><i data-icon="download"></i>SVG</button><button id="zip"><i data-icon="box"></i>ZIP</button></div>
+      <p data-t="install"></p>
+      <div class="field"><input id="code" aria-label="Markdown" readonly><button id="copy" data-t="copy"></button></div>
+      <p id="result" role="status"></p>
+    </div>
+  </dialog>
+  <noscript>Please enable JavaScript to meet your fox.</noscript>
+</body>
+</html>
