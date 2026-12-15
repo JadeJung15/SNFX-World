@@ -1,20 +1,22 @@
 # 🦊 SNFX World
 
-![Bori, Nabi, Mochi and Dubu on a picnic](art/world.svg)
+[![Bori, Nabi, Mochi and Dubu on a picnic](art/world.svg)](https://jadejung15.github.io/SNFX-World/)
 
-Take a little pixel scene home to your GitHub README. Download the project, extract it, then open **[index.html](./index.html)** in your browser. Choose English, 한국어 or 日本語.
+**[🌏 Enter SNFX World](https://jadejung15.github.io/SNFX-World/?lang=en)** · [한국어](https://jadejung15.github.io/SNFX-World/?lang=ko) · [日本語](https://jadejung15.github.io/SNFX-World/?lang=ja) · [Source ZIP](https://github.com/JadeJung15/SNFX-World/archive/refs/heads/main.zip)
 
-압축을 풀고 최상위 `index.html`을 여세요. 한 곳에서 세 공간을 오갈 수 있습니다. 샘플은 인터넷 없이도 이용할 수 있어요. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
+
+[월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방을 꾸며 보세요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
 
 ## 🍓 Pick a place
 
-| [SNFX-Profile](profile/) | [SNFX-Pet](pet/) | [SNFX-Room](room/) |
+| [SNFX-Profile](https://jadejung15.github.io/SNFX-World/profile/) | [SNFX-Pet](https://jadejung15.github.io/SNFX-World/pet/) | [SNFX-Room](https://jadejung15.github.io/SNFX-World/room/) |
 | --- | --- | --- |
-| ![A little house](art/profile.svg) | ![Nabi's picnic](art/pet.svg) | ![Bori's desk at night](art/room.svg) |
+| [![A little house](art/profile.svg)](https://jadejung15.github.io/SNFX-World/profile/) | [![Nabi's picnic](art/pet.svg)](https://jadejung15.github.io/SNFX-World/pet/) | [![Bori's desk at night](art/room.svg)](https://jadejung15.github.io/SNFX-World/room/) |
 | 🏡 Open · 입장 가능 | 🐾 Open · 입장 가능 | 🛏️ Preview · 미리보기 |
 | Build a village from public repositories. | Raise a pet with public commits. | Decorate a room and spin a record. |
 
-The original [Profile](https://jadejung15.github.io/SNFX-Profile/) and [Pet](https://jadejung15.github.io/SNFX-Pet/) sites remain available. The local World preview includes both editors, their history and the first Room preview.
+The original [Profile](https://jadejung15.github.io/SNFX-Profile/) and [Pet](https://jadejung15.github.io/SNFX-Pet/) sites remain available. This repository brings both editors and their Git histories together with the first Room preview.
 
 ## 🚧 In development
 
@@ -31,7 +33,7 @@ These six places are on the map as placeholders. A walkable SNFX World game is a
 
 ## 🎧 Room
 
-1. Open `room/index.html` and pick a friend, an activity, a color and the weather. Live time follows your device. Rain and snow are manual choices.
+1. [Open Room](https://jadejung15.github.io/SNFX-World/room/) and pick a friend, an activity, a color and the weather. Live time follows your device. Rain and snow are manual choices.
 2. Try the sample room or load a GitHub username. The six decorations appear at 1, 5, 10, 20, 30 and 50 indexed public commits. No account token or private repository access is required.
 3. Select **Add to README**, save the SVG and place it next to your README. The ZIP includes the same SVG and a Markdown snippet.
 
