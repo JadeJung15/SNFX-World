@@ -71,443 +71,935 @@
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;')
       .replaceAll("'", '&apos;');
-  // Original Bori artwork. Coordinates inside the face are relative to the nose bridge.
-  const tones = ['f35879', '43baac', '9a79ee', '4186da'];
-  const ink = '#693640',
-    cocoa = '#884336',
-    cream = '#fff9e9';
-  const rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#${c}"/>`;
-  const draw = (d, fill, line = 'none', width = 1) =>
-    `<path d="${d}" fill="${fill}" stroke="${line}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const oval = (x, y, rx, ry, fill, line = 'none', width = 1) =>
-    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${line}" stroke-width="${width}"/>`;
-  const dot = (x, y, r, fill) => oval(x, y, r, r, fill);
-  const wrap = (content, transform = '', cls = '') =>
-    `<g transform="${transform}">${cls ? '<g class="' + cls + '">' + content + '</g>' : content}</g>`;
-  const at = (content, x = 0, y = 0, k = 1, angle = 0, cls = '') =>
-    wrap(content, `translate(${x} ${y}) rotate(${angle}) scale(${k})`, cls);
-  const both = (content) => content + wrap(content, 'scale(-1 1)');
-  const gradient = (id, colors, radial = false) => {
-    const kind = radial ? 'radialGradient' : 'linearGradient';
-    return (
-      '<' +
-      kind +
-      ' id="' +
-      id +
-      '" ' +
-      (radial ? '' : 'x2="0" y2="1"') +
-      '>' +
-      colors
-        .map((s, i) => '<stop offset="' + (100 * i) / (colors.length - 1) + '%" stop-color="' + s + '"/>')
-        .join('') +
-      '</' +
-      kind +
-      '>'
-    );
+  // SNFX-Profile b7300f8 by JadeJung15 (MIT). Shared palettes and landscape drawing.
+  const colors = {
+    spring: [
+      '9586e5',
+      'ffb7ce',
+      'fff1c0',
+      'b597da',
+      '8b76bc',
+      '6c62a0',
+      '504675',
+      'e58aba',
+      'ffa7c5',
+      'ffd1d1',
+      'fff4dc',
+      '688b87',
+      '89b587',
+      'c5d98e',
+      'e796c7',
+    ],
+    summer: [
+      '469ffa',
+      '8cdeed',
+      'fff4b6',
+      '7ec5d0',
+      '56a8bb',
+      '45869a',
+      '33516f',
+      '24898c',
+      '49b892',
+      '8bdd89',
+      'e3ffa4',
+      '237572',
+      '58ac68',
+      'a9e571',
+      'ffd069',
+    ],
+    autumn: [
+      'ac7dd4',
+      'ff927e',
+      'ffde93',
+      'cc799f',
+      'a56887',
+      '805268',
+      '643c59',
+      'bb5346',
+      'eb7546',
+      'ffac48',
+      'ffe591',
+      '8c5b49',
+      'd59248',
+      'ffd464',
+      'ffe58c',
+    ],
+    winter: [
+      '333577',
+      '777bd7',
+      'ffb9dd',
+      '897dc4',
+      '5e60a4',
+      '485386',
+      '363569',
+      '617abe',
+      '9babec',
+      'ccedff',
+      'ffffff',
+      '829eda',
+      'bdd9fc',
+      'f5fdff',
+      'ffffff',
+    ],
   };
-  function paints() {
-    return (
-      gradient('coat', ['#ffd175', '#ffa24e', '#ff874e', '#f87844']) +
-      gradient('belly', ['#fffef3', '#fff4df', '#ffdbbe']) +
-      gradient('ear', ['#ff898d', '#ffc3bd', '#fff1d8']) +
-      gradient('pupil', ['#3b2030', '#512633', '#8d4030', '#dd8142']) +
-      gradient('berry', ['#ff95a0', '#ff5272', '#ee345b']) +
-      gradient('blush', ['#ff8993', '#ffac9f', '#ffdbc0'], true) +
-      gradient('dusk', ['#393678', '#9277ba', '#efb2c4'])
+  function random(seed) {
+    let n = seed;
+    return () => (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296;
+  }
+  function art() {
+    const parts = [];
+    const add = (t) => parts.push(t);
+    function path(d, c, o = 1) {
+      if (d) add('<path d="' + d + '" fill="#' + c + '"' + (o === 1 ? '' : ' opacity="' + o + '"') + '/>');
+    }
+    function rect(x, y, w, h, c, o = 1) {
+      path('M' + x + ' ' + y + 'h' + w + 'v' + h + 'h-' + w + 'Z', c, o);
+    }
+    function start(x, y, k = 1, cl = '') {
+      add(
+        '<g transform="translate(' +
+          x +
+          ' ' +
+          y +
+          ') scale(' +
+          k +
+          ')">' +
+          (cl ? '<g class="' + cl + '">' : ''),
+      );
+    }
+    const end = (n = 1) => add('</g>'.repeat(n));
+    function sprite(p, ink) {
+      const runs = {};
+      p.forEach((row, y) => {
+        for (const m of row.matchAll(/(.)\1*/g)) {
+          const c = m[1],
+            w = m[0].length;
+          if (c !== '.') runs[c] = (runs[c] || '') + 'M' + m.index + ' ' + y + 'h' + w + 'v1h-' + w + 'Z';
+        }
+      });
+      for (const [c, d] of Object.entries(runs)) path(d, ink[c]);
+    }
+    return { add, path, rect, start, end, sprite, svg: () => parts.join('') };
+  }
+  function landscape(season, night, card) {
+    const [sky, pink, sun, hill, far, mid, near, leaf1, leaf2, leaf3, leaf4, soil, grass, turf, petal] = night
+      ? [
+          '292857',
+          '5f559a',
+          'd28fb7',
+          '897dc4',
+          '5e60a4',
+          '485386',
+          '363569',
+          '754881',
+          'aa729c',
+          'd29bbf',
+          'ffdef3',
+          '404b72',
+          '56688e',
+          '7896ab',
+          'ffc1d4',
+        ]
+      : colors[season];
+    const { add, path, rect, start, end, svg } = art();
+    const rng = random(4212),
+      pick = (n) => Math.floor(rng() * n);
+    const winter = season === 'winter',
+      W = 400;
+    add(
+      '<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#' +
+        sky +
+        '"/><stop offset=".44" stop-color="#' +
+        pink +
+        '"/><stop offset=".7" stop-color="#' +
+        sun +
+        '"/><stop offset="1" stop-color="#' +
+        hill +
+        '"/></linearGradient>' +
+        '<linearGradient id="shade" x2="1" y2="0"><stop stop-color="#201c48" stop-opacity=".84"/><stop offset=".31" stop-color="#2c2353" stop-opacity=".78"/><stop offset=".66" stop-color="#2c2559" stop-opacity="0"/></linearGradient>' +
+        '<radialGradient id="light"><stop stop-color="#fff9bd" stop-opacity=".88"/><stop offset="1" stop-color="#fff1c0" stop-opacity="0"/></radialGradient></defs>',
     );
-  }
-  const shine = draw('M0 -4 Q.5 -.5 3.5 0Q.5 .45 0 4Q-.5 .5 -3.5 0Q-.5 -.5 0 -4Z', '#fffef1');
-  const smallHeart =
-    draw('M0 4C-11 -2 -3 -8 0 -3C3 -8 11 -2 0 4Z', '#ff6a8b', '#ce4665', 0.55) +
-    oval(-2.8, -2.1, 1, 0.65, '#ffe8e5');
-  const heart = at(smallHeart, 4, 3.5, 0.65);
-  function flower(light = '#fffcde', shadow = '#ffd4ba', center = '#ffb134') {
-    let petals = '';
-    for (let i = 0; i < 5; i++)
-      petals += at(draw('M0 0C-5 -2 -3 -7 0 -5.8C3 -7 5 -2 0 0', light, shadow, 0.38), 0, 0, 1, i * 72);
-    return petals + dot(0, 0, 2, center) + dot(-0.65, -0.7, 0.65, '#fff4ad');
-  }
-  const fruit =
-    draw(
-      'M-16 -4C-16 -14 -9 -16 0 -13C9 -16 16 -13 16 -4C16 5 6 16 0 16C-6 16 -16 5 -16 -4Z',
-      'url(#berry)',
-      '#a83246',
-      1.18,
-    ) +
-    draw('M-13 -5Q-12 -11 -8 -11', 'none', '#ffd4cb', 2.7) +
-    dot(-13.5, -0.5, 1, '#fff0db') +
-    [
-      [-9, -3],
-      [-5, 2],
-      [1, -3],
-      [8, -4],
-      [9, 2],
-      [3, 6],
-      [-3, 9],
-      [0.5, 12],
-      [-9, 5],
-      [11, -8],
-      [-5, -7],
-    ]
-      .map(([x, y]) => oval(x, y, 0.8, 1.18, '#fff59a'))
-      .join('') +
-    draw('M0 -14Q-2 -17 1 -18', 'none', '#55804b', 2.15) +
-    draw(
-      'M0 -14Q-9 -21 -12 -14L-6 -12Q-10 -11 -10 -7Q-4 -7 -1 -11Q0 -5 4 -6Q5 -10 3 -12Q9 -9 12 -11Q11 -15 5 -15Q8 -16 8 -18Q3 -18 0 -14Z',
-      '#8fcb69',
-      '#488149',
-      0.9,
-    ) +
-    draw('M-8 -14L-4 -14M-5 -10L-3 -12', 'none', '#d8ee86', 1.1);
-  const berry = at(fruit.replace('url(#berry)', '#ff5d75'), 5, 5.6, 0.26, -12);
-  function eye(state) {
-    if (state === 'sleep') return draw('M-5 -1Q0 4 5 -1M3 .5l1 1.2', 'none', ink, 1.8);
-    if (state === 'love') return draw('M-5 1Q-.5 -6 5 1', 'none', ink, 2.2);
-    return (
-      '<g class="blink">' +
-      oval(0, 0, 5.65, 6.85, 'url(#pupil)', '#4f2930', 1) +
-      oval(-0.5, 1, 3.7, 4.1, '#482332') +
-      oval(-1.75, -2.9, 2.2, 2.14, '#fffefa') +
-      dot(2.5, 0.25, 0.95, 'white') +
-      oval(0.7, 4.4, 1.65, 0.8, '#ffbf78') +
-      dot(-2.2, 3.4, 0.64, '#fff4cb') +
-      '</g>'
+    add(
+      '<rect width="400" height="158" rx="0" fill="url(#sky)"/><circle cx="' +
+        (card ? 224 : 261) +
+        '" cy="58" r="57" fill="url(#light)"/><g shape-rendering="crispEdges">',
     );
+    function disc(x, y, r, col) {
+      let a = '';
+      for (let j = -r; j < r; j++) {
+        const w = Math.round(Math.sqrt(r * r - (j + 0.5) ** 2));
+        a += 'M' + (x - w) + ' ' + (y + j) + 'h' + w * 2 + 'v1h-' + w * 2 + 'Z';
+      }
+      path(a, col);
+    }
+    if (night || winter) {
+      const mx = card ? 222 : 196;
+      let moon = '';
+      for (let y = -16; y < 16; y++) {
+        const r = Math.round(Math.sqrt(256 - (y + 0.5) ** 2));
+        const cut = Math.round(Math.sqrt(Math.max(0, 196 - (y + 4.5) ** 2)));
+        const right = cut ? Math.min(r, 6 - cut) : r;
+        if (right > -r) moon += 'M' + (mx - r) + ' ' + (34 + y) + 'h' + (right + r) + 'v1H' + (mx - r) + 'Z';
+      }
+      path(moon, 'fff7d3');
+    } else {
+      disc(card ? 224 : 261, 58, 21, 'ffdcaf');
+      disc(card ? 224 : 261, 57, 20, 'fff7d3');
+    }
+    for (let j = 0; j < 43; j++) rect(pick(W), pick(76), 1 + pick(2), 1, 'fff4da', 0.75);
+    for (const [x, y, k] of [
+      [18, 46, 1.2],
+      [129, 24, 0.62],
+      [228, 62, 0.72],
+      [295, 24, 0.62],
+      [160, 55, 1],
+      [58, 13, 0.6],
+      [309, 53, 1],
+      [360, 28, 1],
+    ]) {
+      start(x, y, k);
+      path(
+        'M-39 2h12v-4h7v-4h6v-5h11v-4H8v5h6v6h8v4h11v2h16v3h-88z m-9 6h25v2h-25zm59 0h17v1H11z',
+        night ? 'cbb6df' : 'fff5da',
+        night ? 0.29 : 0.63,
+      );
+      path('M-26 2h10v-3h10v-4H7v3h7v4h13v3h-53z', 'ffbfcb', 0.45);
+      end();
+    }
+    function ridge(y0, amp, col, phase) {
+      let line = 'M0 159';
+      for (let x = 0; x < W; x += 2) {
+        const y =
+          Math.round(
+            y0 +
+              amp *
+                (0.5 * Math.sin((x + phase) * 0.08) +
+                  0.26 * Math.cos((x - phase) * 0.21) +
+                  0.55 * Math.sin(x * 0.034 + phase)),
+          ) + pick(2);
+        line += 'V' + y + 'h2';
+      }
+      path(line + 'V159Z', col);
+    }
+    ridge(81, 14, hill, 3);
+    ridge(90, 13, far, 42);
+    ridge(102, 10, mid, 61);
+    for (let x = 5; x < 400; x += 4) {
+      let y = 98 + Math.round(Math.sin(x * 0.032) * 5) + pick(8);
+      start(x, y, 0.3 + pick(4) * 0.09);
+      path('M0 0h2v5h2v3h2v4H4v2h3v3h2v2H4v2h4v3h3v3H-9v-3h3v-3h4v-2h-5v-2h2v-3h3v-2h-2V8h2V5h2Z', near);
+      end();
+    }
+    ridge(112, 6, near, 55);
+    rect(0, 114, 400, 44, mid);
+    for (let j = 0; j < 60; j++) rect(pick(390), 115 + pick(34), pick(15) + 2, 1, j % 3 ? hill : pink, 0.5);
+    for (let j = 0; j < 14; j++) rect(244 + pick(22), 114 + pick(28), pick(16) + 2, 1, sun, 0.8);
+    function tuft(x, y, k) {
+      start(x, y, k);
+      path('M-17 6v-9h5v-7h6v-5h10v2h6v5h5v6h3v10h-5v5H4v2H-7v-4h-7V6Z', leaf1);
+      path('M-17 4v-9h4v-6h7v-5H5v2h6v5h4v5h2v7h-5v4H5v-2h-7v4h-9v-6Z', leaf2);
+      path('M-16 -3v-4h3v-5h7v-5H4v2h7v5h3v5H7v4H3v-4h-7v4h-6v-4Z', leaf3);
+      for (let j = 0; j < 16; j++)
+        rect(-12 + pick(22), -12 + pick(16), 1 + pick(3), 1 + pick(2), j % 3 ? leaf4 : leaf1, 0.78);
+      end();
+    }
+    path('M396 0h-14v31h-6v15h-9v7h-11v-8h-7v-8h-7v17h8v8h13v17h-7v24h-9v18h-10v11h63V0Z', '513455');
+    path('M389 0h-5v37h-5v11h-7v6h-6v3h8v10h-5v24h-5v18h-7v14h13v-13h4V93h5V65h5V51h5Z', '91506b');
+    path('M397 55h-7v27h-5v24h-8v14h15v-18h5Z', '72425e');
+    for (const [x, y, k] of [
+      [399, 22, 1.8],
+      [368, 21, 1.6],
+      [334, 18, 1.25],
+      [318, 4, 1.2],
+      [351, 1, 1.35],
+      [389, 0, 1.6],
+      [354, 39, 0.68],
+      [397, 61, 0.9],
+      [0, 5, 1.4],
+      [28, 1, 1],
+      [8, 26, 0.85],
+      [400, 109, 1.3],
+      [365, 115, 0.75],
+      [241, 124, 0.64],
+      [222, 138, 1.1],
+    ])
+      tuft(x, y, k);
+    path('M0 132h170v6h49v-5h27v-6h25v-4h31v-3h60v4h38v34H0Z', soil);
+    path('M0 131h170v6h49v-6h27v-6h25v-4h31v-3h60v3h38v9h-32v4h-63v3h-53v5h-29v6h-90v-3H0Z', grass);
+    path('M211 132h35v-7h25v-4h31v-3h61v3h37v4h-45v-2h-48v3h-32v3h-23v5h-41z', turf);
+    for (let j = 0; j < 130; j++) {
+      const x = pick(400),
+        y = (x < 230 ? 140 : x < 276 ? 132 : 126) + pick(29);
+      rect(x, y, 2 + pick(6), 1 + pick(2), [grass, turf, near, soil][pick(4)], 0.7);
+    }
+    for (let j = 0; j < 35; j++) {
+      const x = 214 + pick(185),
+        y = (x < 252 ? 137 : 129) + pick(19);
+      if (x > 282 && x < 353 && y < 140) continue;
+      rect(x, y, 1, 4, soil);
+      rect(x - 1, y - 1, 3, 2, j % 3 ? 'fff9d5' : petal);
+      rect(x, y - 2, 1, 4, j % 3 ? 'fff9d5' : petal);
+      rect(x, y - 1, 1, 1, 'ffa055');
+    }
+    for (const [x, y] of [
+      [219, 22],
+      [292, 27],
+      [244, 15],
+      [193, 43],
+      [164, 13],
+      [273, 97],
+      [356, 82],
+      [229, 78],
+      [376, 98],
+    ]) {
+      start(x, y, 1, 'star');
+      path('M0 -4h1v3h1v1h2v1H2v1H1v3H0V2h-1V1h-2V0h2v-1h1Z', 'fffbd6');
+      end(2);
+    }
+    for (let j = 0; j < 22; j++) {
+      const x = 205 + pick(198),
+        y = pick(142);
+      if (x > (card ? 252 : 210) && x < (card ? 362 : 324) && y > 32 && y < 120) continue;
+      start(x, y, 1, j % 2 ? 'fall' : 'fall2');
+      path('M0 0h3v2H1v1h-2V1h1z', winter ? 'ffffff' : petal);
+      end(2);
+    }
+    return svg();
   }
+  // Bori uses SNFX-Profile's fox colors. Each row is one sprite scanline.
+  const tones = ['8859ec', 'ff678d', 'ff9251', '29b890', '459bff', '43507a'];
+  const ink = {
+    '#': '36223e',
+    f: 'ff9148',
+    s: 'db5835',
+    h: 'ffbf68',
+    w: 'fff7e6',
+    p: 'ff9b9d',
+    c: 'ffd8ad',
+    b: '944855',
+    r: 'ff507c',
+    d: 'c7315c',
+    g: '61b97f',
+    t: '357768',
+    l: 'f0d6ff',
+    y: 'ffda63',
+    x: 'ffffff',
+    j: 'ff808b',
+    v: 'bd97ff',
+    k: 'ffb5ab',
+  };
+  function sprite(rows, colors = ink) {
+    const p = art();
+    p.sprite(rows, colors);
+    return p.svg();
+  }
+  const at = (sprite, x, y, scale = 1, cls = '') => {
+    const p = art();
+    p.start(x, y, scale, cls);
+    p.add(sprite);
+    p.end(cls ? 2 : 1);
+    return p.svg();
+  };
+  function pair(sprite, x, y) {
+    return at(sprite, x, y) + '<g transform="translate(1 0) scale(-1 1)">' + at(sprite, x, y) + '</g>';
+  }
+  const heart = sprite(['.dd..dd.', 'drrddrrd', 'dxrrrrrd', 'drrrrrrd', '.drrrrd.', '..drrd..', '...dd...']);
+  const berry = sprite([
+    '...tt.t...',
+    '..tggggt..',
+    '.ddtgttdd.',
+    'dxxrgrrrrd',
+    'dxrrryrrrd',
+    'drryrrryrd',
+    '.drrryrrd.',
+    '.dryrrrdd.',
+    '..drrrdd..',
+    '...dddd...',
+  ]);
   function face(state, level) {
-    const sleep = state === 'sleep',
-      happy = state === 'love';
-    const ear =
-      draw('M-38 -6Q-46 -24 -42 -44C-40 -55 -35 -55 -28 -50Q-16 -43 -10 -30Z', 'url(#coat)', cocoa, 1.65) +
-      draw('M-36 -15Q-43 -33 -37 -45Q-34 -47 -28 -41L-17 -28Z', 'url(#ear)', '#ce683f', 1.08) +
-      draw('M-37 -19L-37 -31L-33 -28L-31 -36L-27 -30L-23 -32L-21 -24Z', cream) +
-      draw('M-40 -42Q-39 -49 -36 -49', 'none', '#ffeaab', 1.5);
-    const shape =
-      'M-38 -14Q-34 -26 -15 -31Q-18 -35 -22 -34Q-15 -40 -5 -34Q-5 -37 -8 -40Q1 -40 5 -33Q10 -37 14 -36Q12 -34 11 -32Q31 -30 38 -14Q43 -6 43 2Q46 5 49 4Q48 9 44 11Q48 11 49 14Q46 17 41 18Q43 19 43 21Q30 32 0 32Q-30 32 -43 21Q-43 19 -41 18Q-46 17 -49 14Q-48 11 -44 11Q-48 9 -49 4Q-46 5 -43 2Q-43 -6 -38 -14Z';
-    const muzzle =
-      'M-47 7C-40 6 -32 5 -26 9C-18 14 -14 13 -8 10Q0 5 8 10C14 13 18 14 26 9C32 5 40 6 47 7L42 12L47 14L39 18L42 21Q27 31 0 31Q-27 31 -42 21L-39 18L-47 14L-42 12Z';
-    let head =
-      both(ear) +
-      draw(shape, 'url(#coat)', cocoa, 1.8) +
-      draw('M-32 -18Q-24 -28 -11 -29L-14 -33Q-9 -33 -4 -30L-3 -36L3 -29Q-19 -28 -32 -18', '#ffdc89') +
-      draw(muzzle, 'url(#belly)') +
-      draw(shape, 'none', cocoa, 1.75);
-    head += both(
-      oval(-28, 13.3, 8.6, 4.65, 'url(#blush)') +
-        draw('M-31 12l-1 2m4 -2 -1 2m4 -2 -1 2', 'none', '#f67483', 1.05) +
-        draw('M-24 -6Q-21 -8.8 -18 -8', 'none', '#fff2bf', 2.7) +
-        oval(-32, -2, 1.8, 1.2, '#ffc175') +
-        dot(-28, -3, 0.8, '#ffe5a2'),
+    // Mirror the fur, but keep the eye highlights on the same side.
+    const left = [
+      '....###............',
+      '...#hhh##..........',
+      '..#hhffhf##........',
+      '..#hffffff##.......',
+      '..#hffwwwfff#....#.',
+      '..#hfwwwwwfff####hh',
+      '..#hfwpppwwfffhhhhh',
+      '..#ffwppppwfhhhhfff',
+      '..#ffwpppfhhhhfffff',
+      '..#ffwpffhhffffffff',
+      '..#fffhhhhfffffffff',
+      '...#fhhffffffffffff',
+      '...#hffffffffffffff',
+      '..#hfffffffffffffff',
+      '..#ffffffffffffffff',
+      '.#fffffffffffffffff',
+      '.#fffffffffffffffff',
+      '.#fffffffffffffffff',
+      '#ffffffffffffffffff',
+      '#fffffwwfffffffffff',
+      '.#fwwwwwwwwffffffww',
+      '#wwwwwwwwwwwwwwwwww',
+      '#wwwwwwwwwwwwwwwwww',
+      '.##wwwwwwwwwwwwwwww',
+      '..#cwwwwwwwwwwwwwww',
+      '...##cwwwwwwwwwwwww',
+      '.....##ccwwwwwwwwww',
+      '.......###ccccccccc',
+      '..........#########',
+    ];
+    const fur = left.map((row) => row + row.at(-1) + Array.from(row).reverse().join(''));
+    fur[3] = '..#hffffff##....##....#....##ffffffh#..';
+    fur[4] = '..#hffwwwfff####hh####h####fffwwwffh#..';
+    fur[5] = '..#hfwwwwwfffhhhhhhhhhhhhhhhfwwwwwfh#..';
+    const eye = sprite(['.###.', '#xx##', '#xx##', '#####', '###x#', '#bbb#', '.###.']);
+    const shut = sprite(['#...#', '.###.']);
+    const smiling = sprite(['.###.', '##.##', '#...#']);
+    const blush = sprite(['.pppp.', 'pkpkpp', '.pppp.']);
+    const p = art();
+    p.add(at(sprite(fur), -19, 0));
+    p.add(pair(sprite(['.hh.', 'hh..']), -12, 11));
+    p.add(pair(blush, -15, 20));
+    if (state === 'love' || state === 'sleep') p.add(pair(state === 'sleep' ? shut : smiling, -11, 17));
+    else {
+      p.add('<g class="look">' + at(eye, -11, 14) + at(eye, 7, 14) + '</g>');
+      p.add('<g class="blink" opacity="0">' + pair(shut, -11, 17) + '</g>');
+    }
+    p.add(at(sprite(['###', '.#.']), -1, 20));
+    p.add(
+      at(
+        sprite(state === 'eat' || state === 'love' ? ['#.#.#', '.###.', '.#r#.', '..#..'] : ['#.#.#', '.#.#.']),
+        -2,
+        22,
+      ),
     );
-    for (const x of [-18, 18]) head += at(eye(state), x, sleep ? 7 : 5.5);
-    head +=
-      draw('M-3 10Q0 8.6 3 10Q3.5 11.4 0 13Q-3.5 11.4 -3 10Z', ink, ink, 0.55) +
-      oval(-1, 10.45, 0.8, 0.42, '#dc8b79');
-    if (happy || state === 'eat') {
-      head +=
-        draw('M-4 15Q-3 23 0 23Q3 23 4 15Z', '#753340', ink, 0.9) +
-        draw('M-2.7 20Q0 17 2.7 20Q0 25 -2.7 20', '#ff90a0');
-    }
-    head += draw('M-5 14Q-3.2 17 0 14Q3.2 17 5 14', 'none', ink, 1.22);
     if (level >= 3) {
-      head += at(
-        draw('M-1 0Q-5 -9 4 -12Q7 -4 -1 0M3 0Q8 -8 15 -5Q12 1 3 0', '#88bf67', '#689750', 0.98) +
-          at(flower(level >= 5 ? '#ff9fbb' : '#fff6dc', '#bf6844', '#ffb329'), 0, 0, 1.5, 14) +
-          at(flower('#ffafb9', '#ce6763', '#fff0a3'), 8, 6, 0.76, 13),
-        28,
-        -22,
-        1,
-        -6,
-      );
-    }
-    return head;
-  }
-  function fox(state, color, level) {
-    const sleeping = state === 'sleep',
-      happy = state === 'love',
-      eating = state === 'eat';
-    const tail =
-      draw(
-        'M13 53C21 29 39 42 43 16Q43 13 46 18Q51 15 51 1C75 15 74 40 58 53Q38 67 13 53Z',
-        'url(#coat)',
-        cocoa,
-        1.9,
-      ) +
-      draw('M44 18L47 20Q52 17 52 3Q69 16 67 33L61 30L61 35L53 28L50 33L46 27L40 29Z', 'url(#belly)') +
-      draw('M51 1C75 15 74 40 58 53Q38 67 13 53', 'none', cocoa, 1.9) +
-      draw('M40 54Q50 53 57 46', 'none', '#ffb361', 3.4);
-    const foot =
-      oval(0, 0, 9.3, 10.2, 'url(#belly)', cocoa, 1.5) +
-      oval(0, 2.4, 4.25, 3.3, '#ff9b99') +
-      dot(-4, -1.9, 1.65, '#ffaba1') +
-      dot(0, -3.7, 1.8, '#ffaba1') +
-      dot(4, -1.9, 1.65, '#ffaba1');
-    if (sleeping) {
-      let z = draw('M-3 -3H3L-3 3H3', 'none', '#fff4ae', 1.75);
-      return (
-        oval(-17, 50, 50, 11, '#e4cffa', '#9d7caa', 1.3) +
-        draw('M-14 55Q-19 4 29 1C54 -1 66 20 66 45Q63 59 23 60Z', '#' + color, '#653f68', 1.8) +
-        draw('M7 13Q45 -6 59 31Q51 24 44 31Q30 17 7 24Z', '#ffffff42') +
-        at(face('sleep', level), -16, 24, 0.98, -6, 'breath') +
-        draw('M11 57Q30 36 22 8Q27 2 33 5Q43 30 25 59Z', '#fff6dd', '#976578', 1.1) +
-        at(shine, 47, 24, 1.6) +
-        at(shine, 52, 39, 1.1) +
-        at(shine, 37, 46, 0.92) +
-        [-34, 13]
-          .map((x) =>
-            at(oval(0, 0, 7, 4.6, cream, cocoa, 1.3) + draw('M-2 1v3M2 1v3', 'none', '#e39671', 0.9), x, 56),
-          )
-          .join('') +
-        at(z, 23, -9, 0.78, -9, 'float') +
-        at(z, 34, -16, 1.15, 8, 'float late') +
-        at(z, 48, -24, 1.5, 10, 'float later')
-      );
-    }
-    let art =
-      at(tail, 12, -1, 0.96, 0, 'tail') +
-      oval(0, 38, 29, 23, 'url(#coat)', cocoa, 1.8) +
-      oval(0, 43, 19, 16, 'url(#belly)') +
-      draw('M12 34Q23 32 33 47L28 56Q15 51 12 34Z', '#' + color, cocoa, 1.25) +
-      draw('M26 50l4 -5', 'none', '#ffffffb0', 2.8) +
-      oval(0, 30, 28, 8.8, '#' + color, cocoa, 1.6) +
-      draw('M-22 32Q0 38 23 31', 'none', '#ffffff77', 1.8) +
-      both(at(foot, -21.5, 52, 0.99, -28)) +
-      at(face(state, level), 0, 0, 1, happy ? -7 : -2, eating ? 'bite' : 'breath');
-    if (eating) {
-      const paws = both(
+      p.add(
         at(
-          oval(0, 0, 6.4, 7.9, 'url(#belly)', cocoa, 1.35) +
-            draw('M0 -4l1 -2M3 -2l1 -2', 'none', '#e6926c', 1.05),
-          -15,
-          40,
-          1,
-          25,
+          sprite(
+            [
+              '.......tt',
+              '..###.tgt',
+              '.#www#gt.',
+              '##www##tt',
+              '#wwywww#t',
+              '#wyyyww#.',
+              '.##ww##..',
+              '..#ww#...',
+              '...##....',
+            ],
+            { ...ink, w: level >= 5 ? 'ff9bba' : ink.w },
+          ),
+          9,
+          6,
         ),
       );
-      art += at(at(fruit, 0, 39, 1.04, -39) + paws, 0, 0, 1, 0, 'snack');
-    } else {
-      art += both(at(foot, happy ? -22 : -11, happy ? 32 : 40, 0.69, happy ? -25 : 18));
-      art += at(smallHeart, 0, 38, 1.1);
     }
-    return art;
+    return p.svg();
   }
-  function meadow(night) {
-    const sky = ['#9edffc', '#e4f9f8', '#fff5d9'];
-    const trees = night
-      ? ['#805e9f', '#af74af', '#cb8bbc', '#efadd4']
-      : ['#f28baa', '#ffaabe', '#ffc4d2', '#ffdfdf'];
-    const grass = night ? ['#6d83a3', '#405c85', '#3c486e'] : ['#c4e997', '#a4d988', '#71bc83'];
-    const white = night ? '#ffeeba' : '#fffdfa';
-    let out =
-      '<defs>' +
-      paints() +
-      gradient('sky', sky) +
-      gradient('lawn', grass) +
-      '<pattern id="check" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(-17)"><rect width="9" height="9" fill="#fff6e7"/><path d="M0 0h4.5v9H0ZM0 0h9v4.5H0Z" fill="#ff769e" fill-opacity=".37" fill-rule="evenodd"/><path d="M0 0h4.5v4.5H0Z" fill="#ff97ac"/></pattern></defs>' +
-      '<rect width="240" height="150" fill="url(#' +
-      (night ? 'dusk' : 'sky') +
-      ')"/>';
-    let random = 99;
-    const rand = (n) => ((random = (random * 16807) % 2147483647) / 2147483647) * n;
-    const cloud = draw(
-      'M0 0C-8 0 -6 -8 1 -8Q4 -17 14 -12C25 -34 43 -21 41 -12Q50 -16 53 -8C66 -11 66 1 57 0Z',
-      '#ffffffce',
-    );
-    if (night) {
-      out += draw('M166 15A13 13 0 1 0 181 32Q162 33 166 15Z', '#ffefaa');
-      for (let i = 0; i < 46; i++) out += dot(rand(240), rand(70), rand(0.56) + 0.18, white);
+  const tail = sprite([
+    '.............###..',
+    '...........##ww#..',
+    '..........#wwww#..',
+    '........##wwwww#..',
+    '.......#wwwwwww#..',
+    '......#wwwwwwww#..',
+    '......#wwwwwwwc#..',
+    '.....#hwwfwwwfw#..',
+    '.....#hffhfwfffc#.',
+    '....#hhfffffffff#.',
+    '...#hhfffffffffs#.',
+    '..#hhffffffffffs#.',
+    '.#hfffffffffffss#.',
+    '#fffffffffffsss#..',
+    '#fffffffffsss##...',
+    '#sssssssss###.....',
+    '.#########........',
+  ]);
+  const paw = sprite(['..###..', '.#www#.', '#wwwww#', '#wwwww#', '#cwwwc#', '.##c##.', '..##...']);
+  const foot = sprite([
+    '..####..',
+    '.#wwww#.',
+    '#wwpwpw#',
+    '#wpwwww#',
+    '#wwwppw#',
+    '#cwpppw#',
+    '.#cwwc#.',
+    '..####..',
+  ]);
+  const fruit = sprite([
+    '....tt....tt...',
+    '..ttggttttgt...',
+    '.drtggggggtdd..',
+    'drrrttggttrrrd.',
+    'dxxrrrttrrryrrd',
+    'dxxryrrrrrrrrrd',
+    'drrrrrrryrrrrdd',
+    '.dryrrrrrrrydd.',
+    '.ddrryrrrrrrdd.',
+    '..ddrrrrryrdd..',
+    '...ddrrrrrdd...',
+    '.....ddrdd.....',
+    '.......d.......',
+  ]);
+  const spark = sprite(['..w..', '..w..', 'wwyww', '..w..', '..w..']);
+  function bori(state, color, level) {
+    const p = art(),
+      colors = { ...ink, a: color };
+    const nap = state === 'sleep',
+      happy = state === 'love',
+      food = state === 'eat';
+    if (nap) {
+      p.add(
+        at(
+          sprite([
+            '..#######################################..',
+            '.#lllllllllllllllllllllllllllllllllllllll#.',
+            '#wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#',
+            '#ccccccccccccccccccccccccccccccccccccccccc#',
+            '.#########################################.',
+          ]),
+          -27,
+          36,
+        ),
+      );
+      p.add(at(face(state, level), -7, 10, 1, 'breathe'));
+      p.add(
+        at(
+          sprite(
+            [
+              '...###########.........',
+              '..#wwwaaaaaaaa###......',
+              '..#wwlaaaaaaaaaaa##....',
+              '..#wwlaaaaaaaaaaaaa#...',
+              '..#wwlaaaaaaaaaaaaaa#..',
+              '..#wwlaaaaaaaaaaaaaa#..',
+              '..#wwlaaaaaaaaaaaaaaa#.',
+              '.#wwlaaaaaaaaaaaaaaaa#.',
+              '.#wwlaaaaaaaaaaaaaaaa#.',
+              '.#wwlaaaaaaaaaaaaaaaaa#',
+              '.#wlaaaaaaaaaaaaaaaaaa#',
+              '#wwlaaaaaaaaaaaaaaaaaa#',
+              '#wwlaaaaaaaaaaaaaaaaaa#',
+              '#wwlaaaaaaaaaaaaaaaaaa#',
+              '#llaaaaaaaaaaaaaaaaaaa#',
+              '#aaaaaaaaaaaaaaaaaaaaa#',
+              '#aaaaaaaaaaaaaaaaaaaa#.',
+              '.####################..',
+            ],
+            colors,
+          ),
+          6,
+          23,
+        ),
+      );
+      p.add(at(spark, 17, 26));
+      p.add(at(spark, 21, 33, 0.8));
+      p.add(at(spark, 13, 34, 0.6));
+      const z = sprite(['wwwww', '...w.', '..w..', '.w...', 'wwwww']);
+      p.add(at(z, 14, 13, 1, 'float'));
+      p.add(at(z, 21, 5, 1.5, 'float'));
+      const snooze = sprite(['..####..', '.#wwww#.', '#wwwwww#', '#wcwwcw#', '.######.']);
+      p.add(at(snooze, -21, 36));
+      p.add(at(snooze, -3, 36));
     } else {
-      out +=
-        at(cloud, 29, 45, 0.85, 0, 'drift') +
-        at(cloud, 143, 25, 0.53, 0, 'drift') +
-        at(cloud, 160, 57, 1.06, 0, 'drift');
-    }
-    out +=
-      draw('M0 60Q32 47 83 74Q119 90 155 63Q197 40 240 64V114H0Z', night ? '#786799' : '#a8d9ba') +
-      draw('M0 58Q48 90 93 77Q141 68 170 78Q203 93 240 60V116H0Z', night ? '#66669c' : '#83c8a0');
-    for (let i = 0; i < 30; i++) out += dot(i * 9, 84 + rand(4), rand(6) + 7, night ? '#595789' : '#72b590');
-    out += draw('M0 84Q45 90 110 86Q175 82 240 87V120H0Z', night ? '#9a9ad1' : '#a0e1eb');
-    for (let i = 0; i < 26; i++) {
-      const x = rand(235),
-        y = 88 + rand(10);
-      out += draw('M' + x + ' ' + y + 'h' + (1 + rand(9)), 'none', '#fffaf280', 0.7);
-    }
-    out += draw('M0 90Q61 101 106 98T240 91V150H0Z', 'url(#lawn)');
-    for (const side of [1, -1]) {
-      let tree =
-        draw('M0 23H13C5 36 53 17 55 9Q55 35 21 39Q12 75 35 99L0 105Z', night ? '#664e75' : '#b66b59') +
-        draw('M6 29Q9 69 20 91', 'none', night ? '#936784' : '#dd8c69', 6);
-      for (let j = 0; j < 4; j++) {
-        for (let i = 0; i < 10; i++) {
-          const x = i * 8 + rand(5) - 6;
-          const y = 55 - 1.02 * x + rand(7) - j * 9;
-          tree += dot(x, y, 12 + rand(8), trees[j]);
-          if (j > 0) tree += dot(x + 6, y + 10, rand(3) + 1, trees[Math.min(3, j + 1)]);
-        }
-      }
-      for (let i = 0; i < 15; i++) {
-        const x = rand(57),
-          y = rand(60 - x);
-        tree += at(flower('#ffebef', '#ffb4c2', '#ff9f9b'), x, y, 0.28 + rand(0.35), rand(45));
-      }
-      for (let i = 0; i < 10; i++) tree += dot(i * 5, 94 + rand(8), rand(5) + 6, night ? '#455b7f' : '#77c58d');
-      for (let i = 0; i < 12; i++)
-        tree += at(
-          flower(i % 3 ? '#fffadb' : '#ffc2d0', '#ffffff55', '#ffbc4e'),
-          rand(48),
-          94 + rand(12),
-          rand(0.3) + 0.24,
-        );
-      out += wrap(tree, side === 1 ? '' : 'translate(240 0) scale(-1 1)');
-    }
-    for (let i = 0; i < 120; i++) {
-      out += oval(rand(240), 100 + rand(48), rand(1.9) + 0.7, 0.55, i % 2 ? '#fffbd96b' : '#45845335');
-    }
-    out +=
-      oval(121, 122, 82, 14, night ? '#26325960' : '#60874640') +
-      draw(
-        'M66 107Q115 104 171 107Q175 107 177 110L200 132Q203 136 194 136Q117 141 47 136Q38 136 45 131Z',
-        night ? '#bc9ad7' : 'url(#check)',
-        night ? '#ffd3ee' : '#fff5d9',
-        1.1,
+      p.add(at(tail, 10, 23, 1, 'wag'));
+      const torso = sprite([
+        '.....###############.....',
+        '...##fffffffffffffff##...',
+        '..#ffffffwwwwwwwffffff#..',
+        '..#ffffwwwwwwwwwwwffff#..',
+        '.#ffffwwwwwwwwwwwwwffff#.',
+        '.#sfffwwwwwwwwwwwwwfffs#.',
+        '#ssfffwwwwwwwwwwwwwfffss#',
+        '#ssfffwwwwwwwwwwwwwfffss#',
+        '#sssffwwwwwwwwwwwwwffsss#',
+        '.#sssfwwwwwwwwwwwwwfsss#.',
+        '..##ssccwwwwwwwwwccss##..',
+        '....###ccccccccccc###....',
+        '.......###########.......',
+      ]);
+      p.add(at(torso, -12, 28));
+      p.add(
+        at(
+          sprite(
+            [
+              '.#####################.',
+              '#laaaaaaaaaaaaaaaaaaal#',
+              '#aaaaaaaaaaaaaaaaaaaaa#',
+              '.##aaaaaaaaaaaaaaaaa##.',
+              '...######aaa########...',
+              '........#ala#..........',
+              '........#aaa#..........',
+              '.........###...........',
+            ],
+            colors,
+          ),
+          -11,
+          26,
+        ),
       );
-    if (night) for (let x = 62; x < 196; x += 8) out += dot(x, 132 + Math.cos(x) * 1.4, 0.8, '#efd4ff');
-    for (let i = 0; i < 20; i++) {
-      const x = i % 2 ? rand(39) : 240 - rand(39);
-      out += at(
-        flower(i % 4 ? '#fff7dd' : '#ffa6b7', '#f4c689', '#ffbb42'),
-        x,
-        108 + rand(33),
-        0.33 + rand(0.45),
-        rand(42),
-      );
+      p.add(pair(foot, -12, 33));
+      p.add(at(face(state, level), 0, 0, 1, food ? 'bite' : 'breathe'));
+      if (food) p.add(at(at(fruit, -7, 27) + pair(paw, -11, 29), 0, 0, 1, 'snack'));
+      else if (happy) p.add(pair(foot, -13, 26));
+      else p.add(pair(paw, -8, 30));
     }
-    for (const x of [0, 240]) {
-      out += dot(x, 151, 21, grass[2]) + dot(x + (x ? -20 : 20), 156, 16, grass[1]);
-      for (let k = 0; k < 5; k++) {
-        out += at(
-          flower(k % 2 ? '#ffb2c5' : '#fff7e0', '#fbaaba', '#ffa227'),
-          x + (x ? -1 : 1) * rand(35),
-          137 + rand(14),
-          0.46 + rand(0.7),
-          rand(90),
-        );
-      }
-    }
-    for (let i = 0; i < 19; i++) {
-      const x = i % 2 ? rand(73) : 168 + rand(72);
-      out += at(
-        draw('M0 -2Q4 0 0 2Q-3 2 -1.5 -1L-.6 -.5Z', night ? '#e2bbee' : '#ff9eba'),
-        x,
-        17 + rand(117),
-        0.6 + rand(0.6),
-        rand(150),
-        'petal p' + (i % 4),
-      );
-    }
-    for (const [x, y, s] of [
-      [58, 53, 1.1],
-      [61, 59, 0.46],
-      [174, 63, 0.78],
-      [177, 57, 0.48],
-      [53, 86, 0.68],
-      [83, 16, 0.48],
-      [131, 15, 0.69],
-      [190, 85, 0.7],
-      [152, 38, 0.7],
-    ])
-      out += at(shine, x, y, s, 0, 'twinkle');
-    return out;
+    return p.svg();
   }
   const motion = `<style>
-  @media (prefers-reduced-motion:no-preference){
-    .breath{animation:breathe 3.2s ease-in-out infinite}
-    .tail{transform-origin:19px 46px;animation:wag 2.9s ease-in-out infinite}
-    .blink{animation:blink 5.4s ease-in-out infinite}
-    .snack{animation:nibble 3.3s ease-in-out infinite}
-    .bite{animation:chew 3.3s ease-in-out infinite}
-    .twinkle{animation:glow 2.6s ease-in-out infinite}
-    .petal{animation:fall 9s ease-in-out infinite}.p1{animation-delay:-2s}.p2{animation-delay:-4s}.p3{animation-delay:-7s}
-    .float{animation:rise 3.2s ease-in-out infinite}.late{animation-delay:-1s}.later{animation-delay:-2s}
-    .drift{animation:drift 18s ease-in-out infinite alternate}
-  }
-  @keyframes breathe{50%{transform:translateY(1.55px) rotate(1.5deg)}}
-  @keyframes wag{50%{transform:rotate(-7deg)}}
-  @keyframes blink{0%,31%,35%,94%,98%,100%{transform:scaleY(1)}33%,96%{transform:scaleY(.08)}}
-  @keyframes nibble{28%,54%{transform:translateY(-3.4px)}40%{transform:translateY(-1.7px)}}
-  @keyframes chew{28%,54%{transform:translateY(2.1px) rotate(1.8deg)}40%{transform:translateY(0)}}
-  @keyframes fall{0%{opacity:0;transform:translate(-8px,-12px)}22%,75%{opacity:.95}100%{opacity:0;transform:translate(12px,24px) rotate(120deg)}}
-  @keyframes rise{50%{transform:translateY(-3.8px) rotate(5deg)}}
-  @keyframes glow{50%{opacity:.4;transform:scale(.68)}}
-  @keyframes drift{to{transform:translateX(7px)}}
+    @media (prefers-reduced-motion:no-preference) {
+      .look{animation:eyes 5.2s steps(1) infinite}
+      .blink{animation:blink 5.2s steps(1) infinite}
+      .breathe{animation:nod 2.8s steps(2) infinite}
+      .wag{animation:wag 2.8s steps(3) infinite}
+      .snack{animation:snack 3.3s steps(2) infinite}
+      .bite{animation:bite 3.3s steps(2) infinite}
+      .float{animation:float 2.4s steps(4) infinite}
+      .star{animation:star 2s ease-in-out infinite alternate}
+      .fall{animation:drift 7s linear infinite}
+      .fall2{animation:drift 9s linear -4s infinite}
+    }
+    @keyframes eyes{93%{opacity:0}96%{opacity:1}}
+    @keyframes blink{93%{opacity:1}96%{opacity:0}}
+    @keyframes nod{50%{transform:translateY(-1px)}}
+    @keyframes wag{50%{transform:translate(1px,-2px)}}
+    @keyframes snack{33%,50%{transform:translateY(-2px)}}
+    @keyframes bite{33%,50%{transform:translateY(1px)}42%{transform:translateY(0)}}
+    @keyframes float{50%{transform:translateY(-3px)}}
+    @keyframes star{from{opacity:.32}to{opacity:1}}
+    @keyframes drift{0%{transform:translate(20px,-10px);opacity:0}25%,75%{opacity:1}100%{transform:translate(-26px,25px);opacity:0}}
   </style>`;
   const fields = new Map();
+  function picnic(center, night) {
+    const p = art();
+    p.start(center, 0);
+    const colors = night ? ['9e8bd4', '7967ae', 'b999df'] : ['ffd9cb', 'fc9db0', 'f3799b'];
+    for (let row = 0; row < 5; row++) {
+      const x = -57 - row * 4;
+      const w = (-x * 2) / 18;
+      for (let col = 0; col < 18; col++) {
+        const a = Math.round(x + w * col),
+          b = Math.round(x + w * (col + 1));
+        p.rect(a, 120 + row * 5, b - a, 5, colors[(col % 2) + (row % 2)]);
+      }
+    }
+    p.path('M-51 132h10v-3h84v3h10v4H41v2h-80v-2h-12Z', '463456', 0.32);
+    p.end();
+    return p.svg();
+  }
   const words = {
     ko: ['냠냠', '산책 중', '꿈나라', '쓰담쓰담', '공개 커밋'],
     en: ['Munching', 'Exploring', 'Napping', 'Happy', 'public commits'],
     ja: ['もぐもぐ', 'お散歩', 'お昼寝', 'ごきげん', '公開コミット'],
   };
-  function scene(data, options, state = mood(data), card = false) {
+  function profilePanel(data, options, state, color) {
     const { level, earned, need } = progress(data.total);
-    const name = xml(nickname(options.name)),
-      color = tones[options.color] || tones[0];
+    const profile = options.profile;
+    const { add, svg } = art();
+    add('<rect width="400" height="158" fill="url(#shade)"/>');
+    function text(s, x, y, size, c = 'ffffff') {
+      add(
+        `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" font-family="Consolas,monospace" fill="#${c}">${xml(s)}</text>`,
+      );
+    }
+    const name = nickname(options.name);
+    const [, , , , commits] = words[options.lang] || words.en;
+    const moodText = (words[options.lang] || words.en)[['eat', 'play', 'sleep', 'love'].indexOf(state)];
+    if (profile) {
+      const user = '@' + login(data.user);
+      const title = user.length <= 21 ? [user] : [user.slice(0, 20), user.slice(20)];
+      title.forEach((t, i) =>
+        text(t, 20, title.length === 1 ? 36 : 25 + i * 13, Math.min(18, Math.floor(255 / t.length))),
+      );
+      if (![profile.count, profile.stars].every((n) => Number.isSafeInteger(n) && n >= 0)) throw Error('data');
+      text(profile.count + (profile.count === 1 ? ' REPO' : ' REPOS'), 22, 53, 8.6, 'f7f1ff');
+      add(
+        at(
+          sprite(['....y....', '...yyy...', 'yyyyyyyyy', '.yyyyyyy.', '..yyyyy..', '..yy.yy..', '.yy...yy.']),
+          91,
+          46,
+        ),
+      );
+      text(profile.stars + (profile.stars === 1 ? ' STAR' : ' STARS'), 106, 53, 8.6, 'ffe597');
+    }
+
+    if (!profile) {
+      text('SNFX  /  PET', 22, 32, 9, 'ffe7fb');
+      text(name, 21, 58, Math.min(19, Math.floor(164 / Array.from(name).length)));
+    }
+    const y = profile ? 68 : 70;
+    add(
+      `<rect x="21" y="${y}" width="39" height="14" rx="4" fill="#211534"/><rect x="21" y="${y}" width="39" height="14" rx="4" fill="#${color}" fill-opacity=".56"/>`,
+    );
+    text('LV ' + level, 25, y + 10, level > 99 ? 6 : 8);
+    text(
+      profile ? name + ' · ' + moodText : moodText,
+      66,
+      y + 10,
+      profile ? Math.min(9, Math.floor(133 / (Array.from(name).length + moodText.length + 2))) : 9,
+      'fff2e3',
+    );
+    text('PET XP   ' + earned + ' / ' + need, 22, y + 31, 8, 'fdf2ff');
+    add(`<rect x="22" y="${y + 37}" width="147" height="5" rx="2.5" fill="#433e68"/>`);
+    if (earned)
+      add(`<rect x="22" y="${y + 37}" width="${(147 * earned) / need}" height="5" rx="2.5" fill="#ffe095"/>`);
+    add(at(berry, 22, y + 49, 1.18));
+    const countText =
+      options.lang === 'ko'
+        ? '공개 커밋 ' + data.total + '개'
+        : options.lang === 'ja'
+          ? '公開コミット ' + data.total + ' 件'
+          : data.total + ' ' + (data.total === 1 ? 'public commit' : commits);
+    text(countText, 39, y + 58, 8.6, 'fff2e3');
+    return svg();
+  }
+  function scene(data, options, state = mood(data), card = false) {
+    const { level } = progress(data.total);
+    const color = tones[options.color] || tones[0];
     const dictionary = words[options.lang] || words.en;
     const label = dictionary[['eat', 'play', 'sleep', 'love'].indexOf(state)];
     const night = state === 'sleep';
-    if (!fields.has(night)) fields.set(night, meadow(night));
-    const desc = name + ' · Lv.' + level + ' · ' + label + ' · ' + data.total + ' ' + dictionary[4];
-    const k = level === 1 ? 0.75 : level === 2 ? 0.81 : 0.865;
-    let art = fields.get(night) + oval(121, 125, night ? 55 : 43, 6.5, night ? '#56418263' : '#bd4d5252');
-    art += at(fox(state, color, level), night ? 122 : 115, 127 - 60 * k, k);
+    const season = Object.hasOwn(colors, options.season) ? options.season : 'spring';
+    const key = season + '-' + night + '-' + card;
+    if (!fields.has(key)) fields.set(key, landscape(season, night, card));
+    const desc =
+      (card && options.profile ? '@' + login(data.user) + ' · ' : '') +
+      xml(nickname(options.name)) +
+      ' · Lv.' +
+      level +
+      ' · ' +
+      label +
+      ' · ' +
+      data.total +
+      ' ' +
+      dictionary[4];
+    const x = card ? 306 : 269,
+      k = (card ? 2.35 : 2.6) * (level === 1 ? 0.88 : level === 2 ? 0.94 : 1);
+    const y = Math.round(133 - 41 * k);
+    let art = fields.get(key) + picnic(x, night) + at(bori(state, color, level), night ? x + 4 : x - 4, y, k);
     if (!night) {
-      art += at(smallHeart, 161, 44, state === 'love' ? 1.6 : 1.05, 15, 'float');
+      art += at(heart, x - 67, y + 8, 1.65, 'float');
       if (state === 'love')
-        art +=
-          at(smallHeart, 65, 57, 1.45, -14, 'float late') + at(smallHeart, 171, 34, 0.92, 22, 'float later');
-    }
-    const height = card ? 182 : 150;
-    if (card) {
-      art +=
-        '<g font-family="Trebuchet MS, Verdana, sans-serif" font-size="7" fill="#482842">' +
-        rect(0, 150, 240, 32, 'fff9f5') +
-        '<text x="9" y="163" font-weight="bold">' +
-        name +
-        ' · Lv.' +
-        level +
-        '</text><text x="231" y="163" text-anchor="end">' +
-        label +
-        '</text>' +
-        '<text x="231" y="175" font-size="6" text-anchor="end">' +
-        data.total +
-        ' ' +
-        dictionary[4] +
-        '</text>' +
-        '<rect x="9" y="170" width="111" height="5" rx="2.5" fill="#efdbd7"/>' +
-        '<rect x="9" y="170" width="' +
-        (111 * earned) / need +
-        '" height="5" rx="2.5" fill="#' +
-        color +
-        '"/>' +
-        '</g>';
+        art += at(heart, x + 48, y + 25, 1.8, 'float') + at(heart, x + 64, y + 13, 1, 'star');
     }
     return (
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 ' +
-      height +
-      '" width="960" height="' +
-      height * 4 +
-      '" role="img" aria-label="' +
+      '<svg xmlns="http://www.w3.org/2000/svg" ' +
+      (card
+        ? 'width="1200" height="474" viewBox="0 0 400 158"'
+        : 'width="960" height="600" viewBox="146.6 0 252.8 158"') +
+      ' role="img" aria-label="' +
       desc +
       '"><title>' +
       desc +
       '</title>' +
       motion +
-      '<g shape-rendering="geometricPrecision">' +
       art +
-      '</g></svg>'
+      '</g>' +
+      (card ? profilePanel(data, options, state, color) : '') +
+      '</svg>'
     );
   }
   function card(data, options, now) {
     return scene(data, options, mood(data, now), true);
+  }
+  const validName = (name) => {
+    try {
+      return typeof name === 'string' && login(name) === name;
+    } catch {
+      return false;
+    }
+  };
+  function snapshot(user, rows) {
+    if (!validName(user) || !Array.isArray(rows)) throw Error('data');
+    const seen = new Set();
+    const repos = rows.filter(
+      (x) =>
+        x &&
+        !x.fork &&
+        !x.archived &&
+        !x.private &&
+        (!x.visibility || x.visibility === 'public') &&
+        x.owner?.login?.toLowerCase() === user.toLowerCase() &&
+        /^[A-Za-z0-9_.-]{1,100}$/.test(x.name) &&
+        typeof x.name === 'string' &&
+        !['.', '..'].includes(x.name) &&
+        !seen.has(x.name) &&
+        seen.add(x.name),
+    );
+    return {
+      user,
+      count: repos.length,
+      stars: repos.reduce(
+        (n, x) =>
+          n + (Number.isSafeInteger(x.stargazers_count) && x.stargazers_count > 0 ? x.stargazers_count : 0),
+        0,
+      ),
+      names: repos.slice(0, 6).map((x) => x.name),
+    };
+  }
+  async function lookupProfile(name, signal) {
+    if (!validName(name)) throw Error('name');
+    const url =
+      'https://api.github.com/users/' + name + '/repos?type=owner&sort=pushed&direction=desc&per_page=100';
+    const res = await fetch(url, {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal,
+      redirect: 'error',
+    });
+    if (!res.ok)
+      throw Error(res.status === 404 ? 'missing' : [403, 429].includes(res.status) ? 'limit' : 'network');
+    const rows = await res.json();
+    const canonical =
+      Array.isArray(rows) &&
+      rows.find((r) => r?.owner?.login?.toLowerCase() === name.toLowerCase())?.owner.login;
+    return snapshot(canonical || name, rows);
+  }
+  function house(name, index, opt) {
+    const { season, animate } = opt,
+      theme = season;
+    const [sky, pink, sun, hill, far, mid, near, leaf1, leaf2, leaf3, leaf4, soil, grass, turf] = colors[theme];
+    const { add, path, rect, start, end, sprite, svg } = art();
+    const roof = ['fe8791', '7cb8fd', 'ad8cef', '56c7bd', 'ffb664', 'f18bcc'][index % 6];
+    add(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="234" viewBox="0 0 160 78" role="img"><title>' +
+        xml(name) +
+        '</title><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#' +
+        sky +
+        '"/><stop offset=".76" stop-color="#' +
+        pink +
+        '"/></linearGradient></defs>',
+    );
+    if (animate)
+      add(
+        '<style>@media(prefers-reduced-motion:no-preference){.glow{animation:light 2s ease-in-out infinite alternate}}@keyframes light{to{opacity:.4}}</style>',
+      );
+    add('<rect width="160" height="78" rx="6" fill="url(#bg)"/><g shape-rendering="crispEdges">');
+    const rng = random(index + 7);
+    for (let k = 0; k < 23; k++)
+      rect(4 + Math.floor(rng() * 150), 4 + Math.floor(rng() * 35), 2, 1, 'fffae5', 0.84);
+    for (const [x, y] of [
+      [22, 23],
+      [52, 9],
+      [135, 13],
+      [114, 26],
+    ]) {
+      start(x, y, 1, 'glow');
+      path('M0 0h1v2h2v1H1v2H0V3h-2V2h2Z', 'fff7ce');
+      end(2);
+    }
+    path('M0 36h14v-6h9v-3h12v5h7v2h13v5h35v-4h20v-4h14v-6h12v5h12v5h12v10H0Z', far);
+    rect(0, 39, 160, 16, grass);
+    rect(0, 40, 160, 3, turf);
+    rect(0, 48, 160, 3, soil);
+    for (const x of [35, 48, 110, 125]) {
+      start(x, 45, 1);
+      rect(-1, -13, 3, 13, near);
+      path('M-8 -5v-3h-2v-7h3v-5h4v-3h7v4h4v4h2v8H6v2Z', leaf1);
+      path('M-10 -12v-5h3v-4h4v-3h7v4h4v4h2v3H5v3H0v-3h-4v2h-3v-1Z', leaf3);
+      rect(-4, -18, 3, 2, leaf4);
+      end();
+    }
+    rect(62, 23, 36, 24, near);
+    rect(64, 25, 32, 20, 'ffdfa8');
+    for (let j = 0; j < 9; j++) {
+      const k =
+        index % 3 === 1
+          ? Math.round(13 - Math.sqrt(169 - (12 - j * 1.5) ** 2))
+          : index % 3 === 2
+            ? 2
+            : 16 - j * 2;
+      rect(58 + k, 9 + j * 2, 44 - 2 * k, 2, j === 8 ? near : roof);
+      rect(58 + k, 9 + j * 2, 3, 2, 'fff2cc');
+    }
+    if (index % 3 === 2) for (let j = 0; j < 9; j++) rect(59 + j * 5, 20, 5, 7, j % 2 ? 'fff0d6' : roof);
+    if (index % 3 === 0) {
+      rect(86, 7, 5, 9, near);
+      rect(85, 6, 7, 3, roof);
+    }
+    rect(75, 32, 10, 14, near);
+    rect(77, 34, 6, 12, mid);
+    rect(81, 39, 1, 2, 'ffec91');
+    for (const x of [66, 87]) {
+      rect(x, 31, 7, 9, near);
+      start(x + 1, 32, 1, 'glow');
+      rect(0, 0, 5, 7, 'fff586');
+      end(2);
+      rect(x + 3, 32, 1, 7, near);
+    }
+    rect(74, 46, 12, 3, 'fff1ce');
+    rect(71, 49, 18, 3, 'fae8b7');
+    for (let k = 0; k < 24; k++)
+      rect(
+        (k < 12 ? 5 : 97) + Math.floor(rng() * 56),
+        43 + Math.floor(rng() * 9),
+        2,
+        2,
+        k % 3 ? 'ffdd75' : 'fff8fa',
+      );
+    end();
+    add('<path d="M0 54H160V72Q160 78 154 78H6Q0 78 0 72Z" fill="#292547"/>');
+    const t = name.length > 21 ? name.slice(0, 19) + '…' : name;
+    add(
+      '<text x="80" y="69" text-anchor="middle" fill="#fff9ff" font-family="monospace" font-weight="bold" font-size="' +
+        Math.min(10, 210 / t.length) +
+        '">' +
+        xml(t) +
+        '</text></svg>',
+    );
+    return svg()
+      .replace('id="bg"', 'id="bg-' + index + '"')
+      .replace('url(#bg)', 'url(#bg-' + index + ')');
+  }
+  // The village uses the same eligibility rules and building sprites as SNFX-Profile.
+  function publicProfile(data, profile) {
+    const user = login(data.user);
+    if (
+      !profile ||
+      login(profile.user).toLowerCase() !== user.toLowerCase() ||
+      !Number.isSafeInteger(profile.count) ||
+      profile.count < 0 ||
+      !Number.isSafeInteger(profile.stars) ||
+      profile.stars < 0 ||
+      !Array.isArray(profile.names) ||
+      profile.names.length !== Math.min(6, profile.count) ||
+      new Set(profile.names).size !== profile.names.length ||
+      !profile.names.every(
+        (n) => typeof n === 'string' && /^[a-zA-Z0-9_.-]{1,100}$/.test(n) && !['.', '..'].includes(n),
+      )
+    )
+      throw Error('data');
+    return { user, count: profile.count, stars: profile.stars, names: [...profile.names] };
+  }
+  function profileSet(data, options, profile, now) {
+    const p = publicProfile(data, profile);
+    const season = Object.hasOwn(colors, options.season) ? options.season : 'spring';
+    const files = { 'snfx/profile.svg': card(data, { ...options, profile: p, season }, now) };
+    const root = 'https://github.com/' + p.user,
+      width = p.names.length === 1 ? 48 : p.names.length === 2 ? 49 : 32;
+    let text = '[![' + p.user + ' · SNFX-Pet](./snfx/profile.svg)](' + root + ')\n';
+    if (p.names.length) text += '\n<p align="center">\n';
+    p.names.forEach((n, i) => {
+      const file = 'snfx/home-' + (i + 1) + '.svg';
+      files[file] = house(n, i, { season, animate: true });
+      text +=
+        '<a href="' +
+        root +
+        '/' +
+        n +
+        '"><img src="./' +
+        file +
+        '" width="' +
+        width +
+        '%" alt="' +
+        n +
+        '"></a>';
+      if (i === 2 && p.names.length > 3) text += '<br>\n';
+    });
+    if (p.names.length) text += '\n</p>\n';
+    return { files, text, profile: p };
   }
   function updater(user, options) {
     const settings = JSON.stringify({
@@ -515,6 +1007,7 @@
       name: nickname(options.name),
       color: tones[options.color] ? Number(options.color) : 0,
       lang: options.lang,
+      season: options.season,
     });
     return (
       '/* SNFX-Pet · MIT · JadeJung15. See LICENSE. */\n(' +
@@ -536,12 +1029,27 @@ module.exports.lookup(config.user, AbortSignal.timeout(15000)).then(data => {
     );
   }
   const icon = () =>
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-53 -55 106 92"><defs>' +
-    paints() +
-    '</defs>' +
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21 -2 43 33" shape-rendering="crispEdges">' +
     face('play', 3) +
     '</svg>';
-  const api = { icon, updater, lookup, login, nickname, progress, mood, tones, scene, card, berry, heart };
+  const api = {
+    profileSet,
+    publicProfile,
+    snapshot,
+    lookupProfile,
+    icon,
+    updater,
+    lookup,
+    login,
+    nickname,
+    progress,
+    mood,
+    tones,
+    scene,
+    card,
+    berry,
+    heart,
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Pet = api;
 })(globalThis);

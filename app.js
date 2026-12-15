@@ -2,10 +2,20 @@
 const $ = (id) => document.getElementById(id);
 const labels = {
   ko: {
-    title: '우리 집 꼬마 여우',
+    solo: '펫만',
+    set: '프로필 세트',
+    seasons: ['봄', '여름', '가을', '겨울'],
+    season: '계절',
+    landscapes: ['벚꽃 초원', '여름 호수', '단풍 언덕', '눈꽃 숲'],
+    needUser: '먼저 GitHub 아이디를 불러오세요.',
+    getRepos: '공개 저장소를 불러오는 중이에요…',
+    setNote: '펫 레벨과 공개 커밋을 한 배너에 담았어요. 아래 집을 누르면 해당 공개 저장소로 이동해요.',
+    setInstall:
+      'ZIP 안의 snfx 폴더를 저장소 최상위에 올리고 아래 코드를 README.md에 붙여 넣으세요. 최신 기록은 아이디를 다시 불러온 뒤 세트를 새로 받으면 반영돼요.',
+
+    title: '우리 집 픽셀 여우',
     intro: '커밋 하나에 딸기 한 알! 나만의 여우를 GitHub 프로필에 데려가세요.',
     guide: '키우는 법',
-    place: '벚꽃 초원',
     night: '달빛 초원',
     pat: '쓰다듬기',
     feed: '간식 주기',
@@ -22,7 +32,7 @@ const labels = {
     pause: '움직임 멈추기',
     resume: '움직임 켜기',
     close: '닫기',
-    colors: ['딸기', '민트', '라일락', '하늘'],
+    colors: ['라일락', '딸기', '귤', '민트', '하늘', '남색'],
     moods: ['냠냠', '산책 중', '꿈나라', '기분 최고'],
     count: (n) => '공개 커밋 ' + n + '개',
     tip: '공개 커밋만 가져와요. 로그인은 필요 없어요.',
@@ -37,7 +47,7 @@ const labels = {
       'README에 넣은 이미지는 저장한 시점의 모습이에요. 다시 불러와 새 SVG로 교체하거나 ZIP에 담긴 갱신 도구를 사용하세요.',
     ],
     privacy:
-      '아이디는 불러올 때 GitHub에만 전송돼요. 기본 브랜치의 공개 검색 결과를 사용해요. 새 커밋은 반영까지 시간이 걸릴 수 있어요.',
+      '아이디는 GitHub에만 전송돼요. 프로필 세트에는 공개 저장소 목록도 사용해요. 기본 브랜치의 공개 검색 결과를 사용해요. 새 커밋은 반영까지 시간이 걸릴 수 있어요.',
     docs: 'GitHub 커밋 검색 기준 ↗',
     snapshot: '공개 커밋 기준으로 저장해요. ZIP에는 이미지, Markdown, 갱신 도구가 들어 있어요.',
     demo: '체험용 이미지예요. 내 커밋으로 만들려면 GitHub 아이디를 먼저 불러오세요. 체험용 ZIP에는 갱신 도구가 없어요.',
@@ -56,10 +66,20 @@ const labels = {
     },
   },
   en: {
-    title: 'My little fox',
+    solo: 'Pet only',
+    set: 'Profile set',
+    seasons: ['Spring', 'Summer', 'Autumn', 'Winter'],
+    season: 'Season',
+    landscapes: ['Blossom meadow', 'Summer lake', 'Maple hill', 'Snowy woods'],
+    needUser: 'Load a GitHub username first.',
+    getRepos: 'Loading public repositories…',
+    setNote: 'The banner shows pet level and public commits. Each house links to a public repository.',
+    setInstall:
+      'Copy the snfx folder to the repository root and paste the snippet into README.md. Download a new set to refresh.',
+
+    title: 'My pixel fox',
     intro: 'Grow a little fox with your commits and give it a home in your GitHub README.',
     guide: 'How to play',
-    place: 'Blossom meadow',
     night: 'Moonlit meadow',
     pat: 'Pet',
     feed: 'Feed',
@@ -76,7 +96,7 @@ const labels = {
     pause: 'Pause motion',
     resume: 'Play motion',
     close: 'Close',
-    colors: ['Berry', 'Mint', 'Lilac', 'Sky'],
+    colors: ['Lilac', 'Berry', 'Tangerine', 'Mint', 'Sky', 'Navy'],
     moods: ['Munching', 'Exploring', 'Napping', 'So happy'],
     count: (n) => n + ' public commit' + (n === 1 ? '' : 's'),
     tip: 'Public commits only. No sign-in needed.',
@@ -91,7 +111,7 @@ const labels = {
       'Your README shows a snapshot. Reload and replace the SVG or use the updater in the ZIP.',
     ],
     privacy:
-      'Only GitHub receives your username when you load it. Search covers indexed public commits on default branches. New commits may take time to appear.',
+      'Only GitHub receives your username. Profile sets also use public repositories. Search covers indexed public commits on default branches. New commits may take time to appear.',
     docs: 'About GitHub commit search ↗',
     snapshot: 'The ZIP includes the image, Markdown and an updater. Your saved pose follows your commits.',
     demo: 'This is a demo. Load your username for a personalized card and an updater in the ZIP.',
@@ -110,10 +130,20 @@ const labels = {
     },
   },
   ja: {
-    title: 'うちの子ぎつね',
+    solo: 'ペットのみ',
+    set: 'プロフィールセット',
+    seasons: ['春', '夏', '秋', '冬'],
+    season: '季節',
+    landscapes: ['桜の草原', '夏の湖', '紅葉の丘', '雪の森'],
+    needUser: '先に GitHub ユーザー名を読み込んでください。',
+    getRepos: '公開リポジトリを読込中…',
+    setNote: 'ペットのレベルと公開コミットを表示します。家を押すと各リポジトリに移動します。',
+    setInstall:
+      'snfx フォルダーをリポジトリ直下に置き、下のコードを README.md に貼り付けます。更新時は再ダウンロードしてください。',
+
+    title: 'うちのドット絵キツネ',
     intro: 'コミットで育つ小さなキツネを GitHub のプロフィールに迎えよう。',
     guide: '育て方',
-    place: '桜の草原',
     night: '月夜の草原',
     pat: 'なでる',
     feed: 'おやつ',
@@ -130,7 +160,7 @@ const labels = {
     pause: '動きを止める',
     resume: '動かす',
     close: '閉じる',
-    colors: ['ベリー', 'ミント', 'ライラック', '空色'],
+    colors: ['ライラック', 'ベリー', 'みかん', 'ミント', '空色', '紺色'],
     moods: ['もぐもぐ', 'お散歩', 'お昼寝', 'ごきげん'],
     count: (n) => '公開コミット ' + n + ' 件',
     tip: '公開コミットのみ。ログインは不要です。',
@@ -145,7 +175,7 @@ const labels = {
       'README の画像は保存時の姿です。再読込して SVG を差し替えるか、ZIP の更新ツールを使ってください。',
     ],
     privacy:
-      '読込時にユーザー名を GitHub に送信します。検索対象は既定ブランチの公開コミットです。反映には時間がかかる場合があります。',
+      'ユーザー名は GitHub にのみ送信します。プロフィールセットでは公開リポジトリも読み込みます。検索対象は既定ブランチの公開コミットです。反映には時間がかかる場合があります。',
     docs: 'GitHub のコミット検索について ↗',
     snapshot: 'ZIP には画像、Markdown、更新ツールが入っています。ポーズはコミットで決まります。',
     demo: '体験版です。ユーザー名を読み込むと自分の画像と更新ツールを保存できます。',
@@ -213,7 +243,8 @@ let data = window.savedPet || demo(),
   error = '',
   download = null;
 const poses = ['eat', 'play', 'sleep', 'love'];
-const options = () => ({ name: $('name').value, color, lang });
+const seasons = ['spring', 'summer', 'autumn', 'winter'];
+const options = () => ({ name: $('name').value, color, lang, season: $('season').value });
 const current = () => pose || Pet.mood(data);
 const motionMedia = matchMedia('(prefers-reduced-motion: reduce)');
 function button(id, text) {
@@ -255,7 +286,7 @@ function draw() {
     prefs.name = t.default;
   }
   $('art').innerHTML = Pet.scene(data, prefs, state);
-  $('place').textContent = night ? t.night : t.place;
+  $('place').textContent = night ? t.night : t.landscapes[seasons.indexOf(prefs.season)];
   $('sun').innerHTML = icon(night ? 'moon' : 'sun');
   $('sleepIcon').innerHTML = icon(night ? 'sun' : 'moon');
   $('restLabel').textContent = night ? t.wake : t.rest;
@@ -267,7 +298,7 @@ function draw() {
 function resizeName() {
   const el = $('name');
   const ctx = document.createElement('canvas').getContext('2d');
-  ctx.font = '700 30px Jua, sans-serif';
+  ctx.font = '700 26px Galmuri, sans-serif';
   el.style.width = Math.max(39, ctx.measureText(el.value || t.default).width + 5) + 'px';
 }
 function display() {
@@ -287,6 +318,10 @@ function display() {
 }
 function translate() {
   t = labels[lang];
+  const season = $('season').value || 'spring';
+  $('season').replaceChildren(...seasons.map((key, i) => new Option(t.seasons[i], key)));
+  $('season').value = season;
+  $('season').setAttribute('aria-label', t.season);
   document.documentElement.lang = lang;
   document.title = 'SNFX-Pet · ' + t.title;
   $('lang').value = lang;
@@ -388,7 +423,9 @@ $('account').onsubmit = async (ev) => {
     }
   }
 };
+$('season').onchange = draw;
 $('reset').onclick = () => {
+  $('season').value = 'spring';
   pending?.abort();
   pending = null;
   cancelPlay();
@@ -402,6 +439,7 @@ $('reset').onclick = () => {
   translate();
 };
 function openDialog(take) {
+  $('dialog').classList.toggle('bundle', false);
   $('heading').textContent = take ? t.export : t.guide;
   $('take').hidden = !take;
   $('instructions').hidden = take;
@@ -409,15 +447,98 @@ function openDialog(take) {
 }
 $('help').onclick = () => openDialog(false);
 $('close').onclick = () => $('dialog').close();
-$('dialog').onclose = () => {
-  if (download) URL.revokeObjectURL(download.url);
+let editionRequest;
+function releasePreview() {
+  editionRequest?.abort();
+  editionRequest = null;
+  if (download) download.urls.forEach((url) => URL.revokeObjectURL(url));
   download = null;
+  $('village').replaceChildren();
+}
+$('dialog').onclose = releasePreview;
+function previewImage(svg) {
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+  download.urls.push(url);
+  return url;
+}
+function showEdition(kit = null) {
+  const set = !!kit;
+  $('solo').setAttribute('aria-pressed', String(!set));
+  $('set').setAttribute('aria-pressed', String(set));
+  $('village').replaceChildren();
+  $('village').hidden = !set;
+  $('dialog').classList.toggle('bundle', set);
+  $('svg').hidden = set;
+  $('snapshot').textContent = set ? t.setNote : data.user ? t.snapshot : t.demo;
+  $('install').textContent = set ? t.setInstall : t.install;
+  $('code').value = set ? kit.text : download.code;
+  $('code').rows = set ? 3 : 1;
+  $('preview').src = download.url;
+  if (set) {
+    if (!download.images)
+      download.images = Object.fromEntries(Object.entries(kit.files).map(([k, s]) => [k, previewImage(s)]));
+    $('preview').src = download.images['snfx/profile.svg'];
+    for (const [i, n] of kit.profile.names.entries()) {
+      const a = document.createElement('a'),
+        img = new Image();
+      a.href = 'https://github.com/' + kit.profile.user + '/' + n;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      img.alt = n;
+      img.src = download.images['snfx/home-' + (i + 1) + '.svg'];
+      a.append(img);
+      $('village').append(a);
+    }
+    $('village').style.gridTemplateColumns =
+      'repeat(' + Math.min(3, Math.max(1, kit.profile.names.length)) + ',1fr)';
+  }
+  $('result').textContent = '';
+  download.kit = kit;
+}
+$('solo').onclick = () => {
+  editionRequest?.abort();
+  editionRequest = null;
+  $('set').disabled = false;
+  $('zip').disabled = false;
+  showEdition();
+};
+$('set').onclick = async () => {
+  if (!data.user) {
+    $('result').textContent = t.needUser;
+    return;
+  }
+  if (download.cached) {
+    showEdition(download.cached);
+    return;
+  }
+  const ctrl = new AbortController();
+  editionRequest = ctrl;
+  $('set').disabled = true;
+  $('result').textContent = t.getRepos;
+  $('zip').disabled = true;
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    const profile = data.profile || (await Pet.lookupProfile(data.user, ctrl.signal));
+    if (editionRequest !== ctrl) return;
+    download.cached = Pet.profileSet(data, download.prefs, profile, download.now);
+    showEdition(download.cached);
+  } catch (err) {
+    if (editionRequest === ctrl) $('result').textContent = t.errors[err.message] || t.errors.network;
+  } finally {
+    clearTimeout(timer);
+    if (editionRequest === ctrl) {
+      editionRequest = null;
+      $('set').disabled = false;
+      $('zip').disabled = false;
+    }
+  }
 };
 $('export').onclick = () => {
-  const prefs = options();
+  const prefs = options(),
+    now = Date.now();
   let svg;
   try {
-    svg = Pet.card(data, prefs);
+    svg = Pet.card(data, prefs, now);
   } catch {
     error = 'nickname';
     tell();
@@ -425,13 +546,12 @@ $('export').onclick = () => {
     return;
   }
   const code = '![SNFX-Pet](./snfx-pet.svg)';
-  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
-  download = { url, svg, code, prefs };
-  $('code').value = code;
-  $('preview').src = url;
+  download = { urls: [], svg, code, prefs, now };
+  download.url = previewImage(svg);
   $('preview').alt = prefs.name;
-  $('snapshot').textContent = data.user ? t.snapshot : t.demo;
-  $('result').textContent = '';
+  $('set').disabled = false;
+  $('zip').disabled = false;
+  showEdition();
   openDialog(true);
 };
 function save(url, name) {
@@ -445,6 +565,15 @@ function save(url, name) {
 }
 $('svg').onclick = () => save(download.url, 'snfx-pet.svg');
 $('zip').onclick = () => {
+  if (download.kit) {
+    const kit = download.kit;
+    const url = URL.createObjectURL(
+      petZip({ ...kit.files, 'snippet.md': kit.text, 'INSTALL.txt': t.setInstall + '\n', LICENSE: license }),
+    );
+    save(url, 'SNFX-Profile-Pet.zip');
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return;
+  }
   const files = {
     'snfx-pet.svg': download.svg,
     'snippet.md': download.code + '\n',

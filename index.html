@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff7f3">
-  <meta name="description" content="Meet a tiny fox that grows with your public GitHub commits. Feed it a berry and take it home to your README.">
+  <meta name="theme-color" content="#f6f5fc">
+  <meta name="description" content="Meet a tiny pixel fox that grows with your public GitHub commits. Feed it a berry and take it home to your README.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <title>SNFX-Pet · GitHub</title>
@@ -17,7 +17,7 @@
     <div class="wrap bar">
       <div class="brand"><img src="icon.svg" alt="" width="45" height="44">
         <svg viewBox="0 0 39 10" aria-label="SNFX" role="img" fill="currentColor">
-          <path d="M2 0h7v2H2v2h5v1h2v4H7v1H0V8h7V6H2V5H0V1h2zM11 10V0h2v1h1v2h1v1h1v2h1V0h2v10h-2V9h-1V7h-1V6h-1V4h-1v6zM21 10V0h8v2h-6v2h5v2h-5v4zM31 0h2v2h1v1h2V2h1V0h2v3h-1v1h-1v2h1v1h1v3h-2V8h-1V7h-2v1h-1v2h-2V7h1V6h1V4h-1V3h-1z"/>
+          <path d="M2 0h7v2H2v2h5v1h2v4H7v1H0V8h7V6H2V5H0V1h2zM11 10V0h2v1h1v2h1v1h1v2h1V0h2v10h-2V9h-1V7h-1V6h-1V4h-1v6zM21 10V0h8v2h-6v2h5v2h-5v4z"/><path fill="#7046da" d="M31 0h2v2h1v1h2V2h1V0h2v3h-1v1h-1v2h1v1h1v3h-2V8h-1V7h-2v1h-1v2h-2V7h1V6h1V4h-1V3h-1z"/>
         </svg><span>Pet</span>
       </div>
       <nav>
@@ -63,6 +63,7 @@
         </form>
         <fieldset>
           <legend data-t="scarf"></legend>
+          <select id="season" aria-label="Season"></select>
           <div id="colors"></div>
         </fieldset>
         <button class="cta" id="export"><i data-icon="download"></i><span data-t="export"></span></button>
@@ -74,11 +75,13 @@
     <div class="row"><h2 id="heading"></h2><button class="plain" id="close"><i data-icon="x"></i></button></div>
     <div id="instructions"><ol id="steps"></ol><p data-t="privacy"></p><a href="https://docs.github.com/en/search-github/searching-on-github/searching-commits" target="_blank" rel="noopener" data-t="docs"></a></div>
     <div id="take">
-      <img id="preview" alt="" width="960" height="728">
+      <div id="editions"><button id="solo" aria-pressed="true" data-t="solo"></button><button id="set" aria-pressed="false" data-t="set"></button></div>
+      <img id="preview" alt="" width="1200" height="474">
+      <div id="village" hidden></div>
       <p id="snapshot"></p>
       <div class="field"><button id="svg" class="cta"><i data-icon="download"></i>SVG</button><button id="zip"><i data-icon="box"></i>ZIP</button></div>
-      <p data-t="install"></p>
-      <div class="field"><input id="code" aria-label="Markdown" readonly><button id="copy" data-t="copy"></button></div>
+      <p id="install" data-t="install"></p>
+      <div class="field"><textarea id="code" rows="1" aria-label="Markdown" readonly></textarea><button id="copy" data-t="copy"></button></div>
       <p id="result" role="status"></p>
     </div>
   </dialog>

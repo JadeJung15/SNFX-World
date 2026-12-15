@@ -1,9 +1,9 @@
 # 🦊 SNFX-Pet
 
-Meet Bori, a little fox that eats strawberries after a commit and curls up under a blanket when you take a break.
+Meet Bori, a little pixel fox that eats strawberries after a commit and curls up under a blanket when you take a break.
 
 <p align="center">
-  <img src="./example.svg" width="480" alt="Bori eating a strawberry under cherry blossoms at level 3. Illustration with sample data.">
+  <img src="./example.svg" width="820" alt="Bori eating a strawberry on a cherry-blossom picnic at level 3. Illustration with sample data.">
 </p>
 
 **English · 한국어 · 日本語** · [SNFX-Profile](https://github.com/JadeJung15/SNFX-Profile) · [MIT](./LICENSE)
@@ -21,6 +21,18 @@ Meet Bori, a little fox that eats strawberries after a commit and curls up under
 **한국어** · 압축을 풀고 `index.html`을 여세요. GitHub 아이디를 불러온 뒤 이름과 목도리를 골라 주세요. **README에 데려가기**에서 SVG를 내려받아 저장소 최상위에 넣고 위 한 줄을 README에 추가하세요.
 
 **日本語** · 解凍して `index.html` を開き、GitHub のユーザー名を読み込みます。名前とマフラーを選んで **README に追加** を押してください。SVG をリポジトリ直下に置き、上の一行を README に追加します。
+
+## 🌸 SNFX-Profile + SNFX-Pet
+
+Load a username, pick a season and a scarf, then choose **Add to README → Profile set → ZIP**. The set combines a 1200 × 474 banner and up to six clickable houses. The level and XP belong to your pet. The repository and star counts describe your public projects.
+
+Extract the ZIP, place its `snfx/` directory at your repository root and paste `snippet.md` into your README. Check for existing files before copying. To refresh the set, load your username again and replace both the images and snippet. Remove stale links if a project becomes private. The separate **Pet only** ZIP has its own updater.
+
+**한국어** · 아이디를 불러오고 계절과 목도리를 고른 뒤 **README에 데려가기 → 프로필 세트 → ZIP**을 선택하세요. 저장소 최상위에 `snfx/` 폴더를 올리고 `snippet.md`의 내용을 README에 넣으면 각 집이 공개 저장소로 연결돼요.
+
+**日本語** · ユーザー名を読み込み、季節とマフラーを選んで **README に追加 → プロフィールセット → ZIP** を押します。`snfx/` をリポジトリ直下に置き、`snippet.md` の内容を README に追加します。
+
+The set uses the first 100 repositories returned by GitHub in most recently pushed order, excluding forks, archived and non-public entries. The portable HTML may include this saved public summary and up to six repository names. The app and the portable updater never publish changes.
 
 ## A day in the meadow
 
@@ -57,4 +69,4 @@ The editor and command-line tools ask GitHub for [public commits by author](http
 
 No tokens, account passwords, trackers or third-party font requests. The browser sends the entered login to GitHub on load. Saved image content includes the pet name and public count. The personalized updater also contains the GitHub login.
 
-Run the offline tests with `node --test test.cjs`. The editor and updater share `pet.js`. The ZIP writer is adapted from SNFX-Profile. The artwork is drawn with SVG and animated with CSS. Source and original artwork are licensed under [MIT](./LICENSE). [Jua](https://fonts.google.com/specimen/Jua) and [Galmuri11 Bold](https://github.com/quiple/galmuri) are distributed with their respective [Jua](./Jua-OFL.txt) and [Galmuri](./OFL.txt) font licenses.
+Run the offline tests with `node --test test.cjs`. The editor and updater share `pet.js`. The ZIP writer, seasonal landscape, palettes and village sprites are adapted from SNFX-Profile (b7300f8). The artwork is drawn with SVG and animated with CSS. Source and original artwork are licensed under [MIT](./LICENSE). [Jua](https://fonts.google.com/specimen/Jua) and [Galmuri11 Bold](https://github.com/quiple/galmuri) are distributed with their respective [Jua](./Jua-OFL.txt) and [Galmuri](./OFL.txt) font licenses.

@@ -102,7 +102,7 @@ test('cards are deterministic standalone SVG, honor motion preference and escape
   const a = pet.card(data, opts, time);
   assert.equal(a, pet.card(data, opts, time));
   assert.match(a, /보리 · Lv.3 · 냠냠 · 19/);
-  assert.match(a, /#43baac/);
+  assert.match(a, /#ff678d/);
   assert.match(a, /@media \(prefers-reduced-motion:no-preference\)/);
   assert.match(pet.card(data, opts, time + 48 * 3600000), /꿈나라/);
   const b = pet.card(data, { ...opts, name: '<script>&"\'' }, time);
@@ -147,7 +147,7 @@ test('portable copy includes local assets and only the necessary public stats', 
   const build = require('./snapshot.cjs');
   const html = build({ ...data, privateField: 'never-render-this' }, time);
   assert.match(html, /window.savedPet = \{"user":"JadeJung15","total":19/);
-  assert.match(html, /data:font\/ttf;base64,/);
+  assert.match(html, /data:font\/woff2;base64,/);
   assert.doesNotMatch(html, /never-render-this|<script[^>]+src=|href="style.css"|src="icon.svg"/);
   assert.throws(() => build({ ...data, user: 'bad name' }, time));
 });
@@ -174,4 +174,58 @@ test('illustrated poses and the app icon stay in sync with the card renderer', (
     for (const ref of scene.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(ref[1]));
     assert.doesNotMatch(scene, /NaN|undefined|<script|<image |foreignObject|href=/);
   }
+});
+test('profile set uses a shared banner and a clickable, public-only village', () => {
+  const row = (name, extra = {}) => ({ name, owner: { login: data.user }, stargazers_count: 1, ...extra });
+  const profile = pet.snapshot(data.user, [
+    row('alpha'),
+    row('private-project', { private: true }),
+    row('beta'),
+    row('old', { archived: true }),
+    row('someone-else', { owner: { login: 'Other' } }),
+    row('fork', { fork: true }),
+    row('alpha'),
+  ]);
+  assert.deepEqual(profile.names, ['alpha', 'beta']);
+  assert.equal(profile.stars, 2);
+  const kit = pet.profileSet(data, opts, profile, time);
+  assert.deepEqual(Object.keys(kit.files), ['snfx/profile.svg', 'snfx/home-1.svg', 'snfx/home-2.svg']);
+  for (const name of Object.keys(kit.files)) assert.ok(kit.text.includes('./' + name));
+  for (const name of profile.names)
+    assert.ok(kit.text.includes('https://github.com/' + data.user + '/' + name + '"'));
+  assert.doesNotMatch(JSON.stringify(kit), /private-project|someone-else/);
+  assert.match(kit.files['snfx/profile.svg'], /width="1200" height="474" viewBox="0 0 400 158"/);
+  assert.match(kit.files['snfx/profile.svg'], /PET XP/);
+  assert.match(kit.files['snfx/profile.svg'], /shape-rendering="crispEdges"/);
+});
+test('all seasons, six scarf colors and a safe empty village', () => {
+  const profile = pet.snapshot(data.user, []);
+  assert.equal(pet.tones.length, 6);
+  const result = pet.profileSet(data, opts, profile, time);
+  assert.deepEqual(Object.keys(result.files), ['snfx/profile.svg']);
+  assert.doesNotMatch(result.text, /home-/);
+  const banners = new Set();
+  for (const season of ['spring', 'summer', 'autumn', 'winter']) {
+    for (const [color, tone] of pet.tones.entries()) {
+      const banner = pet.card(data, { ...opts, season, color }, time);
+      assert.ok(banner.includes('#' + tone));
+      assert.doesNotMatch(banner, /NaN|undefined|foreignObject|<script/);
+      banners.add(banner);
+    }
+  }
+  assert.equal(banners.size, 24);
+  assert.throws(() => pet.publicProfile(data, { ...profile, user: 'other' }));
+  assert.throws(() => pet.publicProfile(data, { ...profile, count: 1, names: ['../secret'] }));
+});
+test('a saved profile includes only allowlisted fields and no repository descriptions', () => {
+  const build = require('./snapshot.cjs');
+  const html = build(data, time, {
+    user: data.user,
+    count: 1,
+    stars: 3,
+    names: ['foo'],
+    description: 'skip-this-field',
+  });
+  assert.match(html, /"names":\["foo"\]/);
+  assert.doesNotMatch(html, /skip-this-field/);
 });
