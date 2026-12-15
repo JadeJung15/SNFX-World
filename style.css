@@ -139,8 +139,9 @@ footer,
   letter-spacing: -1.1px;
   gap: 0;
 }
-.brand span {
-  color: var(--purple);
+.brand .wordmark {
+  width: 3.88em;
+  height: 1em;
 }
 .brand img {
   margin-right: 10px;

@@ -169,3 +169,11 @@ test('portable updater looks up the chosen account and leaves README alone', asy
   assert.equal(Object.keys(writes).length, 4);
   assert.ok(!writes['README.md']);
 });
+
+test('the portable updater includes the project license', () => {
+  const browser = {};
+  vm.runInNewContext(fs.readFileSync('fox.js', 'utf8'), browser);
+  const kit = pack.bundle(data, options, browser.FOX_SOURCE);
+  const notice = fs.readFileSync('LICENSE', 'utf8').replaceAll('\r\n', '\n').trim();
+  assert.ok(kit['fox-update.cjs'].startsWith('/*\n' + notice + '\n*/'));
+});

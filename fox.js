@@ -1,4 +1,4 @@
-/* Fox Profile Generator · pure rendering functions shared by the editor and the portable updater */
+/* SNFX Profile Generator · pure rendering functions shared by the editor and the portable updater */
 (function foxEngine(root) {
   'use strict';
   const buddies = ['fox', 'cat', 'rabbit', 'puppy'];
