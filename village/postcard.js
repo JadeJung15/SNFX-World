@@ -470,6 +470,60 @@
         s += '</g>';
       });
     }
+    if (home?.field) {
+      // Continue the village below the last decoration row. No exhibit obscures a placed tile.
+      const art = typeof module !== 'undefined' ? require('./wild.js') : root.TrailArt;
+      const h = 232 + Math.max(0, Math.ceil((layout.length - 8) / 16)) * 31;
+      s = s
+        .replace('512 ' + h + '"', '512 ' + (h + 39) + '"')
+        .replace('height="' + h * 2 + '"', 'height="' + (h + 39) * 2 + '"');
+      s += '<g id="trail-exhibits" transform="translate(0 ' + h + ')">';
+      b(0, 0, 512, 39, water);
+      for (let n = 0; n < 60; n++)
+        b((n * 87) % 510, 4 + ((n * 33) % 35), 4 + (n % 6), 1, n % 2 ? cream : '#71e8e3');
+      for (let n = 0; n < 32; n++) {
+        b(n * 16, 0, 16, 3, leaf);
+        b(n * 16, 3, 6 + (n % 6), 2, cream);
+        if (n % 4 === 0) {
+          ball(n * 16 + 6, 25, 6, '#46836a');
+          ball(n * 16 + 6, 23, 5, '#98c663');
+          ball(n * 16 + 6, 19, 3, '#ff93ad');
+        }
+      }
+      const display = home.field.display;
+      function sprite(j, x, y, size) {
+        const id = display[j] === -1 ? [0, 144, 339][j] : display[j];
+        s +=
+          '<g class="pals"><g transform="translate(' +
+          x +
+          ' ' +
+          y +
+          ') scale(' +
+          size +
+          ')">' +
+          G.svg(art.icon(id)) +
+          '</g></g>';
+      }
+      for (let x of [15, 184, 352]) {
+        framed(x, 3, 80, 27, wood);
+        for (let k = 0; k < 8; k++) framed(x + 10 * k, 1, 10, 24, '#edab69', wood);
+        for (let u of [x + 1, x + 72]) framed(u, 19, 7, 14, wood);
+      }
+      for (let n = 0; n < 17; n++) b(68 + n * 3, 19 - n, 5, 2, ink);
+      b(118, 3, 1, 16, white);
+      framed(116, 15, 5, 7, red);
+      sprite(0, 144, 30, 1.13);
+      for (let u of [198, 236, 370, 410]) framed(u, 13, 6, 18, wood);
+      framed(194, 16, 52, 8, cream);
+      framed(365, 16, 55, 8, cream);
+      sprite(1, 219, 17, 0.94);
+      sprite(2, 391, 17, 0.75);
+      for (let k = 0; k < 3; k++) {
+        star(157 + k * 135, 8, gold);
+        star(169 + k * 135, 29, white);
+      }
+      s += '</g>';
+    }
     return s + '</svg>';
   }
   if (typeof module !== 'undefined') module.exports = postcard;

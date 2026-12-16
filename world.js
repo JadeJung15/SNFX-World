@@ -389,9 +389,11 @@
     }
     document.documentElement.lang = state.lang;
     if (panel.open) $('panelTitle').textContent = t[panel.dataset.view];
+    if (panel.open && panel.dataset.view === 'settings') refreshFPS();
     book.heads();
     studio.notice();
     living.notice();
+    trips.notice();
     near = null;
     refreshNear();
     updateRadar();
@@ -446,6 +448,9 @@
     canvas.focus({ preventScroll: true });
     previous = 0;
   }
+  function refreshFPS() {
+    $('fps').textContent = (fps ? fps + ' FPS' : '…') + trips.performanceLabel();
+  }
   function show(view) {
     stop();
     $('hint').hidden = true;
@@ -453,6 +458,9 @@
     $('panelTitle').textContent = view === 'book' ? book.title() : t[view];
     if (view === 'book') book.open();
     if (view === 'studio') studio.render();
+    if (view !== 'living') living.close();
+    if (view !== 'trips') trips.close();
+    if (view === 'trips') trips.render();
     if (view === 'living') living.render();
     if (view === 'gazette') fair.render();
     for (const s of panel.querySelectorAll('section')) s.hidden = s.id !== view;
@@ -484,13 +492,21 @@
     }
     if (view === 'travel') cards();
     if (view === 'environment') climate();
-    if (view === 'settings') $('fps').textContent = fps ? fps + ' FPS' : '…';
+    if (view === 'settings') refreshFPS();
     if (view === 'atlas') {
       art.map($('plan').getContext('2d'), null, studio.decorations());
       $('position').style.left = (100 * player.x) / T.W + '%';
       $('position').style.top = (100 * player.y) / T.H + '%';
       $('coords').textContent = round(player.x) + ' · ' + round(player.y);
       $('walkTip').textContent = t.walkTip;
+      $('trailPins').replaceChildren(
+        ...T.trails.map((a, j) =>
+          button(living.label(6 + j), () => {
+            dismiss();
+            go(a.door);
+          }),
+        ),
+      );
       $('pins').replaceChildren(
         ...[...T.places, ...T.street, { name: t.center, door: T.home, x: 576, y: 398 }].map((a) => {
           const b = button(a.shop !== undefined ? living.label(a.shop) : a.name, () => {
@@ -513,6 +529,7 @@
       b.id === 'almanac' ? fair.open() : b.id === 'atelier' ? studio.open() : show(b.dataset.panel);
   $('close').onclick = dismiss;
   panel.onclose = () => {
+    trips.close();
     living.close();
     previous = 0;
     stopManual();
@@ -591,6 +608,7 @@
         'atelier',
         'almanac',
         'hearth',
+        'ramble',
       ]) {
         const control = $(id);
         if (control.hidden) continue;
@@ -608,9 +626,11 @@
     if ($('zone').textContent !== zone) $('zone').textContent = zone;
   }
   function refreshNear() {
+    const entrance = T.entrance(player);
     const next =
-      T.entrance(player) ||
+      (entrance?.shop >= 6 ? null : entrance) ||
       fair.nearby() ||
+      entrance ||
       npcs.find((n) => T.distance(player, n) < 55 && T.clear(player, n));
     if (next === near) return;
     near = next;
@@ -742,7 +762,7 @@
       }
       return;
     }
-    const a = [...T.places, ...T.street].find(
+    const a = [...T.places, ...T.street, ...T.trails].find(
       (b) => Math.abs(b.x - q.x) < b.w / 2 && q.y >= b.y - b.h && q.y <= b.y + 10,
     );
     go(a ? a.door : q);
@@ -1008,6 +1028,7 @@
     requestAnimationFrame(loop);
     sound.tick();
     fair.clock();
+    if (!document.hidden && panel.open && panel.dataset.view === 'trips') trips.tick(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'living') living.tick(now);
     if (document.hidden || panel.open) {
       previous = frameStart = frames = 0;
@@ -1107,7 +1128,23 @@
       location.assign(href({ key }, id));
     },
   });
+  const trips = VillageTrips.create({
+    state,
+    studio,
+    canPlay: book.canEnter,
+    visit,
+    player,
+    show,
+    redraw,
+    sound,
+    home: () => living.enter(0),
+    travel: (key, id) => {
+      departure();
+      location.assign(href({ key }, id));
+    },
+  });
   const living = VillageDistrict.create({
+    trips,
     state,
     studio,
     canPlay: book.canEnter,
@@ -1123,7 +1160,7 @@
       location.assign(href({ key }, id));
     },
   });
-  studio.bind(fair);
+  studio.bind(fair, trips);
   book.connect(studio);
   spawn();
   visitors();

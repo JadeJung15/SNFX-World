@@ -27,6 +27,12 @@
     [1312, 652],
     [1552, 652],
   ].map(([x, y], shop) => ({ shop, x, y, w: 150, h: 122, door: { x, y: y + 29 } }));
+  const trails = [
+    [737, 197],
+    [140, 655],
+    [1634, 681],
+    [1432, 430],
+  ].map(([x, y], j) => ({ x, y: y - 15, w: 36, h: 24, shop: 6 + j, door: { x, y } }));
   const roads = [
     [1160, 432, 1432, 432],
     [1432, 236, 1432, 681],
@@ -449,7 +455,7 @@
     a.greeting = Math.max(0, a.greeting - dt);
   }
   const entrance = (p) =>
-    [...places, ...street].find((a) => Math.abs(p.x - a.x) <= 33 && p.y >= a.y && p.y <= a.y + 44);
+    [...places, ...street, ...trails].find((a) => Math.abs(p.x - a.x) <= 33 && p.y >= a.y && p.y <= a.y + 44);
   function restore(s = {}) {
     const pick = (list, k) => (list.includes(k) ? k : list[0]);
     return {
@@ -469,6 +475,7 @@
     H,
     places,
     street,
+    trails,
     home,
     roads,
     bridges,

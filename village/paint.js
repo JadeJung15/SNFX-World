@@ -1196,6 +1196,18 @@
       function layer(x, y, w, h, fn, tree = false) {
         parts.push({ x, y, w, h, tree, paint: cache(x - w / 2, y - h + 12, w, h, fn) });
       }
+      for (const a of T.trails)
+        parts.push({
+          ...a,
+          w: 60,
+          h: 48,
+          paint: (t) => {
+            frame(a.x - 3, a.y - 26, 6, 26, wood);
+            frame(a.x - 16, a.y - 34, 32, 23, cream, ink, 2);
+            VillageGoods.paint(g, TrailArt.icon([1, 96, 108, 128][a.shop - 6]), a.x, a.y - 16, 0.77);
+            star(a.x + 13, a.y - 35 + round(Math.sin(t * 3)), '#ffd663', 3);
+          },
+        });
       for (const a of T.street)
         parts.push({
           ...a,

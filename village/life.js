@@ -2,6 +2,7 @@
 (function (root) {
   'use strict';
   const T = typeof module !== 'undefined' ? require('./town.js') : root.Town;
+  const Field = typeof module !== 'undefined' ? require('./field.js') : root.TrailField;
   const Fair = typeof module !== 'undefined' ? require('./fair.js') : root.VillageFair;
   const ids = T.friends,
     stops = ['garden', 'cafe', 'farm', 'aquarium', 'train', 'sky', 'room'];
@@ -34,7 +35,13 @@
             ? 52 + 4 * (i - 40)
             : 100 + (i - 49) * 50;
   const unlocked = (s, i) =>
-    i >= 60 ? s.fair.bought.includes(i) : i >= 56 ? level(s.hearts[i - 56]) >= 3 : s.best >= need(i);
+    Field.owns(s.fair.play.field, i, true)
+      ? true
+      : i >= 60
+        ? s.fair.bought.includes(i)
+        : i >= 56
+          ? level(s.hearts[i - 56]) >= 3
+          : s.best >= need(i);
   const count = (s) => Array.from({ length: limit }, (_, i) => unlocked(s, i)).filter(Boolean).length;
   const day = Fair.dateKey;
   // Cafe unlocks cookies at commit 2 and cake at 4. Farm harvests berries before carrots.
@@ -204,6 +211,9 @@
         s[key] = s[key].map((n, i) => (key === 'mem' ? n | now[key][i] : Math.max(n, now[key][i])));
       const old = JSON.parse(raw);
       if (!old.fair?.play) s.fair.play = now.fair.play;
+      const economy = Field.merge(now.fair.play.field, s.fair.play.field);
+      if (!economy) return null;
+      s.fair.play.field = economy;
       // Merge transactions with the live dates first, then restore the chosen cosmetic snapshot.
       s.fair.play.purchases = { ...s.fair.play.purchases, ...now.fair.play.purchases };
       s.fair = Fair.merge(old.fair ? s.fair : now.fair, now.fair);

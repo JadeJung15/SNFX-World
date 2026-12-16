@@ -1,6 +1,7 @@
 // Provider-free household save, inventory, placement and transaction rules.
 (function (root) {
   'use strict';
+  const Field = typeof module !== 'undefined' ? require('./field.js') : root.TrailField;
   const int = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
   const vector = (n, make) => Array.from({ length: n }, (_, i) => make(i));
   const count = (a, n) => Array.isArray(a) && a.length === n;
@@ -35,6 +36,7 @@
   const blank = () => [0, 0, 0, 0, 0, 0];
   const fresh = () => ({
     version: 24,
+    field: Field.fresh(),
     look: vector(4, blank),
     favorites: vector(4, () => []),
     wish: [],
@@ -49,7 +51,11 @@
   const base = (i) => (i < 84 ? i % 14 < 2 : i >= 100 && i < 120);
   const gift = (i) => i >= 196 && i <= 199;
   const owns = (s, i) =>
-    item(i) && (base(i) || Object.hasOwn(s.purchases, i) || (gift(i) && !!(s.gifts & (1 << (i - 196)))));
+    item(i) &&
+    (base(i) ||
+      (s.field && Field.owns(s.field, i)) ||
+      Object.hasOwn(s.purchases, i) ||
+      (gift(i) && !!(s.gifts & (1 << (i - 196)))));
   const styleItem = (slot, code) => slot * 14 + (code % 16) - 1;
   const season = (i) =>
     i < 84 && i % 14 >= 8 && i % 14 <= 11 ? (i % 14) - 8 : i >= 180 && i < 196 ? (i - 180) % 4 : -1;
@@ -87,11 +93,12 @@
     }
     return a.sort((a, b) => b.day - a.day);
   }
-  const net = (p) => records(p).reduce((total, r) => total + r.n, 0);
+  const net = (p) => Field.net(p.field) + records(p).reduce((total, r) => total + r.n, 0);
   const level = (p) =>
     1 +
     Math.floor(
-      (Object.keys(p.lots).length +
+      ([0, 1, 2, 3].reduce((n, g) => n + Field.medals(p.field, g), 0) +
+        Object.keys(p.lots).length +
         Object.keys(p.purchases).length +
         [1, 2, 4, 8].filter((bit) => bit & p.gifts).length * 2) /
         5,
@@ -229,6 +236,8 @@
     p.skin.every((a) => count(a, 5) && a.every((n, i) => int(n, [5, 5, 3, 3, 3][i]))) &&
     okRooms(p.rooms);
   function validate(s) {
+    if (s && s.field === undefined) s = { ...s, field: Field.fresh() };
+    if (!Field.validate(s?.field)) return null;
     if (
       !s ||
       s.version !== 24 ||
@@ -283,6 +292,8 @@
         const v = p[k][id];
         p[k][id] = v || date;
       }
+    p.field = Field.merge(a.field, b.field);
+    if (!p.field) return null;
     p.wish = p.wish.filter((i) => !owns(p, i));
     return p;
   }

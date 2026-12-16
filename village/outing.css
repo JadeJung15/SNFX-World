@@ -78,6 +78,41 @@
     animation-delay: -0.25s;
   }
 }
+
+.showcase25 .tank25,
+.showcase25 .dish25 {
+  width: min(100%, 320px);
+  background: linear-gradient(#7ae2eb, #5177b4);
+  border: 3px solid #46304f;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 5px 0;
+}
+.showcase25 .dish25 {
+  background: #ffd3a2;
+}
+.showcase25 svg {
+  display: block;
+  width: 74px;
+  height: 61px;
+  margin: auto;
+}
+.showcase25 select {
+  max-width: 95%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tank25 svg {
+    animation: drift25 5s ease-in-out infinite alternate;
+  }
+  @keyframes drift25 {
+    from {
+      transform: translate(-90%, 5px);
+    }
+    to {
+      transform: translate(90%, -4px);
+    }
+  }
+}
 @keyframes outingBounce {
   to {
     transform: translateY(-5px) scale(1.08);

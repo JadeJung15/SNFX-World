@@ -39,7 +39,11 @@
   }
   function mount(place, data, read) {
     const ctx = VillageGrowth.context(location.search);
-    if (!data || ctx.guest) return;
+    if (ctx.guest) {
+      root.TrailShowcase?.guest(place, ctx, read);
+      return;
+    }
+    if (!data) return;
     const k = L.stops.indexOf(place),
       vault = L.vault(owner(data)),
       bar = document.createElement('div');
@@ -55,13 +59,23 @@
       const s = vault.load(),
         earned = VillageFair.act(s.fair, L.day(), type);
       const source = { pick: 3, water: 4 }[type];
-      if ((source && VillagePlay.produce(s.fair.play, L.day(), source)) || earned) vault.save(s);
+      const field = s.fair.play.field;
+      const harvest =
+        type === 'pick' &&
+        cur.picked > s.harvest &&
+        TrailField.trade(field, field.rev, 'farm', {
+          picked: cur.picked,
+          i: [64, 87, 88, 89, 86, 85][(cur.picked - 1) % 6],
+        });
+      if (harvest) s.fair.play.field = harvest.next;
+      if ((source && VillagePlay.produce(s.fair.play, L.day(), source)) || earned || harvest) vault.save(s);
       return earned;
     }
     function draw() {
       const cur = read(),
         tr = (s) => word(s, cur.lang);
       bar.hidden = cur.user !== data.user || cur.total !== data.total;
+      root.TrailShowcase?.draw(place, vault, bar, cur.lang);
       if (bar.hidden) return;
       const s = vault.load();
       if (k === 2 && cur.picked > s.harvest) {

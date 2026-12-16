@@ -1,0 +1,293 @@
+#ramble {
+  position: absolute;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + 143px);
+  left: calc(max(var(--gap), env(safe-area-inset-left)) + 112px);
+  border-radius: 14px;
+  padding: 5px 12px 8px 7px;
+  gap: 5px;
+  font-size: 14px;
+}
+.icon25,
+.icon25 svg {
+  display: block;
+  width: 32px;
+  height: 31px;
+  flex: none;
+}
+#game.editing22 #ramble,
+#trips[hidden],
+.meter25[hidden] {
+  display: none;
+}
+#panel[data-view='trips'] {
+  width: min(95vw, 972px);
+  padding: 14px 19px 18px;
+  max-height: 94dvh;
+}
+#panel[data-view='trips'] .head {
+  margin-bottom: 6px;
+}
+#trips {
+  font-size: 14px;
+  text-align: left;
+}
+#trips p {
+  font-size: 13px;
+  line-height: 1.54;
+  margin: 0;
+}
+#trips small {
+  line-height: 1.45;
+  font-size: 12px;
+}
+#trips button,
+#trailPins button,
+#trips select,
+#trips input {
+  min-height: 37px;
+  padding: 5px 9px;
+  background: #fffdf0;
+  border: 2px solid #d79d73;
+  border-radius: 10px;
+  color: var(--ink);
+  box-shadow: 0 2px #bd8663;
+  font-size: 13px;
+  max-width: 100%;
+  min-width: 0;
+  font-weight: bold;
+}
+#trips button,
+#trailPins button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+#trips input {
+  width: 100%;
+  padding: 7px 12px;
+  box-shadow: inset 0 2px #ffe2c1;
+}
+#trips select {
+  padding: 2px 4px;
+  flex: 1 0 auto;
+}
+#trips button:hover:enabled,
+#trips button:focus-visible,
+#trailPins button:hover {
+  background: #ffe1b8;
+  border-color: #804860;
+}
+#trips button.chosen25 {
+  background: #ffd08a;
+  border-color: #7f4758;
+  box-shadow: 0 2px #874659;
+}
+#trips button:disabled {
+  opacity: 0.62;
+  cursor: default;
+  box-shadow: none;
+}
+#trips button.chosen25.main25 {
+  display: flex;
+  min-height: 43px;
+  width: 100%;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  background: #b8dfab;
+  box-shadow: 0 3px #466b5d;
+  border-color: #486456;
+  color: #283f38;
+}
+.body25 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.front25,
+.right25,
+.products25 {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.row25,
+#trailPins {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#trailPins {
+  justify-content: center;
+  margin-top: 9px;
+}
+.nav25 {
+  border-bottom: 2px dashed #cf9764;
+  padding: 0 0 11px;
+  margin: 0 0 12px;
+}
+#trips .nav25 button {
+  flex: auto;
+}
+#trips canvas {
+  background: #ffe0b6;
+  image-rendering: pixelated;
+  width: 100%;
+  aspect-ratio: 384/280;
+  display: block;
+  border: 3px solid #754459;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: pointer;
+  box-shadow: 0 3px #d69562;
+}
+.rank25 {
+  display: block;
+  color: #405948;
+  font-size: 15px;
+}
+.msg25:empty {
+  display: none;
+}
+.msg25 {
+  background: #ffe8bb;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+.grid25,
+.nodes25 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 6px;
+  position: relative;
+  overflow-y: auto;
+  padding: 4px 4px 7px;
+  max-height: min(310px, 46dvh);
+  border-radius: 10px;
+  background: #efd0a4;
+}
+.nodes25 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#trips .grid25 button,
+#trips .nodes25 button {
+  min-height: 79px;
+  flex-direction: column;
+  line-height: 1.17;
+  padding: 5px 2px;
+  gap: 2px;
+  font-size: 12px;
+}
+.grid25 .icon25,
+.grid25 svg,
+.nodes25 .icon25,
+.nodes25 svg {
+  width: 48px;
+  height: 42px;
+}
+.receipt25 {
+  overflow-y: auto;
+  max-height: 222px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #ffefd2;
+}
+.frame25 {
+  width: 86px;
+  display: grid;
+  justify-items: center;
+  background: #fff9ec;
+  text-align: center;
+  padding: 5px;
+  font-size: 12px;
+  box-shadow: 1px 2px #d39777;
+  transform: rotate(-2deg);
+}
+.meter25 {
+  height: 21px;
+  border: 2px solid #704157;
+  position: relative;
+  border-radius: 10px;
+  background: linear-gradient(
+    to right,
+    #faac80 calc(50% - var(--zone)),
+    #76cb84 calc(50% - var(--zone)),
+    #76cb84 calc(50% + var(--zone)),
+    #faac80 calc(50% + var(--zone))
+  );
+}
+.meter25 i {
+  display: block;
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 27px;
+  top: -5px;
+  transform: translateX(-50%);
+  background: white;
+  border: 2px solid #5b334d;
+  border-radius: 4px;
+}
+@media (max-width: 740px) {
+  #panel[data-view='trips'] {
+    padding: 10px 12px 16px;
+  }
+  #panel[data-view='trips'] #panelTitle {
+    font-size: 17px;
+  }
+  .body25 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  #trips button,
+  #trips select {
+    font-size: 12px;
+    padding: 5px 7px;
+    min-height: 38px;
+  }
+  #trips input {
+    font-size: 16px;
+  }
+  .nav25 {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .row25 {
+    gap: 6px;
+  }
+  .grid25 {
+    max-height: 250px;
+  }
+  #trips canvas {
+    max-width: min(100%, 60dvh);
+    margin: auto;
+  }
+}
+@media (max-width: 670px) {
+  #ramble {
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 174px);
+    left: calc(max(var(--gap), env(safe-area-inset-left)) + 94px);
+    font-size: 12px;
+    padding: 3px 9px 6px;
+  }
+  #ramble .icon25,
+  #ramble svg {
+    width: 26px;
+    height: 24px;
+  }
+}
+@media (max-height: 520px) and (min-width: 500px) {
+  #ramble {
+    top: calc(var(--gap) + 62px);
+    left: calc(var(--gap) + 240px);
+  }
+  .body25 {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+}

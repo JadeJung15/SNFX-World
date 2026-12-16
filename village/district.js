@@ -62,7 +62,20 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
   }
-  function create({ state, studio, canPlay, visit, player, show, dismiss, go, redraw, sound, travel }) {
+  function create({
+    trips,
+    state,
+    studio,
+    canPlay,
+    visit,
+    player,
+    show,
+    dismiss,
+    go,
+    redraw,
+    sound,
+    travel,
+  }) {
     const page = $('living'),
       guest = visit.guest,
       me = () => Town.friends.indexOf(player.id),
@@ -71,7 +84,8 @@
       t = (str) => G.tr(str, state.lang),
       name = (i) => G.name(i, state.lang),
       friendName = (i) => t(VillageOuting.names[i]),
-      label = (i) => t(i < 0 ? '노을 거리|Sunset Lane|夕暮れ通り' : G.shops[i]),
+      label = (i) =>
+        t(i < 0 ? '노을 거리|Sunset Lane|夕暮れ通り' : i >= 6 ? TrailCatalog.zones[i - 6] : G.shops[i]),
       cash = () => F.balance(s().fair),
       day = L.day;
     const title = () => t('생활|Living|暮らし');
@@ -136,6 +150,7 @@
       sub = 0;
     }
     function enter(n) {
+      if (n >= 6) return trips.open(0, n - 6);
       if (!canPlay()) return show('book');
       if (owner !== s().owner || date !== day()) {
         stages = [0, 0, 0];
@@ -273,6 +288,7 @@
       tabs.forEach((title, i) => {
         if (!guest || i < 3) nav.append(action(title, () => changeTab(i), i === tab));
       });
+      nav.append(action('산책길|Trails|散歩道', () => trips.open(0)));
       if (!guest && !p().welcome)
         nav.append(
           action(
@@ -523,6 +539,14 @@
               );
           });
         }
+        if (!guest && [2, 3].includes(k))
+          tools.append(
+            action(
+              k === 2 ? '주방에서 요리|Cook here|ここで料理' : '제작대|Workbench|作業台',
+              () => trips.open(k, 0, invite),
+              true,
+            ),
+          );
         const links = line();
         links.append(
           button('SNFX-Room ↗', () => {
@@ -852,6 +876,7 @@
         ),
         el('p', friendName(other) + ' · ' + reaction(other)),
       );
+      if (!guest) left.append(action('가방에서 판매|Sell from bag|持ち物を売る', () => trips.open(4)));
       walk(shop + 1);
       details(item, tools);
       const picks = P.picks(shop, day());
@@ -972,6 +997,8 @@
       );
       tools.append(el('b', t('생활 거래|Transactions|生活の取引') + ' · ✦' + cash()));
       const list = line(tools, 'ledger24');
+      if (TrailField.net(p().field))
+        list.append(el('p', t('산책길 누적|Trail earnings|散歩道の収入') + ' +' + TrailField.net(p().field)));
       for (const { day, i, n, kind } of P.records(p())) {
         list.append(
           el(
