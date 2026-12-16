@@ -27,6 +27,10 @@
     [1312, 652],
     [1552, 652],
   ].map(([x, y], shop) => ({ shop, x, y, w: 150, h: 122, door: { x, y: y + 29 } }));
+  const piers = [
+    { x: 155, y: 585, w: 150, h: 90, door: { x: 235, y: 580 }, exp: 1 },
+    { x: 940, y: 369, w: 146, h: 99, door: { x: 940, y: 402 }, exp: 2 },
+  ];
   const trails = [
     [737, 197],
     [140, 655],
@@ -455,7 +459,9 @@
     a.greeting = Math.max(0, a.greeting - dt);
   }
   const entrance = (p) =>
-    [...places, ...street, ...trails].find((a) => Math.abs(p.x - a.x) <= 33 && p.y >= a.y && p.y <= a.y + 44);
+    [...places, ...street, ...trails].find(
+      (a) => Math.abs(p.x - a.x) <= 33 && p.y >= a.y && p.y <= a.y + 44,
+    ) || piers.find((a) => distance(p, a.door) < 24);
   function restore(s = {}) {
     const pick = (list, k) => (list.includes(k) ? k : list[0]);
     return {
@@ -476,6 +482,7 @@
     places,
     street,
     trails,
+    piers,
     home,
     roads,
     bridges,

@@ -518,6 +518,15 @@
       framed(365, 16, 55, 8, cream);
       sprite(1, 219, 17, 0.94);
       sprite(2, 391, 17, 0.75);
+      if (home.field.voyage) {
+        const VA = typeof module !== 'undefined' ? require('./voyage-art') : root.VoyageArt;
+        s +=
+          '<g id="harbor-museum"><g transform="translate(308 38) scale(.51)">' +
+          G.svg(VA.boat(home.field.voyage.boat)) +
+          '</g><g transform="translate(473 38) scale(.4)">' +
+          G.svg(VA.museum(night)) +
+          '</g></g>';
+      }
       for (let k = 0; k < 3; k++) {
         star(157 + k * 135, 8, gold);
         star(169 + k * 135, 29, white);

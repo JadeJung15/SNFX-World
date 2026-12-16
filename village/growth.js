@@ -225,6 +225,7 @@
     const raw = query.get(guest ? 'preview' : 'sample');
     const sample = !name && /^\d{1,5}$/.test(raw) ? Math.min(10000, Number(raw)) : null;
     const house = guest && /^[\w-]{78,378}$/.test(query.get('house')) ? query.get('house') : '';
+    const museum = guest && /^A[0-5]{2}[\w-]{44}$/.test(query.get('museum')) ? query.get('museum') : '';
     const display =
       guest && /^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(query.get('display')) ? query.get('display') : '';
     const rawPlan = query.get('plan');
@@ -236,6 +237,7 @@
       params.set('visit', valid(name) ? name : '');
       if (town) params.set('town', town);
       if (display) params.set('display', display);
+      if (museum) params.set('museum', museum);
       if (house) params.set('house', house);
       if (plan) params.set('plan', plan);
       if (sample !== null) params.set('preview', sample);
@@ -244,6 +246,7 @@
     return {
       guest,
       house,
+      museum,
       display,
       plan,
       fair,

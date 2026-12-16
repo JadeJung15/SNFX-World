@@ -1,0 +1,245 @@
+#expedition {
+  position: absolute;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + 143px);
+  left: calc(max(var(--gap), env(safe-area-inset-left)) + 230px);
+  border-radius: 14px;
+  padding: 5px 12px 8px 7px;
+  gap: 5px;
+  font-size: 14px;
+}
+#game.editing22 #expedition,
+#explore[hidden] {
+  display: none;
+}
+.icon26,
+.icon26 svg {
+  display: block;
+  width: 32px;
+  height: 31px;
+  flex: none;
+}
+#panel[data-view='explore'] {
+  width: min(96vw, 1010px);
+  padding: 14px 18px 18px;
+  max-height: 94dvh;
+}
+#panel[data-view='explore'] .head {
+  margin-bottom: 7px;
+}
+#explore {
+  font-size: 14px;
+  text-align: left;
+  line-height: 1.4;
+}
+#explore p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+#explore small {
+  font-size: 12px;
+}
+#explore button,
+#explore select {
+  min-height: 38px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 9px;
+  background: #fffcef;
+  border: 2px solid #d79d73;
+  border-radius: 10px;
+  color: var(--ink);
+  box-shadow: 0 2px #bd8663;
+  font-size: 13px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+#explore button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.25;
+}
+#explore button:hover:enabled,
+#explore button:focus-visible {
+  background: #ffe4ba;
+  border-color: #804860;
+}
+#explore button.chosen26 {
+  background: #b6efd7;
+  border-color: #526974;
+  box-shadow: 0 2px #526974;
+}
+#explore button:disabled {
+  opacity: 0.58;
+  box-shadow: none;
+}
+#explore button.chip26 {
+  width: 34px;
+  min-height: 34px;
+  text-shadow: 0 0 4px white;
+}
+#explore select {
+  flex: 1 0 auto;
+}
+#explore .nav26 {
+  border-bottom: 2px dashed #e2b18d;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+}
+.nav26 button {
+  flex: 1 0 auto;
+}
+.body26 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.left26,
+.side26 {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+.row26,
+.pad26 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.world26 {
+  width: 100%;
+  border: 3px solid #5a3953;
+  border-radius: 13px;
+  image-rendering: pixelated;
+  box-sizing: border-box;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.status26 {
+  background: #ffe8bf;
+  border-left: 4px solid #ef9166;
+  min-height: 33px;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+#explore .pad26 button {
+  touch-action: none;
+  user-select: none;
+  min-width: 38px;
+  font-size: 18px;
+  padding: 3px;
+}
+#explore .main26 {
+  flex: auto;
+  background: #ffcb85;
+  border-color: #754454;
+  min-height: 41px;
+}
+.cards26,
+.zone26,
+.halls26,
+.paths26 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding: 1px 3px 4px 1px;
+}
+.cards26,
+.paths26 {
+  position: relative;
+  max-height: min(36vh, 295px);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.zone26 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#explore .zone26 button {
+  flex-direction: column;
+  border-top-width: 4px;
+  gap: 1px;
+  padding: 3px;
+}
+#explore .zone26 small {
+  color: #815264;
+}
+#explore .cards26 button,
+#explore .paths26 button,
+#explore .halls26 button {
+  padding: 4px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.detail26 {
+  border-bottom: 1px dashed #ce986f;
+  padding-bottom: 5px;
+}
+.runes26 {
+  font-size: 26px;
+  letter-spacing: 9px;
+}
+@media (max-width: 740px) {
+  #panel[data-view='explore'] {
+    padding: 10px 11px 16px;
+  }
+  #panel[data-view='explore'] #panelTitle {
+    font-size: 16px;
+  }
+  .body26 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+  #explore button,
+  #explore select {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .row26 {
+    gap: 6px;
+  }
+  .world26 {
+    max-width: min(100%, 62dvh);
+    margin: auto;
+  }
+  .cards26,
+  .paths26 {
+    max-height: 240px;
+  }
+  #explore .nav26 button {
+    flex: 1 0 28%;
+  }
+  .pad26 {
+    flex: 1 0 100%;
+  }
+  .pad26 button {
+    flex: auto;
+  }
+}
+@media (max-width: 670px) {
+  #expedition {
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 174px);
+    left: calc(max(var(--gap), env(safe-area-inset-left)) + 194px);
+    font-size: 12px;
+    padding: 3px 8px 6px;
+  }
+  #expedition .icon26,
+  #expedition svg {
+    width: 26px;
+    height: 24px;
+  }
+}
+@media (max-height: 520px) and (min-width: 500px) {
+  #expedition {
+    top: calc(var(--gap) + 62px);
+    left: calc(var(--gap) + 354px);
+  }
+  .body26 {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}

@@ -60,7 +60,7 @@
     parent.append(s);
     return s;
   }
-  function create({ state, studio, canPlay, player, visit, show, home, redraw, sound, travel }) {
+  function create({ expedition, state, studio, canPlay, player, visit, show, home, redraw, sound, travel }) {
     const guest = visit.guest,
       page = $('trips'),
       me = () => Town.friends.indexOf(player.id),
@@ -905,6 +905,7 @@
         rev = f.rev;
       const available = (i) => (store ? f.box[i] || 0 : F.bag(f, i));
       const top = line(front);
+      if (!guest) top.append(bt('탐험 가방|Field bag|探検バッグ', expedition));
       for (const [j, str] of ['가방|Bag|持ち物', '집 창고|Storage|倉庫'].entries())
         top.append(
           bt(

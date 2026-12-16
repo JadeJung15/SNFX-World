@@ -3,9 +3,11 @@
   'use strict';
   const node = typeof module !== 'undefined',
     C = node ? require('./catalog.js') : root.TrailCatalog;
+  const V = node ? require('./voyage') : root.Voyage;
   const valid = (i, n = 343) => Number.isSafeInteger(i) && i >= 0 && i <= n;
   const fresh = () => ({
     version: 25,
+    voyage: V.fresh(),
     training: [0, 0, 0, 0],
     rev: 0,
     got: {},
@@ -46,6 +48,7 @@
   }
   const bonus = (s) => [0, 1, 2, 3].reduce((n, g) => n + medals(s, g) * 3, 0);
   const net = (s) =>
+    V.net(s.voyage) +
     bonus(s) +
     Object.entries(s.sold).reduce((n, [i, q]) => n + q * C.cost(Number(i)), 0) +
     s.requests.reduce((n, j) => n + j * 3, 0);
@@ -127,6 +130,7 @@
     if (
       !s ||
       s.version !== 25 ||
+      !V.validate(s) ||
       !valid(s.rev, 1e9) ||
       !valid(s.farm, 1e10) ||
       !valid(s.secrets, 15) ||
@@ -172,6 +176,7 @@
       return false;
     if (ids.some((i) => bag(s, i) < 0 || (i < 64 && !!s.best[i] !== !!s.got[i]))) return false;
     const required = {};
+    V.required(s.voyage, required);
     let fish = 0;
     s.requests.forEach((n, j) =>
       orders[j].forEach((i, k) => {
@@ -199,6 +204,7 @@
   function covers(a, b) {
     return (
       a.rev >= b.rev &&
+      V.covers(a.voyage, b.voyage) &&
       a.farm >= b.farm &&
       b.installed.every((i) => a.installed.includes(i)) &&
       ['got', 'spent', 'sold', 'best', 'training', 'requests'].every((k) =>
@@ -211,7 +217,12 @@
     if (covers(incoming, live)) return incoming;
     return null;
   }
-  function trade(s, rev, op, { i, q = 1, list, friend, mm, fishId, picked, zone, secret = false } = {}) {
+  function trade(
+    s,
+    rev,
+    op,
+    { i, q = 1, list, friend, mm, fishId, picked, zone, action, secret = false } = {},
+  ) {
     if (!s || s.rev !== rev || !valid(q, 99999) || !q || !valid(i)) return null;
     const next = { ...s, rev: s.rev + 1 };
     for (const k of [
@@ -234,7 +245,8 @@
       next[k][j] = (next[k][j] || 0) + n;
       if (!next[k][j]) delete next[k][j];
     };
-    let points = 0,
+    let extra = 0,
+      points = 0,
       record = false;
     function remember(bit) {
       if (!valid(friend, 3)) return;
@@ -243,6 +255,13 @@
       next.memories[friend] |= mask;
     }
     switch (op) {
+      case 'voyage': {
+        const r = V.apply(next, action, friend, bag);
+        if (!r) return null;
+        points = r.points;
+        extra = r.award;
+        break;
+      }
       case 'catch':
       case 'gather': {
         if (!valid(zone, 3) || C.zone(i) !== zone || C.group(i) !== (op === 'catch' ? 0 : 1)) return null;
@@ -328,8 +347,8 @@
         return null;
     }
     const coins = net(next) - net(s),
-      award = bonus(next) - bonus(s);
-    if (coins)
+      award = extra + bonus(next) - bonus(s);
+    if (coins && op !== 'voyage')
       next.recent = [
         [op === 'sell' ? 4 : C.group(i), op === 'sell' ? list[0][0] : i, coins],
         ...s.recent,
@@ -337,6 +356,7 @@
     return validate(next) ? { next, coins, points, award, record } : null;
   }
   const api = {
+    migrate: (s) => (s && s.voyage === undefined ? { ...s, voyage: V.fresh() } : s),
     fresh,
     ids,
     kit,

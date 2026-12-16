@@ -394,6 +394,7 @@
     studio.notice();
     living.notice();
     trips.notice();
+    explore.notice();
     near = null;
     refreshNear();
     updateRadar();
@@ -449,7 +450,7 @@
     previous = 0;
   }
   function refreshFPS() {
-    $('fps').textContent = (fps ? fps + ' FPS' : '…') + trips.performanceLabel();
+    $('fps').textContent = (fps ? fps + ' FPS' : '…') + trips.performanceLabel() + explore.performanceLabel();
   }
   function show(view) {
     stop();
@@ -459,6 +460,8 @@
     if (view === 'book') book.open();
     if (view === 'studio') studio.render();
     if (view !== 'living') living.close();
+    if (view !== 'explore') explore.close();
+    else explore.render();
     if (view !== 'trips') trips.close();
     if (view === 'trips') trips.render();
     if (view === 'living') living.render();
@@ -500,6 +503,12 @@
       $('coords').textContent = round(player.x) + ' · ' + round(player.y);
       $('walkTip').textContent = t.walkTip;
       $('trailPins').replaceChildren(
+        ...T.piers.map((a) =>
+          button(explore.label(a.exp), () => {
+            dismiss();
+            go(a.door);
+          }),
+        ),
         ...T.trails.map((a, j) =>
           button(living.label(6 + j), () => {
             dismiss();
@@ -529,6 +538,7 @@
       b.id === 'almanac' ? fair.open() : b.id === 'atelier' ? studio.open() : show(b.dataset.panel);
   $('close').onclick = dismiss;
   panel.onclose = () => {
+    explore.close();
     trips.close();
     living.close();
     previous = 0;
@@ -572,6 +582,7 @@
     };
   function district() {
     const a = T.entrance(player);
+    if (a?.exp) return explore.label(a.exp);
     if (a?.shop !== undefined) return living.label(a.shop);
     if (a) return a.name;
     if (player.x > 1152) return living.label(-1);
@@ -609,6 +620,7 @@
         'almanac',
         'hearth',
         'ramble',
+        'expedition',
       ]) {
         const control = $(id);
         if (control.hidden) continue;
@@ -645,9 +657,11 @@
       $('near').textContent = near.event
         ? fair.label(near.id)
         : near.door
-          ? near.shop !== undefined
-            ? living.label(near.shop)
-            : 'SNFX-' + near.name
+          ? near.exp
+            ? explore.label(near.exp)
+            : near.shop !== undefined
+              ? living.label(near.shop)
+              : 'SNFX-' + near.name
           : nameOf(near.id);
       $('action').textContent = near.event
         ? VillageOuting.word('살펴보기|Explore|調べる', state.lang)
@@ -687,6 +701,7 @@
       fair.find(near.id);
       return;
     }
+    if (near.exp) return explore.open(near.exp === 2 ? 'museum' : 'port');
     if (near.shop !== undefined) {
       living.enter(near.shop);
       return;
@@ -762,7 +777,7 @@
       }
       return;
     }
-    const a = [...T.places, ...T.street, ...T.trails].find(
+    const a = [...T.places, ...T.street, ...T.trails, ...T.piers].find(
       (b) => Math.abs(b.x - q.x) < b.w / 2 && q.y >= b.y - b.h && q.y <= b.y + 10,
     );
     go(a ? a.door : q);
@@ -1029,6 +1044,7 @@
     sound.tick();
     fair.clock();
     if (!document.hidden && panel.open && panel.dataset.view === 'trips') trips.tick(now);
+    if (!document.hidden && panel.open && panel.dataset.view === 'explore') explore.tick(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'living') living.tick(now);
     if (document.hidden || panel.open) {
       previous = frameStart = frames = 0;
@@ -1129,6 +1145,7 @@
     },
   });
   const trips = VillageTrips.create({
+    expedition: () => explore.open('bag'),
     state,
     studio,
     canPlay: book.canEnter,
@@ -1160,7 +1177,18 @@
       location.assign(href({ key }, id));
     },
   });
-  studio.bind(fair, trips);
+  const explore = VillageExplore.create({
+    state,
+    studio,
+    visit,
+    player,
+    show,
+    canPlay: book.canEnter,
+    sound,
+    trips,
+    redraw,
+  });
+  studio.bind(fair, trips, explore);
   book.connect(studio);
   spawn();
   visitors();

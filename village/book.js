@@ -606,6 +606,7 @@
           fair: extras.fair,
           house: VillagePlay.pack(extras.home),
           display: TrailField.pack(extras.home.field),
+          museum: Voyage.pack(extras.home.field.voyage),
           town: town(),
           ...(!data.user ? { preview: data.total } : {}),
           ...(extras.layout.length ? { plan: VillageLife.pack(extras.layout) } : {}),

@@ -1196,6 +1196,28 @@
       function layer(x, y, w, h, fn, tree = false) {
         parts.push({ x, y, w, h, tree, paint: cache(x - w / 2, y - h + 12, w, h, fn) });
       }
+      for (const a of T.piers)
+        parts.push({
+          ...a,
+          paint: (t) => {
+            if (a.exp === 2) VillageGoods.paint(g, VoyageArt.museum(scene.time === 'night'), a.x, a.y);
+            else {
+              VillageGoods.paint(g, VoyageArt.dock(), a.x, a.y);
+              VillageGoods.paint(
+                g,
+                VoyageArt.boat(scene.home.field?.voyage?.boat || [0, 0]),
+                a.x - 25,
+                a.y + Math.sin(t * 2) * 2,
+                0.9,
+              );
+            }
+            sign(
+              a.exp === 2 ? a.x : a.x + 38,
+              a.y - (a.exp === 2 ? 45 : 27),
+              a.exp === 2 ? 'Museum' : 'Port',
+            );
+          },
+        });
       for (const a of T.trails)
         parts.push({
           ...a,

@@ -237,6 +237,7 @@
     okRooms(p.rooms);
   function validate(s) {
     if (s && s.field === undefined) s = { ...s, field: Field.fresh() };
+    if (s?.field) s = { ...s, field: Field.migrate(s.field) };
     if (!Field.validate(s?.field)) return null;
     if (
       !s ||
