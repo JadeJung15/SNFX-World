@@ -1,4 +1,4 @@
-# 🦊 SNFX World
+# 🦊 SNFX World 2.0
 
 [![Bori, Nabi, Mochi and Dubu on a picnic](art/world.svg)](https://jadejung15.github.io/SNFX-World/)
 
@@ -7,6 +7,25 @@
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
 [월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 농장에서 친구들과 작물을 수확하고, 밤에는 천문대에서 나만의 별자리를 만날 수 있어요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+
+## Explore the village
+
+Start by the fountain without signing in. Choose Bori, Nabi, Mochi or Dubu in the top left. The other three friends wander nearby. Say hello, cross the river or follow the path south to see the train.
+
+| Action | How to play |
+| --- | --- |
+| Walk | Arrow keys, WASD, the touch joystick or a click/tap on the ground |
+| Run | Hold Shift or toggle Run |
+| Visit | Click a building or choose a destination on the map to walk to its door. Use the on-screen Enter button, E or Space to go inside. Use the World link to return. |
+| Greet a friend | Select a friend in the village, then use Say hello, E or Space |
+| Find a place | Open the minimap or press M. The red dot marks your position. Travel opens the original nine cards for instant access. |
+| Change the scene | Scenery offers four seasons, three times of day and three weather options. Settings includes language and separate controls for the original music and sound effects. |
+
+**한국어** · 왼쪽 위에서 친구를 고르고 방향키나 WASD, 조이스틱으로 이동하세요. 건물이나 지도 속 장소를 누르면 입구까지 걸어가요. 입장과 인사는 E 또는 스페이스, 달리기는 Shift, 지도는 M입니다. **바로 가기**에서 기존 체험을 바로 열 수 있어요.
+
+**日本語** · 左上で仲間を選び、矢印キーや WASD、スティックで散歩しよう。建物や地図の行き先を押すと入口まで歩きます。入場とあいさつは E またはスペース、ダッシュは Shift、地図は M です。**移動** から各体験を直接開けます。
+
+The game remembers your character, position and preferences in this browser under `snfx-world:v2`. A tab keeps a separate return point during visits. Blocking storage can prevent restoration. Existing scene saves and README exports are independent. Music starts after interaction when enabled. The village does not query GitHub.
 
 ## 🍓 Pick a place
 
@@ -178,6 +197,8 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+The village uses plain Canvas 2D and Web Audio. `village/town.js` owns the walkable map, routing and save validation. `world.js` connects inputs, visits and translations. `village/paint.js` draws scenery in depth order and `village/sound.js` schedules the music. Future activity-based decorations can use each place’s stable key in the details layer without changing collision geometry or reading editor saves.
+
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

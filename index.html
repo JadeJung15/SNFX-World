@@ -1,18 +1,92 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5fc"><title>SNFX-World</title><link rel="icon" href="pet/icon.svg"><link rel="stylesheet" href="world.css?v=farm"></head><body>
-<header><div class="wrap top">
-<a class="brand" href="index.html"><img width="44" height="38" src="pet/icon.svg" alt=""><svg viewBox="0 0 39 10" aria-label="SNFX" role="img" fill="currentColor">
-          <path d="M2 0h7v2H2v2h5v1h2v4H7v1H0V8h7V6H2V5H0V1h2zM11 10V0h2v1h1v2h1v1h1v2h1V0h2v10h-2V9h-1V7h-1V6h-1V4h-1v6zM21 10V0h8v2h-6v2h5v2h-5v4z"/><path fill="#7046da" d="M31 0h2v2h1v1h2V2h1V0h2v3h-1v1h-1v2h1v1h1v3h-2V8h-1V7h-2v1h-1v2h-2V7h1V6h1V4h-1V3h-1z"/>
-        </svg><span>World</span></a>
-<nav><a class="github" href="https://github.com/JadeJung15" target="_blank" rel="noopener">JadeJung15 ↗</a><label class="language"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2 12h20"/></svg><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></label></nav>
-</div></header>
-<main class="wrap">
-<section class="journey">
-  <img src="art/world.svg" width="1600" height="352" alt="">
-  <div class="welcome"><h1>SNFX World</h1><p data-i="intro"></p></div>
-</section>
-<section><div class="heading"><svg viewBox="0 0 8 7" id="heart" aria-hidden="true"></svg><h2 data-i="go"></h2></div><div class="destinations" id="active"></div></section>
-<footer><a href="https://github.com/JadeJung15" rel="noopener" target="_blank">SNFX World · JadeJung15 ↗</a><span data-i="end"></span></footer>
-<noscript><a href="profile/index.html">SNFX-Profile</a> · <a href="pet/index.html">SNFX-Pet</a> · <a href="room/index.html">SNFX-Room</a> · <a href="garden/index.html">SNFX-Garden</a> · <a href="aquarium/index.html">SNFX-Aquarium</a> · <a href="cafe/index.html">SNFX-Cafe</a> · <a href="train/index.html">SNFX-Train</a> · <a href="sky/index.html">SNFX-Sky</a> · <a href="farm/index.html">SNFX-Farm</a></noscript>
-</main>
-<script src="pet/pet.js"></script><script src="world.js?v=farm"></script></body></html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#aade81" />
+    <title>SNFX World 2.0</title>
+    <link rel="icon" href="pet/icon.svg" />
+    <link rel="stylesheet" href="world.css?v=farm" />
+    <link rel="stylesheet" href="village/game.css?v=2" />
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="play" tabindex="0" aria-label="SNFX World" aria-describedby="hint"></canvas>
+      <button class="chip" id="choose" data-panel="friends">
+        <span id="face"></span
+        ><span
+          ><b>SNFX <em>World</em></b
+          ><small id="name"></small></span
+        ><i class="down"></i>
+      </button>
+      <button class="chip" id="mini" data-panel="atlas">
+        <canvas id="radar" width="180" height="135"></canvas><span id="zone"></span>
+      </button>
+      <div id="hint" role="status"></div>
+      <div id="speech" role="status" hidden></div>
+      <div id="arrival" hidden aria-live="polite">
+        <strong id="near"></strong><button id="action"></button>
+      </div>
+      <div id="steer">
+        <div id="joystick" role="group"><span id="knob"></span></div>
+        <button class="chip tool" id="run" aria-pressed="false"><i></i><span></span></button>
+      </div>
+      <div id="tools">
+        <button class="chip tool" id="climate" data-panel="environment"><i></i><span></span></button>
+        <button class="chip tool" id="quick" data-panel="travel"><i></i><span></span></button>
+        <button class="chip tool" id="gear" data-panel="settings"><i></i><span></span></button>
+      </div>
+      <dialog id="panel" aria-labelledby="panelTitle">
+        <div class="line head">
+          <h1 id="panelTitle"></h1>
+          <button id="close" type="button">×</button>
+        </div>
+        <section id="friends" hidden><div id="choices"></div></section>
+        <section id="environment" hidden><div id="filters"></div></section>
+        <section id="settings" hidden>
+          <div class="pref">
+            <label for="lang">Language</label
+            ><select id="lang" aria-label="Language">
+              <option value="ko">한국어</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+            </select>
+          </div>
+          <div class="pref">
+            <span id="musicLabel"></span><button id="music" aria-labelledby="musicLabel"></button>
+          </div>
+          <div class="pref">
+            <span id="fxLabel"></span><button id="effects" aria-labelledby="fxLabel"></button>
+          </div>
+          <p id="help"></p>
+          <div class="line info">
+            <a href="https://github.com/JadeJung15/SNFX-World" target="_blank" rel="noopener"
+              >SNFX World 2.0 ↗</a
+            ><span id="fps"></span>
+          </div>
+        </section>
+        <section id="atlas" hidden>
+          <div id="chart">
+            <canvas id="plan" width="1152" height="864"></canvas>
+            <div id="pins"></div>
+            <span id="position"></span>
+          </div>
+          <div class="line info"><span id="walkTip"></span><output id="coords"></output></div>
+        </section>
+        <section id="travel" hidden><div class="destinations" id="active"></div></section>
+      </dialog>
+      <noscript
+        ><a href="profile/index.html">SNFX-Profile</a> · <a href="pet/index.html">SNFX-Pet</a> ·
+        <a href="room/index.html">SNFX-Room</a> · <a href="garden/index.html">SNFX-Garden</a> ·
+        <a href="aquarium/index.html">SNFX-Aquarium</a> · <a href="cafe/index.html">SNFX-Cafe</a> ·
+        <a href="train/index.html">SNFX-Train</a> · <a href="sky/index.html">SNFX-Sky</a> ·
+        <a href="farm/index.html">SNFX-Farm</a></noscript
+      >
+    </main>
+    <script src="pet/pet.js"></script>
+    <script src="village/town.js?v=2"></script>
+    <script src="village/paint.js?v=2"></script>
+    <script src="village/sound.js?v=2"></script>
+    <script src="world.js?v=2"></script>
+  </body>
+</html>
