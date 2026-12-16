@@ -216,10 +216,11 @@
       badges: b.badges.flatMap((yes, i) => (yes && !a.badges[i] ? [i] : [])),
     };
   }
-  function context(search = '') {
+  function context(search = '', fragment = root.location?.hash || '') {
     const query = new URLSearchParams(search),
       guest = query.has('visit');
     const name = query.get(guest ? 'visit' : 'world') || '';
+    const city = guest && /^#city=C[\w-]{8,41999}$/.test(fragment) ? fragment.slice(6) : '';
     const town = clean(query.get('town'), 18);
     const params = new URLSearchParams();
     const raw = query.get(guest ? 'preview' : 'sample');
@@ -250,13 +251,14 @@
       house,
       museum,
       neighbors,
+      city,
       display,
       plan,
       fair,
       sample,
       user: valid(name) ? name : '',
       town,
-      tail: params.size ? '&' + params.toString() : '',
+      tail: params.size ? '&' + params.toString() + (city ? '#city=' + city : '') : '',
     };
   }
   function store(guest, storage) {

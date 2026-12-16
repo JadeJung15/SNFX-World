@@ -1203,8 +1203,20 @@
       function layer(x, y, w, h, fn, tree = false) {
         parts.push({ x, y, w, h, tree, paint: cache(x - w / 2, y - h + 12, w, h, fn) });
       }
+      const cityHomes = new Set(
+        (City.unpack(scene.home.city.main)?.things || [])
+          .filter((t) => t[0] >= City.home && t[0] < City.garden)
+          .map((t) => t[0] - City.home),
+      );
+      layer(3410, 748, 88, 92, () => {
+        VillageGoods.paint(g, Avenue.object(38, 0, 298, { season: s, time: scene.time }), 3410, 748, 0.95);
+        sign(3410, 702, 'City →');
+      });
       for (const plot of T.plots) {
-        const asset = Porch.facade(plot, scene.home.neighbors, { season: s, time: scene.time });
+        const relocated = plot.lot >= 8 && cityHomes.has(scene.home.neighbors.homes[plot.lot - 8]);
+        const asset = relocated
+          ? Avenue.object(13, 0, 0, { season: s, time: scene.time })
+          : Porch.facade(plot, scene.home.neighbors, { season: s, time: scene.time });
         layer(plot.x, plot.y, 134, 126, () => VillageGoods.paint(g, asset, plot.x, plot.y));
       }
       for (const { x, y } of T.districts)
@@ -1380,14 +1392,21 @@
       if (
         !painted ||
         painted.rev !== key.rev ||
+        painted.city !== scene.home.city.main ||
         painted.owner !== studio.journal().owner ||
         painted.time !== s.time ||
         season !== s.season
       ) {
-        const layout = Neighbors.pack(key);
+        const layout = Neighbors.pack(key) + scene.home.city.main;
         if (!painted || painted.layout !== layout || painted.time !== s.time || season !== s.season)
           prepare(s.season);
-        painted = { layout, rev: key.rev, owner: studio.journal().owner, time: s.time };
+        painted = {
+          layout,
+          city: scene.home.city.main,
+          rev: key.rev,
+          owner: studio.journal().owner,
+          time: s.time,
+        };
       }
       const x = round(cam.x),
         y = round(cam.y),

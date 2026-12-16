@@ -31,7 +31,7 @@ function build(data, savedAt, profile) {
         read('style.css').replace('url(Galmuri11-Bold.woff2)', 'url(data:font/woff2;base64,' + font + ')') +
         '</style>',
     )
-    .replace(/<script defer src="(pet|zip|app|\.\.\/village\/growth)\.js(?:\?v=2[1234567])?"><\/script>/g, '');
+    .replace(/<script defer src="(pet|zip|app|\.\.\/village\/growth)\.js(?:\?v=2[12345678])?"><\/script>/g, '');
   const source = ['window.savedPet = ' + snapshot + ';', read('pet.js'), read('zip.js'), read('app.js')].join(
     '\n',
   );

@@ -314,7 +314,7 @@
   }
   function href(a, id = studio.companion()) {
     const withFriend = id && VillageLife.stops.includes(a.key) ? '&with=' + id : '';
-    return a.key + '/index.html?lang=' + state.lang + book.tail() + withFriend;
+    return a.key + '/index.html?lang=' + state.lang + withFriend + book.tail();
   }
   function cards() {
     const lang = state.lang,
@@ -396,6 +396,7 @@
     trips.notice();
     explore.notice();
     parish.notice();
+    city.notice();
     near = null;
     refreshNear();
     updateRadar();
@@ -461,6 +462,8 @@
     if (view === 'book') book.open();
     if (view === 'studio') studio.render();
     if (view === 'parish') parish.render();
+    if (view === 'city') city.render();
+    else city.close();
     if (view !== 'living') living.close();
     if (view !== 'explore') explore.close();
     else explore.render();
@@ -511,6 +514,7 @@
       $('coords').textContent = round(player.x) + ' · ' + round(player.y);
       $('walkTip').textContent = t.walkTip;
       $('trailPins').replaceChildren(
+        button(city.label(), () => city.open()),
         ...T.piers.map((a) =>
           button(explore.label(a.exp), () => {
             dismiss();
@@ -546,6 +550,7 @@
       b.id === 'almanac' ? fair.open() : b.id === 'atelier' ? studio.open() : show(b.dataset.panel);
   $('close').onclick = dismiss;
   panel.onclose = () => {
+    city.close();
     explore.close();
     trips.close();
     living.close();
@@ -631,6 +636,7 @@
         'ramble',
         'expedition',
         'neighbors',
+        'buildCity',
       ]) {
         const control = $(id);
         if (control.hidden) continue;
@@ -653,6 +659,7 @@
       (entrance?.shop >= 6 ? null : entrance) ||
       fair.nearby() ||
       entrance ||
+      city.near() ||
       parish.near() ||
       npcs.find((n) => T.distance(player, n) < 55 && T.clear(player, n));
     if (next === near) return;
@@ -665,8 +672,9 @@
         : VillageOuting.word('친구|Friends|仲間', state.lang);
     if (near) {
       $('hint').hidden = true;
-      $('near').textContent =
-        near.lot !== undefined || near.neighbor !== undefined
+      $('near').textContent = near.city
+        ? city.label()
+        : near.lot !== undefined || near.neighbor !== undefined
           ? parish.label(near)
           : near.event
             ? fair.label(near.id)
@@ -715,6 +723,7 @@
       fair.find(near.id);
       return;
     }
+    if (near.city) return city.open(City.gate);
     if (near.lot !== undefined || near.neighbor !== undefined) return parish.interact(near);
     if (near.exp) return explore.open(near.exp === 2 ? 'museum' : 'port');
     if (near.shop !== undefined) {
@@ -781,7 +790,7 @@
     const q = canvasPoint(ev, canvas, canvas.width, canvas.height);
     q.x += round(cam.x);
     q.y += round(cam.y);
-    if (fair.tap(q) || parish.tap(q)) return;
+    if (city.tap(q) || fair.tap(q) || parish.tap(q)) return;
     const npc = npcs.find((n) => Math.abs(n.x - q.x) < 22 && n.y - q.y >= -6 && n.y - q.y < 44);
     if (npc) {
       if (near === npc) act();
@@ -1060,6 +1069,7 @@
     requestAnimationFrame(loop);
     sound.tick();
     fair.clock();
+    if (!document.hidden && panel.open && panel.dataset.view === 'city') city.tick(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'parish') parish.animate(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'trips') trips.tick(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'explore') explore.tick(now);
@@ -1207,6 +1217,7 @@
     redraw,
   });
   const parish = VillageParish.create({
+    cityHome: (i) => city.home(i),
     state,
     studio,
     visit,
@@ -1242,7 +1253,26 @@
       updateRadar();
     },
   });
-  studio.bind(fair, trips, explore, parish);
+  const city = CityBuilder.create({
+    state,
+    studio,
+    visit,
+    player,
+    show,
+    dismiss,
+    go,
+    parish,
+    explore,
+    book,
+    fair,
+    sound,
+    redraw,
+    travel: (key) => {
+      departure();
+      location.assign(href({ key }));
+    },
+  });
+  studio.bind(fair, trips, explore, parish, city);
   book.connect(studio);
   spawn();
   visitors();

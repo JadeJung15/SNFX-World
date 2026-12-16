@@ -1,0 +1,336 @@
+#buildCity {
+  position: absolute;
+  left: calc(max(var(--gap), env(safe-area-inset-left)) + 459px);
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + 143px);
+  font-size: 14px;
+  gap: 4px;
+  padding: 6px 10px 9px 6px;
+  border-radius: 14px;
+}
+#game.editing22 #buildCity,
+#city[hidden] {
+  display: none;
+}
+#panel[data-view='city'] {
+  width: min(97vw, 1190px);
+  max-width: 98vw;
+  max-height: 97dvh;
+  padding: 12px 16px 16px;
+  box-sizing: border-box;
+}
+#panel[data-view='city'] .head {
+  margin-bottom: 8px;
+}
+#city {
+  --height28: clamp(300px, calc(94dvh - 241px), 635px);
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#city * {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+#city canvas,
+#buildCity svg {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+#city button,
+#city input,
+#city select {
+  font: inherit;
+  color: var(--ink);
+  background: #fffcf1;
+  border: 2px solid #725059;
+  border-radius: 9px;
+  padding: 6px 10px;
+  min-height: 36px;
+  overflow-wrap: anywhere;
+}
+#city button {
+  cursor: pointer;
+  box-shadow: inset 0 -3px #e8bc91;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-bottom: 8px;
+  line-height: 1.2;
+}
+#city button.chosen28 {
+  background: #366861;
+  border-color: #293d4c;
+  color: #fffce5;
+  box-shadow: inset 0 -3px #284552;
+}
+#city button:hover:enabled {
+  border-color: #d46a37;
+  filter: brightness(1.04);
+}
+#city button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+#city button:active:enabled {
+  transform: translateY(2px);
+}
+#city small {
+  font-size: 12px;
+  color: #684452;
+}
+#city .row28 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#city .tabs28 button {
+  flex: 1 1 auto;
+  background-color: #ffe4b0;
+}
+#city .tabs28 button.chosen28 {
+  background-color: #466668;
+}
+#city .main28 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(284px, 29%);
+  gap: 10px;
+}
+#city .side28 {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow: auto;
+  background: #ffebcb;
+  border: 2px solid #945f58;
+  border-radius: 11px;
+  padding: 10px;
+  height: var(--height28);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#city .side28 > * {
+  flex: none;
+}
+#city .side28 .row28 > :is(button, select, input) {
+  flex: 1 1 auto;
+}
+#city .side28 .row28 input {
+  width: 50%;
+}
+#city .board28 {
+  height: var(--height28);
+  position: relative;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #694453;
+}
+#city .world28 {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+#city .hud28,
+#city .controls28 {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: space-between;
+}
+#city .hud28 {
+  top: 8px;
+}
+#city .hud28 > * {
+  background: #362940dd;
+  color: #fff7cf;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+#city .controls28 {
+  bottom: 8px;
+  justify-content: flex-start;
+  opacity: 0.95;
+}
+#city .controls28 button {
+  touch-action: none;
+  pointer-events: auto;
+  padding: 3px 7px;
+  min-width: 36px;
+  font-size: 16px;
+}
+#city .controls28 button:nth-child(4) {
+  margin-left: auto;
+}
+#city .overview28 {
+  cursor: crosshair;
+  width: 100%;
+  border-radius: 7px;
+  border: 2px solid #65424f;
+}
+#city .focus28 {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#city .shelf28,
+#city .tools28 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+#city .shelf28 {
+  grid-auto-rows: minmax(88px, auto);
+}
+#city :is(.shelf28, .tools28) button {
+  font-size: 12px;
+  padding: 5px 1px 8px;
+  gap: 2px;
+  flex-direction: column;
+}
+#city .shelf28 button canvas {
+  width: 55px;
+  flex-shrink: 0;
+}
+#city .shelf28 button {
+  min-height: 88px;
+}
+#city .tabs28 button {
+  white-space: nowrap;
+}
+#city .side28 > .row28:has(input) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+#city .side28 > .row28 input {
+  width: 100%;
+}
+#city .side28 canvas:not(.overview28) {
+  flex-shrink: 0;
+}
+#city .hint28 {
+  color: #38685b;
+  min-height: 20px;
+}
+#city .hint28.bad28 {
+  color: #a02e39;
+}
+#city .actions28 button:last-child {
+  margin-left: auto;
+}
+#city .scores28 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+#city .scores28 > div {
+  background: #fffaeb;
+  border-radius: 7px;
+  justify-content: space-between;
+  padding: 6px;
+}
+#city .results28 .row28 {
+  margin-bottom: 6px;
+}
+@media (max-width: 830px) {
+  #city {
+    font-size: 13px;
+  }
+  #city .controls28 {
+    gap: 3px;
+  }
+  #city .controls28 button {
+    min-width: 31px;
+    font-size: 13px;
+  }
+  #city .hud28 small {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  #buildCity {
+    left: calc(max(var(--gap), env(safe-area-inset-left)) + 101px);
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 220px);
+    font-size: 12px;
+    padding: 3px 8px 6px;
+  }
+  #buildCity svg {
+    width: 25px;
+    height: 24px;
+  }
+  #panel[data-view='city'] {
+    padding: 7px 9px 12px;
+  }
+  #city .main28 {
+    grid-template-columns: 100%;
+    gap: 7px;
+  }
+  #city .board28 {
+    height: clamp(170px, 34dvh, 350px);
+  }
+  #city .side28 {
+    height: clamp(164px, calc(61dvh - 230px), 320px);
+    padding: 7px;
+  }
+  #city .tabs28,
+  #city .actions28 {
+    gap: 3px;
+  }
+  #city .tabs28 button,
+  #city .actions28 button {
+    padding: 4px 5px 6px;
+    font-size: 12px;
+    min-width: 30px;
+  }
+  #city .controls28 {
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+  }
+  #city .controls28 button {
+    min-width: 29px;
+    padding: 3px 5px;
+    font-size: 12px;
+  }
+  #city .hint28 {
+    font-size: 12px;
+  }
+}
+@media (max-height: 520px) and (min-width: 500px) {
+  #buildCity {
+    top: calc(var(--gap) + 111px);
+    left: calc(var(--gap) + 337px);
+  }
+  #city {
+    --height28: max(165px, calc(98dvh - 180px));
+    gap: 4px;
+    font-size: 12px;
+  }
+  #panel[data-view='city'] {
+    padding: 4px 7px 10px;
+  }
+  #panel[data-view='city'] .head {
+    margin-bottom: 2px;
+  }
+  #city .main28 {
+    grid-template-columns: minmax(0, 1fr) 36%;
+  }
+  #city .board28,
+  #city .side28 {
+    height: var(--height28);
+  }
+  #city .controls28 button {
+    min-height: 30px;
+    min-width: 27px;
+  }
+}

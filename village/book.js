@@ -612,6 +612,7 @@
           ...(!data.user ? { preview: data.total } : {}),
           ...(extras.layout.length ? { plan: VillageLife.pack(extras.layout) } : {}),
         }).toString();
+        if (extras.home.city.main) url.hash = 'city=' + City.publicPlan(extras.home.city.main);
         const link = element('a', w.share + ' ↗');
         link.href = url.href;
         link.target = '_blank';

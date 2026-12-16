@@ -1,4 +1,4 @@
-# 🦊 SNFX World 2.7
+# 🦊 SNFX World 2.8
 
 [![Bori, Nabi, Mochi and Dubu on a picnic](art/world.svg)](https://jadejung15.github.io/SNFX-World/)
 
@@ -7,6 +7,31 @@
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
 [월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 농장에서 친구들과 작물을 수확하고, 밤에는 천문대에서 나만의 별자리를 만날 수 있어요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+
+## 🌉 River City · 강변 도시 · 川辺の街
+
+**도시 건설 → 지형 / 건설 / 교통**을 열어 나만의 강변을 만들어 보세요. 기존 마을 동쪽 끝의 도시역이나 지도에서도 들어갈 수 있어요. 6개 구역이 연결된 96 × 60칸 지도입니다. 바깥 마을의 9개 장소와 2.7 생활 공간은 계속 이용할 수 있어요.
+
+- **산책**에서 방향키, WASD, 화면 화살표 또는 갈 곳을 눌러 걸어요. 드래그와 휠, ＋와 −로 둘러보고 ◎로 돌아와요. 전역 지도에서 지역을 골라 이름을 붙이고 건물·주민·정거장을 찾아보세요. 별표는 내 기기에만 남아요.
+- **지형**에서 반경과 모양을 고르고 한 획씩 그려요. 물을 채우기 전 기존 길을 지우고, 절벽엔 계단이나 터널을 놓으세요. 건물 입구는 노란 칸이에요. 막힌 통로, 고립된 보행자와 끊어진 노선은 저장 전에 검사해요.
+- **건설**에서는 건물 52종, 나무·꽃·정원 소품 100종, 이주한 주민의 집과 개인 정원을 배치해요. 이동·수정에서 대상을 먼저 고른 뒤 방향과 색을 바꾸거나 다른 곳을 누르세요. 보관한 물건은 같은 품목에서 다시 꺼낼 수 있어요.
+- **교통**에서 양방향 노선을 골라 탑승하세요. 노선 설계에서 두 지점을 누르면 정류장이 생겨요. 버스는 도로, 자전거는 자전거길이나 도로, 전차는 골목이나 선로, 기차는 철도, 배는 걸을 수 있는 물가, 케이블카는 접근 가능한 두 지점에서 시작해요. 장거리 기차와 섬 여행은 기존 여행 화면으로 이어져요.
+- **회관**에서 인구와 생활 지표, 주민 공동 사업, 농장·상점·항구·박물관의 첫 활동 지원금을 확인하세요. 일반 모드에서 첫 구역은 바로 편집할 수 있어요. 시설 한 채 또는 장식 여덟 개 분량을 추가하고 저장하면 다음 구역이 열려요. 미리 보기는 무료예요. 기본 수량을 넘는 건물은 2✦, 장식은 1✦이며 가방에서 자재 한 개를 골라 1✦를 대신할 수 있어요.
+- **도시 저장** 전에 실행 취소와 다시 실행을 할 수 있어요. 저장하지 않은 작업은 새로고침하면 사라집니다. **설계도 → 편집 전 복구**는 직전 배치를 복원하며 거래와 해금 기록은 유지해요. 전체 백업은 **마을 공방 → 백업**에서 저장하세요.
+- **일반 → 자유**로 전환하면 비용 없이 별도 지도에 지을 수 있어요. 다른 사람의 JSON 설계도는 자유 건설에서만 불러와요. 두 모드 모두 지역별 SVG와 도시 전경 SVG, 낮·야경 PNG를 저장할 수 있어요. **마이 월드 → 공유하기**는 저장한 일반 모드의 지형, 건물, 노선, 정원과 지역 이름을 공개해요. 공개할 수 있는 이름을 쓰세요. 긴 링크는 메신저에서 잘릴 수 있어 설계도 파일도 보관해 주세요.
+
+**English** · Choose **City** and use Walk, Land, Build or Transit. Drag to look around. Tap the map to walk. Select two stops to plan a line. Save city commits a draft. Switch **Normal → Free** for a separate unlimited budget and blueprint imports. **Plans** exports your city and restores the previous layout. Visitors see your saved normal layout and district names in read-only mode.
+
+**日本語** · **街づくり**で川辺へ。地形はドラッグで描き、建物は空き地をタップして配置します。交通では乗り場を二つ選んで路線を引けます。**都市を保存**で確定します。**通常 → 自由**で別の街を無料で作り、設計図を読み込めます。通常の街と地域名は訪問リンクで公開され、訪問者は見学のみです。
+
+### City storage and simulation
+
+The browser keeps a version 28 city record inside the existing local journal. Older journals start with the seed map. The two modes have independent current and previous blueprints. Checksums detect damaged layouts, and the journal can fall back to its last valid backup. Checksums do not authenticate the owner. Conflict checks reject stale city writes. Imports preserve cumulative purchases and consumption.
+
+* `village/city.js` holds terrain, construction, reachability, cost and a bounded run-length codec. Keep the seed and IDs stable for version 28. Add a migration before changing either. Each map allows 900 objects including the seed and 32 two-way connections.
+* `village/routes.js` schedules local paths and rides, budgets one new destination per tick and batches distant actors. Residents follow the city simulation while the city is open. The 40 named residents are shared with Neighbors. The 100-actor test uses synthetic IDs.
+* `village/avenue.js` draws original pixel art, generates 12 × 12 terrain chunks on demand and keeps up to 20 cached. The complete tile state stays in memory. `village/builder.js` connects local play, UI and file export. No new account or network provider is required.
+* The regular share URL carries a compact city snapshot in its fragment. It omits private favorites, balance, inventory, history and creative mode. Existing GitHub lookups remain optional. City rides use the local map and link out to the existing Train and island itineraries.
 
 ## 🐾 Neighbors · 이웃 마을 · 住民の村
 
@@ -297,6 +322,6 @@ The village uses plain Canvas 2D and Web Audio. `village/town.js` owns the walka
 
 `village/fair.js` contains the calendar and economy. It runs without a DOM, network or account SDK. `village/growth.js` translates a snapshot into `{connected, workAt}` for the optional work quest. `village/festival.js` connects the journal, clock, daily routines and controls. `village/parade.js` draws costumes, stalls, weather events and festival effects. Local receipts protect against repeated claims on reload. This browser game does not authenticate edited saves or the device clock.
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs village/life.test.cjs village/fair.test.cjs village/play.test.cjs village/field.test.cjs village/voyage.test.cjs village/neighbors.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs village/life.test.cjs village/fair.test.cjs village/play.test.cjs village/field.test.cjs village/voyage.test.cjs village/neighbors.test.cjs village/city.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

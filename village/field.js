@@ -330,6 +330,7 @@
           add('sold', j, n);
         }
         break;
+      case 'build':
       case 'neighbor':
         if (bag(s, i) < 1) return null;
         add('spent', i);

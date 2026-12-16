@@ -471,7 +471,10 @@
       });
     }
     if (home?.field) {
-      const extra = home.neighbors ? 60 : 0;
+      const blueprint =
+        home.city?.main &&
+        (typeof module !== 'undefined' ? require('./city') : root.City).unpack(home.city.main);
+      const extra = (home.neighbors ? 60 : 0) + (blueprint ? 243 : 0);
       // Continue the village below the last decoration row. No exhibit obscures a placed tile.
       const art = typeof module !== 'undefined' ? require('./wild.js') : root.TrailArt;
       const h = 232 + Math.max(0, Math.ceil((layout.length - 8) / 16)) * 31;
@@ -540,6 +543,19 @@
           night,
           season,
         );
+      if (blueprint)
+        s +=
+          '<g id="city-plan" transform="translate(0 ' +
+          (h + 39 + (home.neighbors ? 60 : 0)) +
+          ')">' +
+          (typeof module !== 'undefined' ? require('./avenue') : root.Avenue).svg(
+            blueprint,
+            { season, time },
+            -1,
+            [],
+            true,
+          ) +
+          '</g>';
     }
     return s + '</svg>';
   }

@@ -170,6 +170,7 @@
   }
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   function create({
+    cityHome,
     state,
     studio,
     visit,
@@ -300,6 +301,7 @@
         return open(null, 2);
       }
       const i = s().homes[a.lot - 8];
+      if (i >= 0 && cityHome(i)) return;
       if (i >= 0) return open(i, 0, 'inside');
       open(null, 1);
       region = a.region;

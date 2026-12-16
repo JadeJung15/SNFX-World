@@ -226,6 +226,24 @@
       s.fair.play.purchases = { ...s.fair.play.purchases, ...now.fair.play.purchases };
       s.fair = Fair.merge(old.fair ? s.fair : now.fair, now.fair);
       if (!s.fair) return null;
+      // An explicit backup import restores city geometry, never past spending power.
+      const archived = old.fair?.play?.city,
+        live = s.fair.play.city;
+      if (
+        archived &&
+        archived.rev < live.rev &&
+        (archived.main !== live.main || archived.free !== live.free)
+      ) {
+        s.fair.play.city = {
+          ...live,
+          rev: live.rev + 1,
+          prior: live.main,
+          sketch: live.free,
+          main: archived.main,
+          free: archived.free,
+        };
+        if (!Fair.validate(s.fair)) return null;
+      }
       s.best = Math.max(now.best, s.best);
       s.harvest = Math.max(now.harvest, s.harvest);
       save(s);
