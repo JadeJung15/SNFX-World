@@ -225,8 +225,11 @@
     const raw = query.get(guest ? 'preview' : 'sample');
     const sample = !name && /^\d{1,5}$/.test(raw) ? Math.min(10000, Number(raw)) : null;
     const rawPlan = query.get('plan');
-    const plan = guest && rawPlan && /^[\w-]{1,240}$/.test(rawPlan) ? rawPlan : '';
+    const plan = guest && rawPlan && /^[\w-]{1,400}$/.test(rawPlan) ? rawPlan : '';
+    const sky = query.get('fair');
+    const fair = guest && /^[0-5][0-2][0-2][0-4]$/.test(sky) ? sky : '';
     if (guest) {
+      if (fair) params.set('fair', fair);
       params.set('visit', valid(name) ? name : '');
       if (town) params.set('town', town);
       if (plan) params.set('plan', plan);
@@ -236,6 +239,7 @@
     return {
       guest,
       plan,
+      fair,
       sample,
       user: valid(name) ? name : '',
       town,
@@ -333,7 +337,13 @@
     const q = new URLSearchParams({ lang });
     return '?' + q + (ctx.guest ? ctx.tail : '');
   }
+  // Translate provider data once. A trial snapshot has no verified activity.
+  function activity(data) {
+    const connected = !!data.user;
+    return { connected, workAt: connected && data.total > 0 ? data.last : null };
+  }
   const api = {
+    activity,
     store,
     lookup,
     checked,

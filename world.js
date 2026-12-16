@@ -258,7 +258,11 @@
     lastVisit = JSON.parse(sessionStorage.getItem(returnKey));
     sessionStorage.removeItem(returnKey);
   } catch {}
-  const state = T.restore({ ...stored, ...lastVisit });
+  const saved = { ...stored, ...lastVisit };
+  const state = T.restore(saved);
+  // Keep the owner's old season preference distinct from a temporary festival visit.
+  const preference = saved.manualSeason ?? saved.season;
+  state.manualSeason = visit.guest || !T.seasons.includes(preference) ? '' : preference;
   const requested = new URLSearchParams(location.search).get('lang');
   state.lang = [requested, stored.lang, navigator.language.slice(0, 2), 'en'].find((x) =>
     Object.hasOwn(text, x),
@@ -288,7 +292,10 @@
     fps = 0,
     dirty = false;
   const keys = new Set();
-  const snapshot = () => T.restore({ ...state, x: player.x, y: player.y });
+  const snapshot = () => ({
+    ...T.restore({ ...state, x: player.x, y: player.y }),
+    manualSeason: state.manualSeason,
+  });
   function save() {
     try {
       (visit.guest ? sessionStorage : localStorage).setItem(storeKey, JSON.stringify(snapshot()));
@@ -411,6 +418,7 @@
           words[i],
           () => {
             state[id] = key;
+            fair.climate(id);
             for (const choice of f.querySelectorAll('button'))
               choice.setAttribute('aria-pressed', String(choice === b));
             save();
@@ -444,6 +452,7 @@
     $('panelTitle').textContent = view === 'book' ? book.title() : t[view];
     if (view === 'book') book.open();
     if (view === 'studio') studio.render();
+    if (view === 'gazette') fair.render();
     for (const s of panel.querySelectorAll('section')) s.hidden = s.id !== view;
     if (view === 'friends') {
       $('choices').replaceChildren(
@@ -498,7 +507,8 @@
     sound.sound('tap');
   }
   for (const b of document.querySelectorAll('[data-panel]'))
-    b.onclick = () => (b.id === 'atelier' ? studio.open() : show(b.dataset.panel));
+    b.onclick = () =>
+      b.id === 'almanac' ? fair.open() : b.id === 'atelier' ? studio.open() : show(b.dataset.panel);
   $('close').onclick = dismiss;
   panel.onclose = () => {
     previous = 0;
@@ -566,7 +576,7 @@
       const scale = canvas.clientWidth / canvas.width;
       const x = (player.x - cam.x) * scale,
         y = (player.y - cam.y - 21) * scale;
-      for (const id of ['choose', 'mini', 'steer', 'tools', 'arrival', 'myWorld', 'atelier']) {
+      for (const id of ['choose', 'mini', 'steer', 'tools', 'arrival', 'myWorld', 'atelier', 'almanac']) {
         const control = $(id);
         if (control.hidden) continue;
         const r = control.getBoundingClientRect();
@@ -583,19 +593,30 @@
     if ($('zone').textContent !== zone) $('zone').textContent = zone;
   }
   function refreshNear() {
-    const next = T.entrance(player) || npcs.find((n) => T.distance(player, n) < 55 && T.clear(player, n));
+    const next =
+      T.entrance(player) ||
+      fair.nearby() ||
+      npcs.find((n) => T.distance(player, n) < 55 && T.clear(player, n));
     if (next === near) return;
     near = next;
     $('arrival').hidden = !near;
-    $('bond').hidden = !near || !!near.door || visit.guest;
+    $('bond').hidden = !near || !!near.door || near.event || visit.guest;
     $('bond').textContent =
       near?.id === 'courier'
         ? VillageOuting.word('편지|Mail|手紙', state.lang)
         : VillageOuting.word('친구|Friends|仲間', state.lang);
     if (near) {
       $('hint').hidden = true;
-      $('near').textContent = near.door ? 'SNFX-' + near.name : nameOf(near.id);
-      $('action').textContent = near.door ? t.enter : t.hello;
+      $('near').textContent = near.event
+        ? fair.label(near.id)
+        : near.door
+          ? 'SNFX-' + near.name
+          : nameOf(near.id);
+      $('action').textContent = near.event
+        ? VillageOuting.word('살펴보기|Explore|調べる', state.lang)
+        : near.door
+          ? t.enter
+          : t.hello;
     }
   }
   // Leave space for both faces, even if the player walks directly onto a friend.
@@ -625,6 +646,10 @@
   }
   function act() {
     if (!near || panel.open) return;
+    if (near.event) {
+      fair.find(near.id);
+      return;
+    }
     if (near.door) {
       if (!book.canEnter()) {
         show('book');
@@ -646,6 +671,7 @@
       nameOf(near.id) +
       ' · ' +
       ((near.id === 'courier' && studio.courier()) ||
+        (Math.floor(timer / 10) % 2 && fair.greeting(T.friends.indexOf(near.id))) ||
         book.talk(near.id, t.talk[T.friends.indexOf(near.id)])) +
       studio.talk(near.id);
     $('speech').hidden = false;
@@ -664,6 +690,7 @@
     speechEnd = timer + 3.3;
   }
   function go(to) {
+    fair.cancel();
     stop();
     $('hint').hidden = true;
     player.path = T.route(player, to);
@@ -683,6 +710,7 @@
     const q = canvasPoint(ev, canvas, canvas.width, canvas.height);
     q.x += round(cam.x);
     q.y += round(cam.y);
+    if (fair.tap(q)) return;
     const npc = npcs.find((n) => Math.abs(n.x - q.x) < 22 && n.y - q.y >= -6 && n.y - q.y < 44);
     if (npc) {
       if (near === npc) act();
@@ -872,6 +900,7 @@
     }
     if (!talking && timer > speechEnd) $('speech').hidden = true;
     studio.tick(dt);
+    fair.routine(dt);
     for (const n of npcs) {
       n.affinity = studio.affinity(n.id);
       if (studio.tags(n.id)) {
@@ -948,12 +977,14 @@
       player.path.at(-1),
       book.progress(),
       studio,
+      fair.scene(),
     );
     if (timer - miniTime > 0.1) updateRadar();
   }
   function loop(now) {
     requestAnimationFrame(loop);
     sound.tick();
+    fair.clock();
     if (document.hidden || panel.open) {
       previous = frameStart = frames = 0;
       return;
@@ -976,7 +1007,7 @@
   }
   function visitors() {
     const present = npcs.find((n) => n.id === 'courier');
-    if (!book.progress().visitor) {
+    if (visit.guest && !book.progress().visitor) {
       npcs = npcs.filter((n) => n.id !== 'courier');
       if (present && follow === present) stop();
       if (present && talking === present) {
@@ -1033,6 +1064,26 @@
       location.assign(href({ key }, id));
     },
   });
+  const fair = VillageFestival.create({
+    state,
+    studio,
+    book,
+    visit,
+    player,
+    npcs: () => npcs,
+    show,
+    go,
+    dismiss,
+    save,
+    speak,
+    sound,
+    redraw,
+    travel: (key, id) => {
+      departure();
+      location.assign(href({ key }, id));
+    },
+  });
+  studio.bind(fair);
   book.connect(studio);
   spawn();
   visitors();

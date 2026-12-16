@@ -482,6 +482,7 @@ for (const id of actions)
     const f = Farm.farm(state);
     let msg = t[id];
     if (id === 'pick') {
+      outing?.action('pick');
       group = 0;
       selected = (f.picked - 1) % 6;
       msg = t.pick(t.names[selected]);

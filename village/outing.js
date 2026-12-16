@@ -49,6 +49,14 @@
     let buddy = L.ids.indexOf(new URLSearchParams(location.search).get('with'));
     if (buddy < 0) buddy = 1;
     let reply = '';
+    function action(type) {
+      const cur = read();
+      if (cur.user !== data.user || cur.total !== data.total) return 0;
+      const s = vault.load(),
+        earned = VillageFair.act(s.fair, L.day(), type);
+      if (earned) vault.save(s);
+      return earned;
+    }
     function draw() {
       const cur = read(),
         tr = (s) => word(s, cur.lang);
@@ -91,6 +99,32 @@
               )
             : '');
       bar.replaceChildren(face, select, act, note);
+      if (place === 'garden') {
+        const water = document.createElement('button');
+        water.type = 'button';
+        water.textContent = tr('꽃에 물 주기|Water flowers|花に水をやる');
+        water.onclick = () => {
+          const earned = action('water');
+          reply =
+            tr('꽃잎에 물방울이 맺혔어요!|Dewdrops on the petals!|花びらにしずくが光ったよ！') +
+            (earned ? ' ✦ +' + earned : '');
+          draw();
+          const spray = document.createElement('div');
+          spray.className = 'outingPair';
+          spray.innerHTML = VillageTiles.svg(3) + '<b>•••</b>' + VillageTiles.svg(60);
+          bar.prepend(spray);
+          if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+            spray.animate(
+              [
+                { transform: 'translateY(-15px)', opacity: 0 },
+                { transform: 'translateY(0)', opacity: 1 },
+              ],
+              { duration: 600 },
+            );
+          setTimeout(() => spray.remove(), 3200);
+        };
+        bar.insertBefore(water, note);
+      }
       act.onclick = () => {
         const now = vault.load(),
           id = L.ids[buddy],
@@ -110,7 +144,7 @@
         setTimeout(() => pair.remove(), 4500);
       };
     }
-    return { draw };
+    return { draw, action };
   }
   root.VillageOuting = { names, word, owner, reaction, actions, scenes, tile, available, mount };
 })(globalThis);

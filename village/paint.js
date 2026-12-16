@@ -73,7 +73,7 @@
     ctx.imageSmoothingEnabled = false;
     return ctx;
   }
-  let g, pal, winter, growth;
+  let g, pal, winter, growth, scene;
   function box(x, y, w, h, color) {
     g.fillStyle = color;
     g.fillRect(round(x), round(y), round(w), round(h));
@@ -250,6 +250,21 @@
             [white, '#ff7398', '#ff4e6b', '#ffcc3d'][Math.floor(rng() * 4)],
             j % 2 ? 2 : 1,
           );
+    }
+    if (season === 'summer') {
+      cut(842, 367, 190, 44, '#e6a358', 7);
+      cut(844, 367, 186, 42, '#ffe398', 6);
+      for (let j = 0; j < 45; j++)
+        box(851 + ((j * 19) % 168), 383 + (j % 23), 3, 1, j % 3 ? '#dfad64' : cream);
+      for (const [x, y] of [
+        [878, 390],
+        [927, 392],
+        [979, 389],
+      ]) {
+        star(x, y, rose, 3);
+        box(x + 12, y + 5, 5, 3, white);
+        box(x + 13, y + 4, 3, 2, peach);
+      }
     }
     for (const b of T.water) cut(b.x - 5, b.y - 5, b.w + 10, b.h + 10, '#ac714d', 4);
     for (const b of T.water) water(b.x, b.y, b.w, b.h);
@@ -937,9 +952,11 @@
     const blink = (t + i * 1.3) % (3.5 + i * 0.32) < 0.13 || a.greeting > 1.4;
     const lift = i === 1 ? 1 : i === 3 ? 3 : 2;
     const hop = round(
-      a.moving
-        ? Math.abs(step) * (lift + (a.running ? 2 : 0)) + (i === 2 ? Math.max(0, step) * 5 : 0)
-        : Math.sin(t * (2 + i * 0.26) + i) * 0.8,
+      a.dance && !a.moving
+        ? Math.abs(Math.sin(t * (3 + a.dance * 0.5))) * 5
+        : a.moving
+          ? Math.abs(step) * (lift + (a.running ? 2 : 0)) + (i === 2 ? Math.max(0, step) * 5 : 0)
+          : Math.sin(t * (2 + i * 0.26) + i) * 0.8,
     );
     g.save();
     g.translate(x, y);
@@ -1021,6 +1038,7 @@
         box(-4, -13, 9, 2, scarf);
       }
     }
+    VillageParade.costume(g, a, main, scene, t);
     if (main) {
       const v = -54 - (i === 2 ? 8 : 0) + round(Math.sin(t * 4) * 2);
       for (let n = 0; n < 5; n++) {
@@ -1178,7 +1196,16 @@
           house(a, i);
           frontier(a);
         });
-        parts.push({ x: a.x, y: a.y, w: a.w, h: 156, paint: (t) => details(a, t) });
+        parts.push({
+          x: a.x,
+          y: a.y,
+          w: a.w,
+          h: 156,
+          paint: (t) => {
+            details(a, t);
+            VillageParade.house(g, a, t, scene);
+          },
+        });
       });
       T.trees.forEach(([x, y, k], i) => layer(x, y, 90, 100, () => drawTree(x, y, k, i), true));
       for (const [x, y] of T.lamps) layer(x, y, 26, 68, () => lamp(x, y));
@@ -1225,6 +1252,19 @@
         ctx.fillStyle = '#ffe363';
         ctx.fillRect(x - radius + 1, y - radius + 1, 2 * radius - 2, 2 * radius - 2);
       }
+      for (const p of scene.spots) {
+        if (p.found || p.id === 6) continue;
+        const x = round((p.x * ctx.canvas.width) / T.W),
+          y = round((p.y * ctx.canvas.height) / T.H),
+          r = player ? 3 : 6;
+        ctx.fillStyle = ink;
+        ctx.fillRect(x - r - 1, y - r - 1, r * 2 + 2, r * 2 + 2);
+        ctx.fillStyle = '#ffaf53';
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        ctx.fillStyle = white;
+        ctx.fillRect(x - 1, y - r, 2, 2 * r);
+        ctx.fillRect(x - r, y - 1, 2 * r, 2);
+      }
       if (!player) return;
       const u = round((player.x * ctx.canvas.width) / T.W),
         v = round((player.y * ctx.canvas.height) / T.H),
@@ -1240,7 +1280,8 @@
         ctx.fill();
       }
     }
-    function draw(cam, actors, t, s, target, progress, studio) {
+    function draw(cam, actors, t, s, target, progress, studio, festival) {
+      scene = festival;
       const decor = studio.decorations();
       growth = progress;
       if (season !== s.season) prepare(s.season);
@@ -1276,6 +1317,7 @@
             paint: () => VillageTiles.paint(g, p, t, s.time === 'night'),
           });
         }
+      VillageParade.plaza(g, t, scene, s.time === 'night', list);
       actors.forEach((a, i) => list.push({ y: a.y, paint: () => animal(a, t, !i) }));
       list.sort((a, b) => a.y - b.y);
       const player = actors[0];
@@ -1289,6 +1331,7 @@
         if (fade) g.globalAlpha = 1;
       }
       weather(x, y, t, s, player, decor);
+      if (!studio.editing()) VillageParade.air(g, x, y, t, scene, s.time === 'night', player);
       studio.draw(g, t);
     }
     return {

@@ -28,6 +28,13 @@
       [77, null, 76, 72, 69, null, 72, null],
       [74, null, 71, null, 67, null, null, null],
     ];
+    // Four original call-and-response motifs over the village's eight-bar harmony.
+    const scores = {
+      spring: [0, 0.35, [76, 79, 81, null, 83, 79, 76, null], [74, 76, 79, 76, 72, null, 67, null]],
+      summer: [2, 0.3, [72, null, 79, 81, null, 79, 74, 76], [72, 74, null, 69, 67, null, 64, 67]],
+      autumn: [-3, 0.4, [79, 76, 72, null, 71, 67, null, 64], [69, null, 67, 72, 74, null, 76, null]],
+      winter: [5, 0.38, [67, null, 72, 76, 79, null, 83, null], [81, 79, null, 76, 74, 72, null, 67]],
+    };
     function note(bus, pitch, start, length, volume, shape = 'sine') {
       const osc = audio.createOscillator(),
         env = audio.createGain();
@@ -66,14 +73,16 @@
       if (!audio || stopped || !prefs.music || audio.state !== 'running') return;
       const now = audio.currentTime;
       if (next < now) next = now + 0.025;
-      const eighth = prefs.time === 'night' ? 0.43 : 0.36;
+      const [transpose, pace, call, reply] = scores[prefs.season] || scores.spring;
+      const eighth = pace * (prefs.time === 'night' ? 1.12 : 1);
       while (next < now + 0.18) {
         const bar = Math.floor(beat / 8) % 8,
           slot = beat % 8,
-          lead = tune[bar][slot];
+          phrase = bar === 0 ? call : bar === 1 ? reply : tune[bar],
+          lead = phrase[slot] ? phrase[slot] + transpose : 0;
         const chord = chords[bar],
           p = chord[[0, 2, 1, 3, 1, 2, 1, 3][slot]];
-        note(music, p, next, eighth * 4, slot === 0 ? 0.064 : 0.034);
+        note(music, p + transpose, next, eighth * 4, slot === 0 ? 0.064 : 0.034);
         if (lead) {
           note(music, lead, next, 1.27, 0.067);
           note(music, lead + 12, next, 0.39, 0.012);
@@ -85,7 +94,14 @@
     }
     function sound(id) {
       if (!audio || stopped || !prefs.effects) return;
-      const notes = { walk: [44], go: [72, 79], greet: [76, 81, 84], tap: [79], enter: [72, 76, 79, 84] }[id];
+      const notes = {
+        fair: (scores[prefs.season] || scores.spring)[2].filter(Boolean).slice(0, 4),
+        walk: [44],
+        go: [72, 79],
+        greet: [76, 81, 84],
+        tap: [79],
+        enter: [72, 76, 79, 84],
+      }[id];
       notes.forEach((p, i) =>
         note(
           fx,

@@ -1,17 +1,19 @@
-// Local-only 2.2 journal. Public tour codes contain no saved friendships.
+// Local-only journal with backwards-compatible 2.2 layouts. Public tour codes contain no saved friendships.
 (function (root) {
   'use strict';
   const T = typeof module !== 'undefined' ? require('./town.js') : root.Town;
+  const Fair = typeof module !== 'undefined' ? require('./fair.js') : root.VillageFair;
   const ids = T.friends,
     stops = ['garden', 'cafe', 'farm', 'aquarium', 'train', 'sky', 'room'];
   const favorites = ['cake', 'flowers', 'carrot', 'cookie'],
     threshold = [0, 3, 8, 15, 24],
-    limit = 60;
+    limit = 100;
   const level = (n) => threshold.filter((t) => n >= t).length;
   const int = (n, max) => Number.isSafeInteger(n) && n >= 0 && n <= max;
   const four = () => [0, 0, 0, 0];
   const fresh = (owner) => ({
     version: 22,
+    fair: Fair.fresh(),
     owner,
     layout: [],
     best: 0,
@@ -31,12 +33,10 @@
           : i < 49
             ? 52 + 4 * (i - 40)
             : 100 + (i - 49) * 50;
-  const unlocked = (s, i) => (i >= 56 ? level(s.hearts[i - 56]) >= 3 : s.best >= need(i));
+  const unlocked = (s, i) =>
+    i >= 60 ? s.fair.bought.includes(i) : i >= 56 ? level(s.hearts[i - 56]) >= 3 : s.best >= need(i);
   const count = (s) => Array.from({ length: limit }, (_, i) => unlocked(s, i)).filter(Boolean).length;
-  const day = () => {
-    const d = new Date();
-    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-  };
+  const day = Fair.dateKey;
   // Cafe unlocks cookies at commit 2 and cake at 4. Farm harvests berries before carrots.
   function gift(place, i, total, harvest) {
     if (place === 'garden') return total >= 1 ? 'flowers' : '';
@@ -54,6 +54,7 @@
     if (a >= 3 && a < 6 && !offered) return 0;
     if ((action === 'train' || action === 'aquarium') && total < 1) return 0;
     const points = a < 2 ? 1 : a === 2 ? 2 : offered ? (favorites[i] === offered ? 4 : 2) : 3;
+    Fair.act(s.fair, today, action);
     s.days[j] = today;
     s.mem[i] |= 1 << a;
     s.hearts[i] = Math.min(99999, s.hearts[i] + points);
@@ -102,8 +103,9 @@
     if (!layoutOk(list)) throw Error('layout');
     return list
       .map(({ i, x, y, r }) => {
-        const bits = ((x / 8) << 9) | ((y / 8) << 2) | r;
-        return alphabet[i] + alphabet[bits >> 12] + alphabet[(bits >> 6) & 63] + alphabet[bits & 63];
+        // X takes only eight bits. Reuse the spare bit for IDs 64–99 without changing old links.
+        const bits = ((i >> 6) << 17) | ((x / 8) << 9) | ((y / 8) << 2) | r;
+        return alphabet[i & 63] + alphabet[bits >> 12] + alphabet[(bits >> 6) & 63] + alphabet[bits & 63];
       })
       .join('');
   }
@@ -114,12 +116,17 @@
     for (let j = 0; j < code.length; j += 4) {
       const [i, a, b, c] = Array.from(code.slice(j, j + 4), (ch) => alphabet.indexOf(ch));
       const bits = (a << 12) | (b << 6) | c;
-      list.push({ i, x: (bits >> 9) * 8, y: ((bits >> 2) & 127) * 8, r: bits & 3 });
+      list.push({
+        i: i + ((bits >> 17) << 6),
+        x: ((bits >> 9) & 255) * 8,
+        y: ((bits >> 2) & 127) * 8,
+        r: bits & 3,
+      });
     }
     return layoutOk(list) ? list : [];
   }
   function parse(raw, owner) {
-    if (typeof raw !== 'string' || raw.length > 32000) return null;
+    if (typeof raw !== 'string' || raw.length > 512000) return null;
     try {
       const s = JSON.parse(raw);
       if (!s || s.owner !== owner || s.version !== 22 || !int(s.best, 1e13) || !int(s.harvest, 1e10))
@@ -137,9 +144,11 @@
         )
           return null;
       }
-      if (!layoutOk(s.layout) || s.layout.some((p) => !unlocked(s, p.i))) return null;
+      s.fair = s.fair === undefined ? Fair.fresh() : Fair.validate(s.fair);
+      if (!s.fair || !layoutOk(s.layout) || s.layout.some((p) => !unlocked(s, p.i))) return null;
       return {
         ...fresh(owner),
+        fair: s.fair,
         best: s.best,
         harvest: s.harvest,
         hearts: s.hearts,
@@ -193,6 +202,8 @@
       const now = load();
       for (const key of ['hearts', 'read', 'days', 'mem'])
         s[key] = s[key].map((n, i) => (key === 'mem' ? n | now[key][i] : Math.max(n, now[key][i])));
+      s.fair = Fair.merge(Object.hasOwn(JSON.parse(raw), 'fair') ? s.fair : now.fair, now.fair);
+      if (!s.fair) return null;
       s.best = Math.max(now.best, s.best);
       s.harvest = Math.max(now.harvest, s.harvest);
       save(s);

@@ -13,7 +13,11 @@
     time = 'day',
     layout = [],
     bonds = [],
+    theme = -1,
+    wear = 0,
   }) {
+    const festive = Number.isInteger(theme) && theme >= 0 && theme <= 5;
+    const colors23 = ['#ff8bb6', '#6ce4ff', '#ff8935', '#ef4962', '#ffce53', '#ff96bc'];
     const night = time === 'night',
       sunset = time === 'sunset',
       snow = season === 'winter',
@@ -51,6 +55,9 @@
       '"/></linearGradient></defs>';
     s +=
       '<style>@media(prefers-reduced-motion:no-preference){.glint{animation:shine 2.4s steps(4) infinite alternate}.pals{animation:hop 2s steps(2) infinite alternate}.rail{animation:ride 20s linear infinite}@keyframes shine{to{opacity:.33}}@keyframes hop{to{transform:translateY(-2px)}}@keyframes ride{from{transform:translateX(-166px)}to{transform:translateX(412px)}}}</style>';
+    if (festive)
+      s +=
+        '<style>@media(prefers-reduced-motion:no-preference){.snowdrop{animation:drift 4s steps(12) infinite alternate}.rockets{animation:bloom 2.2s steps(8) infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes drift{to{transform:translate(8px,13px)}}@keyframes bloom{from{transform:scale(.38);opacity:.38}to{transform:scale(1);opacity:1}}}</style>';
     function path(d, c) {
       s += '<path fill="' + c + '" d="' + d + '"/>';
     }
@@ -276,6 +283,14 @@
         ball(0, -35, 6, '#ffad34');
         b(0, -43, 4, 4, '#59a44a');
       }
+      if (festive) {
+        for (let j = -27; j <= 27; j += 6) {
+          const h = -24 - Math.round(Math.abs(j) / 5);
+          b(j - 2, h, 6, 1, ink);
+          b(j, h + 1, 3, 3, (j + 27) % 12 ? colors23[theme] : gold);
+          b(j, h + 1, 1, 1, white);
+        }
+      }
       framed(-17, -22, 34, 9, cream);
       text(0, -15, names[i], ink, 6);
       s += '</g>';
@@ -316,6 +331,44 @@
       for (let y of [192, 200]) framed(x, y, 184, 5, '#eeab72');
       for (let i = 0; i < 12; i++) framed(x + 15 * i, 187, 5, 19, cream);
     }
+    if (festive) {
+      const tiles = typeof module !== 'undefined' ? require('./tiles.js') : root.VillageTiles;
+      s += '<g id="festival-' + theme + '">';
+      for (const [x, id] of [
+        [211, [60, 78, 82, 96, 94, 93][theme]],
+        [273, [65, 70, 84, 95, 99, 94][theme]],
+      ]) {
+        s += '<g transform="translate(' + x + ' 124) scale(1.2)">';
+        for (const [a, c, w, h, col] of tiles.tile(id)) b(a, c, w, h, col);
+        s += '</g>';
+      }
+      if (theme === 1 || theme === 4 || theme === 5) {
+        for (const x of [86, 423]) {
+          s += '<g class="rockets">';
+          for (let j = 0; j < 16; j++) {
+            const angle = (j * Math.PI) / 8;
+            for (const r of [11, 15, 20])
+              b(
+                x + Math.cos(angle) * r,
+                25 + Math.sin(angle) * r,
+                2,
+                2,
+                [gold, white, '#ff8bca', colors23[theme]][j % 4],
+              );
+          }
+          s += '</g>';
+        }
+      }
+      s += '<g class="snowdrop">';
+      for (let i = 0; i < 56; i++) {
+        const x = (i * 73) % 512,
+          y = (i * 47) % 150;
+        if ((y > 45 && y < 98) || y >= 123) continue;
+        b(x, y, theme === 3 ? 2 : 3, 2, theme === 3 ? white : colors23[theme]);
+        if (i % 3 === 1) b(x + 1, y - 1, 1, 4, white);
+      }
+      s += '</g></g>';
+    }
     flowers(218, 52 + stage * 10);
     for (let i = 0; i < 4; i++) {
       const id = pet.buddies[i],
@@ -331,6 +384,10 @@
           '<svg ',
           '<svg x="-22" y="' + (i === 2 ? -49 : -41) + '" width="44" height="' + (i === 2 ? 39 : 32) + '" ',
         );
+      if (wear >= 100 && wear <= 103 && Number.isInteger(wear)) {
+        framed(-9, -39, 19, 5, colors23[wear - 100]);
+        star(0, -39, gold);
+      }
       s += '</g></g>';
     }
     for (let i = 0; i < 28; i++) {

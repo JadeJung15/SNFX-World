@@ -587,7 +587,6 @@
         ...extras,
         name: town(),
         source,
-        season: state.season,
         time: state.time,
       });
       preview = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
@@ -604,6 +603,7 @@
         url.search = new URLSearchParams({
           lang: state.lang,
           visit: data.user,
+          fair: extras.fair,
           town: town(),
           ...(!data.user ? { preview: data.total } : {}),
           ...(extras.layout.length ? { plan: VillageLife.pack(extras.layout) } : {}),
@@ -707,6 +707,7 @@
         studio = value;
       },
       snapshot: () => data,
+      activity: () => G.activity(data),
       progress: () => p,
       title: () => words().my,
       guestName: () => words().guestName,

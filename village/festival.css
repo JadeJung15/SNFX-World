@@ -1,0 +1,375 @@
+#almanac {
+  position: absolute;
+  right: max(var(--gap), env(safe-area-inset-right));
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + clamp(136px, 12vw, 172px));
+  font-size: 14px;
+  padding: 6px 10px 9px;
+  gap: 7px;
+  color: var(--ink);
+  text-align: left;
+}
+#almanac small {
+  display: block;
+  font-size: 12px;
+  color: #84405c;
+  white-space: pre;
+  margin-top: 3px;
+}
+.stamp23 {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 36px;
+}
+.stamp23 svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#panel[data-view='gazette'] {
+  width: 575px;
+  padding: 17px 20px 23px;
+}
+#panel[data-view='gazette'] .head {
+  position: sticky;
+  top: -17px;
+  background: var(--paper);
+  z-index: 4;
+  padding-bottom: 6px;
+  margin: 0;
+}
+#gazette {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+#gazette > * + * {
+  margin-top: 10px;
+}
+#gazette :is(button, select) {
+  cursor: pointer;
+  background: #fffdf5;
+  color: inherit;
+  font: inherit;
+  min-height: 41px;
+  box-shadow: inset 0 -3px #f4d1a4;
+  border: 2px solid #a66e58;
+  border-radius: 11px;
+  padding: 6px 9px 9px;
+  overflow-wrap: anywhere;
+}
+#gazette :is(button, select):enabled:hover {
+  border-color: #6a3565;
+  background-color: #ffecd7;
+}
+#gazette button:disabled {
+  cursor: default;
+  color: #806052;
+  background-color: #f5e5ca;
+  box-shadow: none;
+}
+#gazette :is(button[aria-pressed='true'], button.primary23) {
+  background: #7950b1;
+  color: white;
+  box-shadow: inset 0 -3px #4e3284;
+  border-color: #442961;
+}
+#gazette h3 {
+  font-size: 16px;
+  margin-bottom: 0;
+}
+#gazette p {
+  margin-bottom: 0;
+  white-space: normal;
+}
+.tabs23,
+.row23 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tabs23 button,
+.row23 button:nth-child(2) {
+  flex: 1;
+}
+#gazette .tabs23 button {
+  padding-inline: 3px;
+}
+.row23 {
+  flex-wrap: wrap;
+}
+.row23 select {
+  flex: 1;
+  min-width: 0;
+}
+#gazette .row23 .primary23 {
+  flex-grow: 1;
+}
+.season0 {
+  --tint: #ffe0e6;
+  --accent: #d95685;
+}
+.season1 {
+  --tint: #d7f9fd;
+  --accent: #187da8;
+}
+.season2 {
+  --tint: #ffe3bc;
+  --accent: #c65928;
+}
+.season3 {
+  --tint: #e2e8ff;
+  --accent: #7461ba;
+}
+.hero23 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 2px solid var(--accent);
+  box-shadow:
+    inset 0 3px #fff9,
+    inset 0 -5px #78447f18;
+  background: var(--tint);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.hero23:after {
+  content: '✦';
+  position: absolute;
+  right: 86px;
+  top: 10px;
+  color: var(--accent);
+  text-shadow:
+    73px 54px var(--accent),
+    10px 69px white,
+    74px 4px white;
+}
+.hero23 strong {
+  display: block;
+  font-size: 21px;
+  margin: 3px 0;
+}
+.hero23 .stamp23 {
+  width: 74px;
+  height: 80px;
+  filter: drop-shadow(0 4px #7838572b);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero23 .stamp23 {
+    animation: float23 1.4s steps(4) infinite alternate;
+  }
+  @keyframes float23 {
+    to {
+      transform: translateY(-4px);
+    }
+  }
+}
+
+#gazette .row23 select {
+  min-width: 110px;
+}
+#gazette .row23 .primary23 {
+  max-width: 100%;
+}
+@media (max-width: 370px) {
+  #gazette .tabs23 button {
+    letter-spacing: -0.3px;
+  }
+  #gazette .row23 select {
+    min-width: 86px;
+  }
+}
+.hero23 small,
+.tip23 {
+  font-size: 12px;
+  color: #67445b;
+}
+.note23 {
+  border-left: 4px solid #d55574;
+  padding: 8px 12px;
+  background: #ffefe2;
+}
+.list23,
+.shop23,
+.album23 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+#gazette .list23 button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  text-align: left;
+  padding: 4px 8px 7px;
+}
+.list23 button span:nth-child(2) {
+  flex: 1;
+}
+#gazette .list23 .done23 {
+  background: #e3f2cf;
+  color: #346142;
+  border-color: #719765;
+}
+:is(.list23, .shop23, .ledger23) b {
+  font-size: 13px;
+  color: #993863;
+  white-space: nowrap;
+}
+#gazette .alt23 {
+  font-size: 12px;
+  padding: 4px 8px 7px;
+}
+.shop23 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.shop23 button,
+.album23 > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.shop23 .stamp23,
+.album23 .stamp23 {
+  width: 47px;
+  height: 51px;
+}
+.album23 > div {
+  background: white;
+  border: 2px dashed #cd876a;
+  padding: 9px;
+  border-radius: 14px;
+}
+.album23 .unknown23 {
+  filter: grayscale(0.84);
+  background: transparent;
+}
+.album23 small {
+  font-size: 12px;
+}
+.dates23 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+#gazette .dates23 button {
+  background-color: var(--tint);
+  box-shadow: none;
+  padding: 3px;
+  min-height: 36px;
+  border: 2px solid transparent;
+  font-size: 13px;
+}
+#gazette .dates23 [aria-current='date'] {
+  border-color: #c54257;
+}
+#gazette .dates23 [aria-pressed='true'] {
+  background-color: #663687;
+}
+.ledger23 {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
+}
+@media (max-width: 670px) {
+  #almanac {
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 124px);
+    padding: 3px 7px 6px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  #almanac .stamp23 {
+    width: 24px;
+    height: 26px;
+  }
+  #almanac small {
+    font-size: 10px;
+    max-width: 74px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #panel[data-view='gazette'] {
+    padding: 10px 10px 18px;
+  }
+  #panel[data-view='gazette'] .head {
+    top: -10px;
+  }
+  #gazette {
+    font-size: 13px;
+  }
+  #gazette .shop23 button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .shop23 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero23 {
+    padding: 9px 12px;
+  }
+  .hero23 strong {
+    font-size: 17px;
+  }
+  .tabs23 {
+    gap: 3px;
+  }
+  #gazette .tabs23 button {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+  .list23 .stamp23 {
+    width: 28px;
+    height: 30px;
+  }
+  #gazette .list23 button {
+    font-size: 12px;
+    padding: 6px 5px 9px;
+    gap: 4px;
+  }
+  .list23 b {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  #gazette .tabs23 button {
+    font-size: 11px;
+  }
+  .shop23 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .list23 {
+    grid-template-columns: 1fr;
+  }
+  .dates23 {
+    gap: 2px;
+  }
+  #gazette .dates23 button {
+    font-size: 11px;
+  }
+  .row23 {
+    gap: 4px;
+  }
+  .row23 .stamp23 {
+    display: none;
+  }
+}
+@media (max-height: 520px) and (min-width: 500px) {
+  #almanac {
+    top: calc(var(--gap) + 62px);
+    right: calc(var(--gap) + 121px);
+    font-size: 11px;
+    padding: 4px 6px 7px;
+  }
+  #almanac .stamp23 {
+    display: none;
+  }
+}

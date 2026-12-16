@@ -44,6 +44,7 @@
       bar = $('editBar'),
       guest = visit.guest,
       reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let fair;
     let tab = 0,
       category = 0,
       selected = 1,
@@ -78,6 +79,7 @@
     function notice() {
       $('atelier').replaceChildren(sprite(V.svg(2)), el('span', title()));
       $('atelier').classList.toggle('hasMail', !guest && (envelope() || newItems > 0));
+      fair?.notice();
       $('bond').textContent = tr('친구|Friends|仲間');
     }
     function relocate() {
@@ -120,6 +122,7 @@
       }
       hist = L.history(s.layout);
       relocate();
+      fair?.sync();
       notice();
     }
     function save() {
@@ -128,6 +131,7 @@
       const now = db.load();
       for (const k of ['hearts', 'read', 'days', 'mem'])
         s[k] = s[k].map((n, i) => (k === 'mem' ? n | now[k][i] : Math.max(n, now[k][i])));
+      s.fair = VillageFair.merge(now.fair, s.fair) || now.fair;
       s.harvest = Math.max(s.harvest, now.harvest);
       s.best = Math.max(s.best, now.best);
       db.save(s);
@@ -170,10 +174,11 @@
         el('b', '›'),
       );
       page.append(b);
+      fair.summary(page);
     }
     function shareHint() {
       return tr(
-        '방문 링크에는 마을 이름과 장식 배치, 공개 아이디 또는 체험 수치가 담겨요. 친구 기록과 편지는 공유하지 않아요.|Visits include your layout, village name and public login or demo count. Letters and friendship records stay private.|訪問リンクには村名、配置、公開IDまたは体験の数値が入ります。手紙と親密度は非公開です。',
+        '방문 링크에는 마을 이름과 장식 배치, 축제 풍경과 공개 아이디 또는 체험 수치가 담겨요. 친구 기록과 편지는 공유하지 않아요.|Visits include your festival, layout, village name and public login or demo count. Letters and friendship records stay private.|訪問リンクには村名、配置、祭り、公開IDまたは体験の数値が入ります。手紙と親密度は非公開です。',
       );
     }
     function open(n = 0, i) {
@@ -241,7 +246,7 @@
       else {
         const head = el('div', undefined, 'row22');
         head.append(
-          el('strong', tr('장식 도감|Collection|飾り図鑑') + '  ' + count + '/60'),
+          el('strong', tr('장식 도감|Collection|飾り図鑑') + '  ' + count + '/' + L.limit),
           btn(
             tr(editing ? '편집 계속|Resume|編集に戻る' : '마을 편집|Edit village|村を編集'),
             () => edit(),
@@ -275,6 +280,7 @@
           '계절|Seasons|季節',
           '장소|Places|施設',
           '조각상|Statues|像',
+          '축제|Festival|お祭り',
         ];
         filters.forEach((label, i) => {
           const b = btn(tr(label), () => {
@@ -301,7 +307,8 @@
                 i >= 10 && i < 20,
                 i >= 30 && i < 40,
                 i >= 40 && i < 49,
-                i >= 56,
+                i >= 56 && i < 60,
+                i >= 60,
               ][category]
         )
           continue;
@@ -317,14 +324,18 @@
           },
           guest || owned ? 'piece22' : 'piece22 locked22',
         );
-        b.disabled = !guest && !owned;
+        b.disabled = !guest && !owned && (i < 60 || editing);
+        if (!guest && !owned && i >= 60 && !editing)
+          b.onclick = () => fair.open(2, Math.floor((i - 60) / 10));
         const desc = placed
           ? tr('배치 중|Placed|配置済')
           : owned
             ? tr('보유|Owned|所持')
-            : i >= 56
-              ? name(i - 56) + ' ♥8'
-              : L.need(i) + ' XP';
+            : i >= 60
+              ? '✦ ' + VillageFair.price(i)
+              : i >= 56
+                ? name(i - 56) + ' ♥8'
+                : L.need(i) + ' XP';
         b.append(sprite(V.svg(i, placed?.r)), el('b', item(i)), el('small', desc));
         grid.append(b);
       }
@@ -336,7 +347,7 @@
           el(
             'p',
             tr(
-              '최고 경험치에 따라 자동으로 모여요. 장식 하나당 한 곳에 놓을 수 있어요.|Best XP unlocks keepsakes automatically. Place each once.|最高XPで自動獲得。飾りは1個ずつ置けます。',
+              '성장 보상과 별사탕 상점에서 모아요. 장식 하나당 한 곳에 놓을 수 있어요.|Collect rewards or visit the candy shop. Place each once.|成長報酬と星のお店で集めよう。飾りは1個ずつ置けます。',
             ),
           ),
         );
@@ -412,7 +423,7 @@
             tr(favorites[i]),
         ),
       );
-      const speech = el('p', dialogue || line(i));
+      const speech = el('p', dialogue || fair.greeting(i) || line(i));
       speech.setAttribute('role', 'status');
       stats.append(speech);
       hero.append(portrait(i), stats);
@@ -445,6 +456,7 @@
       );
       walk.disabled = player.id === id;
       buttons.append(action('인사|Greet|挨拶', 'hello'), action('대화|Talk|話す', 'talk'), walk);
+      buttons.append(btn(tr('축제 초대|Invite to festival|お祭りに誘う'), () => fair.invite(i)));
       view.append(buttons);
       if (player.id === id)
         view.append(
@@ -517,6 +529,8 @@
     }
 
     function letters() {
+      fair.summary(view);
+      view.append(el('p', fair.mail(), 'studioTip'));
       const greetings = [
         '지도를 접어 두고 같이 걸었던 길을 그려 봤어.|I sketched a trail just for us.|ふたりで歩く道を描いたよ。',
         '네가 좋아할 햇살을 봉투에 조금 넣었어.|I tucked some sunshine in this envelope.|封筒に日だまりを少し入れたよ。',
@@ -563,7 +577,7 @@
         el(
           'p',
           tr(
-            '현재 마을의 2.2 장식 배치, 보상, 친밀도, 편지와 추억을 저장해요. 같은 계정 또는 같은 체험 모드에서만 복원돼요. 복원하면 배치를 교체하고 획득 기록은 합쳐요.|Save this village’s 2.2 decorations, rewards, friendships, letters and memories. Restore to the same account or demo to replace the layout and merge progress.|この村の2.2の配置、報酬、親密度、手紙と思い出を保存。同じアカウントか体験モードに配置を復元し、記録を統合します。',
+            '현재 마을의 축제 기록, 별사탕, 생일(월·일), 장식 배치, 보상, 친밀도, 편지와 추억을 저장해요. 같은 계정 또는 같은 체험 모드에서만 복원돼요. 복원하면 배치를 교체하고 획득 기록은 합쳐요.|Save this village’s festival log, candy, birthday (month/day), decorations, rewards, friendships, letters and memories. Restore to the same account or demo to replace the layout and merge progress.|この村の祭り、星の砂糖、誕生日（月日）、配置、報酬、親密度、手紙と思い出を保存。同じアカウントか体験モードに配置を復元し、記録を統合します。',
           ),
           'studioTip',
         ),
@@ -574,7 +588,7 @@
         () => {
           const a = el('a');
           a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
-          a.download = 'snfx-world-22-' + (owner === '~' ? 'demo' : owner) + '.json';
+          a.download = 'snfx-world-23-' + (owner === '~' ? 'demo' : owner) + '.json';
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 60000);
         },
@@ -597,7 +611,10 @@
       const confirm = btn(
         tr('배치 복원 확정|Confirm restore|復元を確定'),
         () => {
-          if (!wantsRestore || !db.restore(wantsRestore)) return;
+          if (!wantsRestore || !db.restore(wantsRestore)) {
+            note.textContent = invalid;
+            return;
+          }
           wantsRestore = '';
           message = tr('복원했어요.|Restored.|復元しました。');
           sync();
@@ -618,7 +635,7 @@
         area.value = '';
         if (f)
           try {
-            if (f.size > 32000) throw Error();
+            if (f.size > 512000) throw Error();
             area.value = await f.text();
           } catch {
             note.textContent = invalid;
@@ -1064,13 +1081,46 @@
       if ($('panel').open && $('panel').dataset.view === 'studio') render();
     }
     return {
+      bind(controller) {
+        fair = controller;
+      },
+      journal: () => s,
+      change(fn) {
+        if (!db || guest || !book.canEnter()) return false;
+        const current = db.load();
+        const changed = fn(current);
+        if (changed) db.save(current);
+        s = { ...current, layout: s.layout };
+        if (changed) notice();
+        return changed;
+      },
+      place(i) {
+        if (!guest && L.unlocked(s, i)) edit(i);
+      },
+      escort(id) {
+        if (guest || player.id === id) return;
+        companion = id;
+        distance = 0;
+        elapsed = 0;
+        approach = '';
+        const f = npcs().find((n) => n.id === id);
+        if (f) {
+          f.path = [];
+          f.greeting = 2;
+          f.dir = 'down';
+        }
+      },
       sync: refresh,
       notice,
       render,
       open,
       summary,
       shareHint,
-      postcard: () => ({ layout: s.layout, bonds: guest ? [] : s.hearts.map((n) => (n ? L.level(n) : 0)) }),
+      postcard: () => ({
+        ...fair.postcard(),
+        layout: s.layout,
+        bonds: guest ? [] : s.hearts.map((n) => (n ? L.level(n) : 0)),
+      }),
       companion: () => (guest ? '' : companion),
       decorations: () => (ghost ? others() : s.layout),
       editing: () => editing,
@@ -1085,9 +1135,7 @@
         if (id === 'courier' || guest) return '';
         return bonus(earn(id, 'hello'));
       },
-      courier() {
-        return !guest && envelope() ? tr('편지를 가져왔어!|I have mail for you!|手紙が届いたよ！') : '';
-      },
+      courier: () => fair.mail(),
     };
   }
   root.VillageStudio = { create };

@@ -60,7 +60,47 @@
 보리 조각상|Bori statue|ボリの像
 나비 조각상|Nabi statue|ナビの像
 모찌 조각상|Mochi statue|モチの像
-두부 조각상|Dubu statue|ドゥブの像`
+두부 조각상|Dubu statue|ドゥブの像
+벚꽃 찻집|Petal teahouse|桜茶屋
+꽃잎 아치|Petal arch|花びらの門
+봄밤 등롱|Blossom lantern|花灯籠
+삼색 경단|Spring dumplings|三色団子
+새싹 수레|Sprout wagon|若葉の荷車
+꽃 토끼|Blossom bunny|花うさぎ
+벚꽃 바람개비|Petal pinwheel|桜の風車
+꿀벌 집|Beehive|ミツバチの家
+분홍 꽃우산|Rose parasol|花傘
+딸기 피크닉|Strawberry hamper|苺ピクニック
+바다 매점|Beach kiosk|海の家
+산호 아치|Coral arch|珊瑚の門
+해파리 등불|Jelly lamp|クラゲランプ
+파도 빙수|Wave ice|波のかき氷
+레몬 수레|Lemon wagon|レモンワゴン
+파도 물개|Surf seal|波乗りアザラシ
+별 불꽃|Star rocket|星花火
+모래성|Sandcastle|砂のお城
+바다 파라솔|Beach parasol|ビーチパラソル
+수박 보트|Melon boat|すいかボート
+단풍 빵집|Maple bakery|もみじベーカリー
+포도 덩굴문|Vine arch|葡萄のアーチ
+호박 랜턴|Pumpkin lamp|かぼちゃランプ
+밤 몽블랑|Chestnut cake|モンブラン
+사과 수레|Apple wagon|りんごの荷車
+도토리 다람쥐|Acorn squirrel|どんぐりリス
+단풍 연|Maple kite|もみじ凧
+버섯 오두막|Mushroom hut|きのこの家
+허수아비|Scarecrow|かかし
+풍년 바구니|Harvest basket|豊作かご
+눈꽃 선물집|Snow gift booth|雪の贈り物屋
+겨울 리스문|Wreath arch|リースの門
+고드름 램프|Icicle lamp|氷柱ランプ
+딸기 눈케이크|Snow cake|苺の雪ケーキ
+선물 썰매|Gift sleigh|贈り物のそり
+눈사람 가족|Snow family|雪だるまの家族
+성탄 트리|Christmas tree|クリスマスツリー
+진저브레드 집|Cookie house|お菓子の家
+별빛 양말|Star stocking|星の靴下
+소원 종|Wishing bell|願いの鐘`
     .split('\n')
     .map((row) => row.split('|'));
   const names = (i, lang) => labels[i][['ko', 'en', 'ja'].indexOf(lang)] || labels[i][1];
@@ -82,7 +122,7 @@
     lilac = '#ab85f4',
     purple = '#7652b6',
     stone = '#9187ac';
-  const lit = [4, 20, 26, 28, 31, 35, 39, 47, 49, 51, 53, 54, 55];
+  const lit = [4, 20, 26, 28, 31, 35, 39, 47, 49, 51, 53, 54, 55, 62, 72, 82, 92, 96, 99];
   const cache = new Map();
   function tile(i, r = 0) {
     const key = i * 4 + r;
@@ -173,7 +213,344 @@
       b(5, 18, 14, 2, light);
       for (let a = 0; a < 3; a++) bud(7 + a * 5, 14 - (a % 2) * 2, a === 1 ? milk : c);
     }
-    if (i === 0 || i === 42) {
+    if (i >= 100) {
+      // Miniatures for the festival wardrobe, separate from the placeable tiles.
+      const a = [pink, water, light, red][i - 100],
+        c = [berry, blue, '#aa3f2e', dark][i - 100];
+      for (let x of [3, 16]) f(x, 15, 5, 6, c);
+      f(6, 13, 12, 10, c);
+      b(7, 14, 10, 6, a);
+      b(8, 14, 8, 2, milk);
+      b(9, 14, 6, 1, c);
+      b(6, 20, 12, 2, white);
+      star(12, 18, gold);
+      if (i === 100) {
+        f(2, 6, 20, 4, leaf);
+        for (let x of [4, 8, 12, 16, 20])
+          bud(x, x === 12 ? 4 : x % 8 === 0 ? 5 : 7, x % 8 === 0 ? peach : pink);
+      }
+      if (i === 101) {
+        orb(12, 6, 8, 4, white);
+        f(3, 7, 18, 5, blue);
+        b(4, 8, 16, 1, milk);
+        star(12, 6, gold);
+        b(6, 14, 2, 4, white);
+        b(16, 14, 2, 4, white);
+      }
+      if (i === 102) {
+        f(9, 1, 4, 5, wood);
+        orb(11, 7, 10, 4, c);
+        o(9, 6, 7, 3, a);
+        b(4, 6, 5, 1, peach);
+        star(17, 8, gold);
+      }
+      if (i === 103) {
+        for (let j = 0; j < 7; j++) {
+          b(11 - j, 3 + j, 3 + 2 * j, 2, ink);
+          b(12 - j, 3 + j, 1 + 2 * j, 1, red);
+        }
+        f(3, 9, 18, 4, white);
+        star(13, 3, milk);
+        heart(12, 14, red);
+      }
+    } else if (i >= 60) {
+      const k = Math.floor((i - 60) / 10),
+        a = [pink, water, '#f99429', red][k],
+        c = [berry, blue, '#ac3832', dark][k],
+        d = [peach, mint, gold, '#aef3ff'][k];
+      function charm(x, y) {
+        if (k === 0) bud(x, y, pink);
+        if (k === 1) star(x, y, gold);
+        if (k === 2) {
+          orb(x, y, 3, 3, a);
+          b(x, y - 3, 1, 6, c);
+          b(x, y - 4, 2, 2, leaf);
+        }
+        if (k === 3) {
+          f(x - 3, y - 2, 7, 6, red);
+          b(x - 3, y - 1, 7, 1, gold);
+          b(x, y - 2, 1, 6, gold);
+          heart(x, y - 5, gold);
+        }
+      }
+      switch (i % 10) {
+        case 0:
+          for (const x of [3, 18]) rail(x, 5);
+          f(2, 14, 20, 9, c);
+          b(3, 16, 18, 2, a);
+          f(1, 13, 22, 4, light);
+          for (const x of [7, 15]) charm(x, 11);
+          f(3, 3, 18, 5, c);
+          f(1, 5, 22, 4, ink);
+          for (let j = 0; j < 5; j++) {
+            b(2 + j * 4, 5, 4, 3, j % 2 ? milk : a);
+            b(3 + j * 4, 8, 2, 1, j % 2 ? light : c);
+          }
+          b(4, 4, 16, 1, d);
+          heart(11, 17, milk);
+          break;
+        case 1:
+          arch(c);
+          b(3, 6, 18, 1, d);
+          for (let y of [11, 16, 20]) {
+            b(4, y, 1, 2, a);
+            b(19, y, 1, 2, a);
+          }
+          for (let x of [4, 8, 12, 16, 20]) {
+            if (k === 2) {
+              o(x, 8, 2, x === 12 ? 4 : 2, purple);
+              b(x - 2, 5, 4, 2, leaf);
+            } else charm(x, x === 12 ? 5 : 7);
+          }
+          break;
+        case 2:
+          f(6, 20, 12, 3, c);
+          rail(11, 11);
+          orb(12, 10, 7, 7, a);
+          b(7, 7, 9, 5, d);
+          b(7, 7, 4, 2, white);
+          star(12, 10, milk);
+          if (k === 2) {
+            b(8, 8, 2, 3, ink);
+            b(14, 8, 2, 3, ink);
+            b(10, 12, 4, 1, c);
+            b(12, 2, 2, 3, dark);
+          } else if (k === 1) {
+            for (const x of [6, 9, 15, 18]) b(x, 13, 1, 7, x % 2 ? mint : lilac);
+          } else {
+            f(7, 3, 11, 3, c);
+            f(7, 15, 11, 3, c);
+            b(11, 1, 3, 2, gold);
+            if (k === 3) for (const x of [7, 10, 14, 17]) b(x, 17, 1, x % 2 ? 3 : 5, d);
+          }
+          break;
+        case 3:
+          f(2, 19, 20, 4, c);
+          b(3, 20, 18, 1, white);
+          if (!k) {
+            for (const x of [8, 16]) {
+              b(x, 1, 1, 18, wood);
+              for (let j = 0; j < 3; j++) orb(x, 5 + j * 5, 3, 3, [pink, milk, mint][j]);
+            }
+          }
+          if (k === 1) {
+            orb(12, 14, 9, 6, blue);
+            orb(12, 11, 8, 5, water);
+            o(11, 8, 6, 4, white);
+            b(14, 3, 2, 6, red);
+            star(8, 11, milk);
+          }
+          if (k === 2) {
+            for (let j = 0; j < 5; j++) f(4 + j, 17 - j * 3, 16 - j * 2, 4, j % 2 ? light : wood);
+            orb(12, 4, 3, 3, wood);
+            b(11, 2, 2, 1, milk);
+          }
+          if (k === 3) {
+            f(4, 8, 16, 12, milk);
+            b(5, 14, 14, 2, pink);
+            f(3, 8, 18, 5, white);
+            for (let x of [7, 12, 17]) orb(x, 6, 2, 3, red);
+            star(12, 4, gold);
+          }
+          break;
+        case 4:
+          if (k === 3) {
+            b(3, 21, 18, 2, wood);
+            b(1, 19, 3, 3, wood);
+            b(4, 17, 16, 4, c);
+          } else for (let x of [6, 17]) wheel(x, 20);
+          f(2, 11, 20, 8, c);
+          b(3, 13, 18, 2, a);
+          b(2, 15, 20, 1, milk);
+          for (let j = 0; j < 3; j++) {
+            const x = 6 + j * 6,
+              y = 9 - (j % 2) * 3;
+            if (k === 1 || k === 2) {
+              orb(x, y, 3, 3, k === 1 ? gold : red);
+              b(x, y - 4, 3, 2, leaf);
+              b(x - 1, y - 1, 1, 1, white);
+            } else charm(x, y);
+          }
+          break;
+        case 5:
+          if (k === 0)
+            for (const x of [6, 13]) {
+              f(x, 1, 5, 11, white);
+              b(x + 2, 3, 1, 6, pink);
+            }
+          if (k === 1) orb(5, 19, 4, 2, water);
+          if (k === 2) {
+            orb(18, 14, 5, 7, wood);
+            o(18, 13, 2, 4, light);
+          }
+          orb(11, 18, 7, 5, k === 2 ? light : white);
+          orb(11, 12, 7, 6, k === 2 ? light : white);
+          for (let x of [8, 14]) b(x, 11, 1, 2, ink);
+          b(10, 13, 3, 1, k === 3 ? light : wood);
+          b(6, 14, 2, 1, peach);
+          b(14, 14, 2, 1, peach);
+          if (!k) bud(16, 8, pink);
+          if (k === 1) {
+            b(2, 14, 5, 1, ink);
+            b(17, 14, 5, 1, ink);
+            b(5, 18, 13, 2, blue);
+          }
+          if (k === 2) {
+            for (let x of [5, 14]) f(x, 4, 4, 4, wood);
+            orb(10, 19, 3, 3, wood);
+            b(7, 17, 7, 2, milk);
+          }
+          if (k === 3) {
+            f(6, 2, 11, 5, red);
+            b(4, 6, 15, 2, dark);
+            b(6, 17, 10, 2, red);
+            orb(19, 19, 4, 4, white);
+            b(18, 18, 1, 1, ink);
+            b(21, 18, 1, 1, ink);
+          }
+          break;
+        case 6:
+          rail(11, 9);
+          f(6, 21, 13, 3, c);
+          if (k === 0) {
+            for (let j = 0; j < 6; j++) {
+              b(12 + j, 3 + j, 2, 6, pink);
+              b(5 + j, 10 + j, 2, 6, berry);
+              b(5 + j, 8 - j, 6, 2, peach);
+              b(12 + j, 15 - j, 6, 2, red);
+            }
+            star(12, 10, gold);
+          }
+          if (k === 1) {
+            f(8, 7, 9, 11, blue);
+            roof(1, red);
+            star(12, 12, white);
+            star(4, 17, gold);
+            star(20, 9, mint);
+          }
+          if (k === 2) {
+            for (let j = -6; j <= 6; j++) {
+              let w = 6 - Math.abs(j);
+              b(12 - w, 9 + j, w * 2 + 1, 1, j < 0 ? red : gold);
+              b(12, 9 + j, 1, 1, wood);
+            }
+            b(6, 9, 13, 1, wood);
+            heart(16, 15, red);
+          }
+          if (k === 3) {
+            for (let y of [6, 10, 14])
+              for (let j = 0; j < 6; j++) {
+                const w = j + y / 2 - 3;
+                b(12 - w, y + j, w * 2 + 1, 1, j === 5 ? white : j === 4 ? dark : leaf);
+              }
+            star(12, 4, gold);
+            for (let [x, y] of [
+              [9, 11],
+              [15, 13],
+              [8, 17],
+              [11, 15],
+              [16, 17],
+              [13, 9],
+            ])
+              b(x, y, 2, 2, x % 2 ? gold : red);
+          }
+          break;
+        case 7:
+          if (!k) {
+            for (let j = -3; j <= 3; j++)
+              f(4 + Math.abs(j), 11 + j * 2, 16 - 2 * Math.abs(j), 4, j % 2 ? light : gold);
+            orb(12, 14, 3, 3, ink);
+            f(3, 20, 18, 3, wood);
+            bud(4, 17, white);
+          } else {
+            f(4, 10, 16, 13, k === 1 ? light : wood);
+            f(10, 16, 5, 7, c);
+            if (k === 1) {
+              for (let x of [3, 9, 15]) f(x, 6, 6, 9, milk);
+              b(11, 1, 1, 6, ink);
+              b(12, 1, 5, 3, red);
+            }
+            if (k === 2) {
+              orb(12, 9, 10, 6, red);
+              o(8, 8, 2, 2, milk);
+              o(16, 6, 2, 2, milk);
+              b(5, 12, 14, 2, peach);
+            }
+            if (k === 3) {
+              roof(4, red);
+              b(3, 10, 18, 2, white);
+              for (let x = 5; x <= 19; x += 3) b(x, 12, 2, 3, d);
+              heart(12, 6, white);
+            }
+          }
+          break;
+        case 8:
+          rail(11, 8);
+          f(5, 21, 14, 3, wood);
+          if (k <= 1) {
+            for (let j = 0; j < 8; j++) {
+              b(9 - j, 4 + j, 6 + j * 2, 1, c);
+              b(10 - j, 4 + j, 4 + 2 * j, 1, a);
+              b(11 - Math.floor(j / 3), 4 + j, 2 + 2 * Math.floor(j / 3), 1, white);
+            }
+            for (let x of [3, 7, 11, 15, 19]) b(x, 12, 3, 2, x === 11 ? milk : a);
+            if (!k) bud(12, 4, pink);
+            else star(12, 4, gold);
+          }
+          if (k === 2) {
+            f(2, 12, 20, 4, wood);
+            f(7, 12, 10, 8, red);
+            orb(12, 9, 5, 4, milk);
+            f(7, 2, 10, 5, light);
+            b(4, 6, 16, 2, wood);
+            b(10, 9, 1, 2, ink);
+            b(14, 9, 1, 2, ink);
+          }
+          if (k === 3) {
+            f(5, 4, 10, 12, red);
+            f(6, 12, 14, 8, red);
+            b(7, 13, 7, 3, red);
+            f(4, 3, 12, 5, white);
+            b(16, 13, 3, 6, white);
+            star(10, 11, milk);
+          }
+          break;
+        case 9:
+          if (!k) {
+            f(1, 15, 22, 8, pink);
+            for (let x of [3, 9, 15]) b(x, 16, 3, 6, milk);
+            f(5, 10, 14, 8, light);
+            for (let x of [7, 12, 17]) {
+              orb(x, 10, 2, 3, red);
+              b(x - 1, 6, 3, 2, leaf);
+            }
+          }
+          if (k === 1) {
+            orb(12, 16, 10, 6, dark);
+            o(12, 15, 9, 5, mint);
+            o(12, 14, 8, 4, red);
+            for (let x of [8, 12, 16]) b(x, 14, 1, 2, ink);
+            b(12, 3, 1, 9, wood);
+            for (let j = 0; j < 7; j++) b(13, 3 + j, j + 1, 1, white);
+          }
+          if (k === 2) {
+            f(5, 5, 14, 14, wood);
+            b(6, 6, 12, 9, milk);
+            f(3, 13, 18, 10, wood);
+            b(4, 16, 16, 2, light);
+            for (let x of [6, 12, 18]) charm(x, x === 12 ? 9 : 13);
+          }
+          if (k === 3) {
+            orb(12, 19, 3, 4, wood);
+            orb(12, 13, 7, 7, gold);
+            f(3, 16, 18, 4, light);
+            b(7, 11, 2, 5, milk);
+            heart(9, 4, red);
+            heart(15, 4, red);
+            star(12, 7, white);
+          }
+      }
+    } else if (i === 0 || i === 42) {
       legs();
       f(3, 11, 18, 8, i ? lilac : light);
       b(4, 14, 16, 1, i ? purple : wood);
