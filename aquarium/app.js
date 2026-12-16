@@ -310,7 +310,7 @@ function ui() {
   $('close').setAttribute('aria-label', t.close);
   document.querySelectorAll('[data-i]').forEach((el) => (el.textContent = t[el.dataset.i]));
   for (const link of document.querySelectorAll('a[href^="../index.html"]'))
-    link.href = '../index.html?lang=' + lang;
+    link.href = '../index.html' + VillageGrowth.link(location.search, lang);
 
   for (const id of ['newer', 'older']) $(id).setAttribute('aria-label', t[id]);
   $('book').replaceChildren(
@@ -432,4 +432,10 @@ $('zip').onclick = () => {
   download(url, 'SNFX-Aquarium.zip');
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
+const village = VillageGrowth.entry('aquarium');
+if (village) {
+  user = village.user;
+  $('login').value = user;
+  state.total = village.total;
+}
 ui();

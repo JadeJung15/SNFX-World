@@ -71,6 +71,7 @@ const labels = {
     staff: '보리는 물을 주고 나비는 병아리를 돌봐요. 모찌는 당근을 뽑고 두부는 카페에 보낼 바구니를 꾸려요.',
     tip: '체험 중이에요. GitHub 아이디를 불러오면 내 공개 커밋으로 농장이 자라요.',
     loaded: '새 커밋이 GitHub 검색에 반영되면 다시 불러오세요. 직접 돌본 기록은 이 브라우저에 저장돼요.',
+    visit: '방문 중에는 농장 돌봄 기록이 저장되지 않아요.',
     volatile: '이 브라우저에서는 돌본 기록이 탭을 닫을 때까지만 유지돼요.',
     summary: (n, h) => '수확 가능 ' + n + '개 · 누적 수확 ' + h + '개',
     goal: (n, x) => '커밋 ' + n + '개 더 모으면 ' + x + ' 등장!',
@@ -173,6 +174,7 @@ const labels = {
       'Bori waters the plants, Nabi feeds the chicks, Mochi picks carrots and Dubu packs the café basket.',
     tip: 'Try the demo or enter your GitHub username to grow a farm from public commits.',
     loaded: 'Refresh when new commits appear in GitHub search. Farm chores are saved in this browser.',
+    visit: 'Farm care is temporary during this visit.',
     volatile: 'Chores are only saved until you close this tab.',
     summary: (n, h) => n + ' ready · ' + h + ' harvested',
     goal: (n, x) => n + ' more commit' + (n === 1 ? '' : 's') + ' to unlock ' + x,
@@ -275,6 +277,7 @@ const labels = {
     tip: 'お試し中です。GitHub ユーザー名を読み込むと、公開コミットで農園が育ちます。',
     loaded:
       '新しいコミットが検索に反映されたら再読み込みしてください。お世話の記録はこのブラウザに保存されます。',
+    visit: '訪問中は農場のお世話の記録は保存されません。',
     volatile: 'このタブを閉じるとお世話の記録が消えます。',
     summary: (n, h) => '収穫できる数 ' + n + ' · 収穫済み ' + h,
     goal: (n, x) => 'あと' + n + 'コミットで' + x + 'が登場！',
@@ -331,10 +334,11 @@ const actions = ['water', 'feed', 'pick'];
 const format = (n) => n.toLocaleString(lang);
 const key = () => 'snfx-farm:v1:' + user.toLowerCase();
 const memory = new Map();
+const visiting = VillageGrowth.context(location.search).guest;
 function restore(total) {
   let old = memory.get(key());
   volatile = false;
-  if (!old)
+  if (!old && !visiting)
     try {
       old = JSON.parse(localStorage.getItem(key()));
     } catch {
@@ -348,6 +352,7 @@ function keep() {
   if (!user) return;
   const care = Farm.record(state);
   memory.set(key(), care);
+  if (visiting) return;
   try {
     localStorage.setItem(key(), JSON.stringify(care));
     volatile = false;
@@ -361,9 +366,11 @@ function status() {
     : problem >= 0
       ? t.errors[problem]
       : user
-        ? volatile
-          ? t.volatile
-          : t.loaded
+        ? visiting
+          ? t.visit
+          : volatile
+            ? t.volatile
+            : t.loaded
         : t.tip;
   $('notice').classList.toggle('error', problem >= 0);
   for (const id of ['login', 'load', 'export', 'grow', 'empty']) $(id).disabled = !!pending;
@@ -527,7 +534,7 @@ function ui() {
   $('close').setAttribute('aria-label', t.close);
   document.querySelectorAll('[data-i]').forEach((el) => (el.textContent = t[el.dataset.i]));
   for (const link of document.querySelectorAll('a[href^="../index.html"]'))
-    link.href = '../index.html?lang=' + lang;
+    link.href = '../index.html' + VillageGrowth.link(location.search, lang);
 
   $('tabs').replaceChildren(
     ...t.groups.map((name, i) => {
@@ -649,4 +656,10 @@ $('zip').onclick = () => {
   download(url, 'SNFX-Farm.zip');
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
+const village = VillageGrowth.entry('farm');
+if (village) {
+  user = village.user;
+  $('login').value = user;
+  restore(village.total);
+}
 ui();

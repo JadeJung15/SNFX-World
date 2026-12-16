@@ -243,13 +243,14 @@
     panel = $('panel'),
     art = VillageArt.makeRenderer(canvas),
     mini = $('radar').getContext('2d');
-  const storeKey = 'snfx-world:v2',
+  const visit = VillageGrowth.context(location.search);
+  const storeKey = visit.guest ? 'snfx-world:2.1:visit:walk:' + visit.user.toLowerCase() : 'snfx-world:v2',
     returnKey = storeKey + ':return';
   let durable = true,
     stored = {},
     lastVisit;
   try {
-    stored = JSON.parse(localStorage.getItem(storeKey)) || {};
+    stored = JSON.parse((visit.guest ? sessionStorage : localStorage).getItem(storeKey)) || {};
   } catch {
     durable = false;
   }
@@ -290,7 +291,7 @@
   const snapshot = () => T.restore({ ...state, x: player.x, y: player.y });
   function save() {
     try {
-      localStorage.setItem(storeKey, JSON.stringify(snapshot()));
+      (visit.guest ? sessionStorage : localStorage).setItem(storeKey, JSON.stringify(snapshot()));
     } catch {
       durable = false;
     }
@@ -305,7 +306,7 @@
     } catch {}
   }
   function href(a) {
-    return a.key + '/index.html?lang=' + state.lang;
+    return a.key + '/index.html?lang=' + state.lang + book.tail();
   }
   function cards() {
     const lang = state.lang,
@@ -316,8 +317,13 @@
       const key = spec[0].toLowerCase(),
         status = key === 'room' ? 'peek' : 'open';
       const el = document.createElement('a');
-      el.href = key + '/index.html?lang=' + lang;
+      el.href = href({ key });
       el.onclick = (ev) => {
+        if (!book.canEnter()) {
+          ev.preventDefault();
+          show('book');
+          return;
+        }
         if (!ev.ctrlKey && !ev.metaKey && !ev.shiftKey) departure();
       };
       el.className = 'destination';
@@ -350,7 +356,7 @@
     b.setAttribute('aria-label', title);
   }
   function nameOf(id) {
-    return t.names[T.friends.indexOf(id)];
+    return id === 'courier' ? book.guestName() : t.names[T.friends.indexOf(id)];
   }
   function headsUp() {
     $('face').innerHTML = Pet.icon(player.id);
@@ -375,6 +381,7 @@
     }
     document.documentElement.lang = state.lang;
     if (panel.open) $('panelTitle').textContent = t[panel.dataset.view];
+    book.heads();
     near = null;
     refreshNear();
     updateRadar();
@@ -432,7 +439,8 @@
     stop();
     $('hint').hidden = true;
     panel.dataset.view = view;
-    $('panelTitle').textContent = t[view];
+    $('panelTitle').textContent = view === 'book' ? book.title() : t[view];
+    if (view === 'book') book.open();
     for (const s of panel.querySelectorAll('section')) s.hidden = s.id !== view;
     if (view === 'friends') {
       $('choices').replaceChildren(
@@ -482,7 +490,7 @@
         }),
       );
     }
-    panel.showModal();
+    if (!panel.open) panel.showModal();
     panel.scrollTop = 0;
     sound.sound('tap');
   }
@@ -554,7 +562,7 @@
       const scale = canvas.clientWidth / canvas.width;
       const x = (player.x - cam.x) * scale,
         y = (player.y - cam.y - 21) * scale;
-      for (const id of ['choose', 'mini', 'steer', 'tools', 'arrival']) {
+      for (const id of ['choose', 'mini', 'steer', 'tools', 'arrival', 'myWorld']) {
         const control = $(id);
         if (control.hidden) continue;
         const r = control.getBoundingClientRect();
@@ -609,6 +617,10 @@
   function act() {
     if (!near || panel.open) return;
     if (near.door) {
+      if (!book.canEnter()) {
+        show('book');
+        return;
+      }
       sound.sound('enter');
       departure();
       location.assign(href(near));
@@ -621,7 +633,8 @@
     talking.dir = 'down';
     player.greeting = 2;
     player.dir = 'down';
-    $('speech').textContent = nameOf(near.id) + ' · ' + t.talk[T.friends.indexOf(near.id)];
+    $('speech').textContent =
+      nameOf(near.id) + ' · ' + book.talk(near.id, t.talk[T.friends.indexOf(near.id)]);
     $('speech').hidden = false;
     sound.sound('greet');
     canvas.focus({ preventScroll: true });
@@ -886,7 +899,7 @@
   }
   function redraw() {
     if (!ready) return;
-    art.draw(cam, [player, ...npcs], reduce.matches ? 1 : timer, state, player.path.at(-1));
+    art.draw(cam, [player, ...npcs], reduce.matches ? 1 : timer, state, player.path.at(-1), book.progress());
     if (timer - miniTime > 0.1) updateRadar();
   }
   function loop(now) {
@@ -910,10 +923,52 @@
     pan(dt);
     redraw();
   }
+  function visitors() {
+    const present = npcs.find((n) => n.id === 'courier');
+    if (!book.progress().visitor) {
+      npcs = npcs.filter((n) => n.id !== 'courier');
+      if (present && follow === present) stop();
+      if (present && talking === present) {
+        talking = null;
+        $('speech').hidden = true;
+      }
+    } else if (!present) {
+      const route = [
+        [611, 442],
+        [640, 435],
+        [634, 347],
+        [626, 430],
+        [586, 453],
+        [521, 436],
+        [543, 460],
+      ];
+      npcs.push({ ...T.actor('courier', { x: 611, y: 442 }), waypoints: route, index: 0, wait: 4 });
+    }
+  }
+  const book = WorldBook.start(
+    state,
+    (celebrate) => {
+      visitors();
+      art.invalidate();
+      redraw();
+      updateRadar();
+      if (panel.open && panel.dataset.view === 'travel') cards();
+      if (celebrate) {
+        sound.sound('greet');
+        player.greeting = 1.8;
+      }
+    },
+    (key) => {
+      dismiss();
+      go(T.places.find((a) => a.key === key).door);
+    },
+  );
   spawn();
+  visitors();
   headsUp();
   ready = true;
   resize();
+  book.init();
   window.addEventListener('resize', resize);
   VillageArt.loadFaces()
     .then(redraw)

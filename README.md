@@ -1,4 +1,4 @@
-# 🦊 SNFX World 2.0
+# 🦊 SNFX World 2.1
 
 [![Bori, Nabi, Mochi and Dubu on a picnic](art/world.svg)](https://jadejung15.github.io/SNFX-World/)
 
@@ -25,7 +25,17 @@ Start by the fountain without signing in. Choose Bori, Nabi, Mochi or Dubu in th
 
 **日本語** · 左上で仲間を選び、矢印キーや WASD、スティックで散歩しよう。建物や地図の行き先を押すと入口まで歩きます。入場とあいさつは E またはスペース、ダッシュは Shift、地図は M です。**移動** から各体験を直接開けます。
 
-The game remembers your character, position and preferences in this browser under `snfx-world:v2`. A tab keeps a separate return point during visits. Blocking storage can prevent restoration. Existing scene saves and README exports are independent. Music starts after interaction when enabled. The village does not query GitHub.
+The game remembers your character, position and preferences in this browser under `snfx-world:v2`. A tab keeps a separate return point during visits. Blocking storage can prevent restoration. Existing scene saves and README exports are independent. Music starts after interaction when enabled. GitHub activity is optional.
+
+## 🌱 My World · 마이 월드 · マイワールド
+
+Select the sprout above the square. Try growing a demo village from the first seed, or enter a GitHub username once to use public activity in all nine destinations. Give your village a name and visit the collection to walk to any building. The demo has its own counter and never contributes to GitHub progress.
+
+- Each public commit found by GitHub search adds 1 XP. Each public repository adds 3 XP and each star received adds 2 XP. A player can reach all ten decoration tiers with commits alone. A mail carrier starts visiting at level 4. Stars also have their own optional achievement.
+- Counts reflect the last successful lookup. GitHub indexing can lag and public activity can go down. Stars cover up to 500 recently pushed public repositories owned by the account. Sky uses the first 100. Profile and Train skip forks and archived projects among those 100.
+- One read normally takes three unauthenticated API calls. Additional repository pages and a single retry for incomplete commit searches can add calls. Returning within 15 minutes reuses the local snapshot. Use Refresh for an immediate update. When a request fails, the last valid snapshot stays available.
+- Owner snapshots and a recovery copy use `snfx-world:2.1:home:` in local storage. A visitor link includes only language, public login and village name. Visits use separate tab storage and leave local walk and Farm saves alone. Sharing a link does not synchronize private preferences.
+- The Share tab exports a self-contained `snfx-world.svg` with all nine places and four friends. Commit it next to your profile README and paste the supplied Markdown. Download a new postcard to reflect later growth. The linked village fetches public activity when visited.
 
 ## 🍓 Pick a place
 
@@ -197,8 +207,8 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-The village uses plain Canvas 2D and Web Audio. `village/town.js` owns the walkable map, routing and save validation. `world.js` connects inputs, visits and translations. `village/paint.js` draws scenery in depth order and `village/sound.js` schedules the music. Future activity-based decorations can use each place’s stable key in the details layer without changing collision geometry or reading editor saves.
+The village uses plain Canvas 2D and Web Audio. `village/town.js` owns the walkable map, routing and save validation. `world.js` connects inputs, visits and translations. `village/paint.js` draws scenery in depth order and `village/sound.js` schedules the music. `village/growth.js` checks public data, handles storage and computes progress. `village/book.js` controls the collection and sharing screens. `village/postcard.js` renders the SVG. Decorations use stable place keys and leave collision geometry unchanged.
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

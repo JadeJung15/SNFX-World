@@ -377,7 +377,7 @@ function ui() {
   $('close').setAttribute('aria-label', t.close);
   document.querySelectorAll('[data-i]').forEach((el) => (el.textContent = t[el.dataset.i]));
   for (const link of document.querySelectorAll('a[href^="../index.html"]'))
-    link.href = '../index.html?lang=' + lang;
+    link.href = '../index.html' + VillageGrowth.link(location.search, lang);
 
   $('prev').setAttribute('aria-label', t.prev);
   $('forward').setAttribute('aria-label', t.forward);
@@ -496,4 +496,11 @@ $('zip').onclick = () => {
   download(url, 'SNFX-Sky.zip');
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
+const village = VillageGrowth.entry('sky');
+if (village) {
+  user = village.user;
+  $('login').value = user;
+  state.total = village.total;
+  state.repos = village.repos;
+}
 ui();

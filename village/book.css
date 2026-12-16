@@ -1,0 +1,456 @@
+:root {
+  --lilac: #7351bd;
+  --leaf: #236747;
+}
+#myWorld {
+  position: absolute;
+  top: max(var(--gap), env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px 11px;
+  gap: 9px;
+  white-space: nowrap;
+  min-height: 54px;
+}
+#myWorld:active {
+  transform: translate(-50%, 2px);
+}
+#myWorld svg {
+  width: 32px;
+  height: 32px;
+}
+#myWorld span {
+  text-align: left;
+  min-width: 94px;
+}
+#myWorld small {
+  margin-left: 7px;
+  color: var(--leaf);
+  font-size: 11px;
+}
+#myWorld.is-guest small {
+  color: #ae473d;
+}
+#myWorld strong {
+  color: #6846b4;
+  font-size: 14px;
+}
+#myWorld i {
+  display: block;
+  background: #e9c892;
+  height: 6px;
+  border-radius: 3px;
+  margin-top: 4px;
+}
+#myWorld #myProgress {
+  background: #61b96c;
+  box-shadow: inset 0 -2px #2f8d65;
+  margin: 0;
+}
+#myWorld.has-news::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ff6370;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 2px var(--ink);
+  right: -1px;
+  top: -3px;
+  border-radius: 50%;
+}
+#villageNote {
+  position: absolute;
+  top: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 80vw;
+  text-align: center;
+  background: #37283ee8;
+  color: #fff7ca;
+  padding: 8px 15px;
+  border-radius: 12px;
+  pointer-events: none;
+  font-size: 13px;
+}
+#villageNote.warning {
+  background: #743142;
+}
+#panel[data-view='book'] {
+  width: 574px;
+  padding: 18px 22px 23px;
+}
+#panel[data-view='book'] .head {
+  position: sticky;
+  top: -18px;
+  background: var(--paper);
+  z-index: 2;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+}
+#book {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  font-size: 14px;
+  line-height: 1.45;
+  min-width: 0;
+}
+#book[hidden] {
+  display: none;
+}
+#book > * {
+  flex-shrink: 0;
+}
+#book h2 {
+  font-size: 16px;
+  margin: 6px 0 0;
+}
+#book input,
+#book button,
+#book a.bookAction,
+#bookTabs {
+  font: inherit;
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 2px solid #b9886c;
+  background: #fffefa;
+  border-radius: 10px;
+  color: var(--ink);
+}
+#book input {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 30px;
+  font-family: system-ui, sans-serif;
+  font-weight: 500;
+  user-select: text;
+  -webkit-user-select: text;
+}
+#book input::placeholder {
+  color: #86695c;
+}
+#book input[readonly] {
+  font-size: 12px;
+  font-family: monospace;
+  background: #fffdfa;
+}
+#book button,
+#book a.bookAction {
+  box-shadow: inset 0 -3px #f0c893;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+#book button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#book button:hover,
+#book a.bookAction:hover {
+  filter: brightness(0.95);
+}
+#book .bookAction,
+#book .bookTabs button[aria-pressed='true'] {
+  background: #7050be;
+  color: white;
+  border-color: #452978;
+  box-shadow: inset 0 -3px #543299;
+}
+#book button.plain {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  color: #6541a6;
+  min-height: 28px;
+}
+.bookTabs,
+.bookRow,
+.villageHero,
+.villageStats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.bookTabs button {
+  flex: 1;
+}
+#book .villageHero {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.villageHero strong {
+  display: block;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.myAvatar {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 2px solid #714357;
+  overflow: hidden;
+  background: #f7cb7b;
+}
+.myAvatar svg {
+  width: 42px;
+}
+.myAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#book small {
+  display: block;
+  font-size: 12px;
+  color: #765143;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#book progress {
+  width: 100%;
+  height: 13px;
+  accent-color: #429657;
+  margin: -6px 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e8c49f;
+}
+#book progress::-webkit-progress-bar {
+  background: #e8c49f;
+}
+#book progress::-webkit-progress-value {
+  background: linear-gradient(#94db70 42%, #54b572 43% 80%, #378974 80%);
+}
+.villageStats {
+  background: #fae3b9;
+  padding: 10px 0;
+  border-radius: 13px;
+}
+.villageStats span {
+  text-align: center;
+  flex: 1;
+}
+.villageStats span + span {
+  border-left: 2px dashed #deb183;
+}
+.villageStats b {
+  font-size: 18px;
+}
+#book p {
+  font:
+    500 13px/1.55 system-ui,
+    sans-serif;
+  color: #664844;
+  overflow-wrap: anywhere;
+}
+#book .bookTip,
+#book .bookError {
+  border-radius: 10px;
+  background: #def1c8;
+  color: #275334;
+  padding: 9px 11px;
+}
+#book .bookError {
+  background: #ffe0d7;
+  color: #812c39;
+}
+#book label {
+  margin-bottom: -6px;
+}
+.placesBook,
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#book .placeEntry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 5px 11px;
+  text-align: left;
+  white-space: normal;
+}
+#book .placeEntry img {
+  width: 45px;
+  height: 47px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 6px;
+}
+#book .placeEntry b {
+  font-size: 13px;
+  letter-spacing: -0.5px;
+}
+#book .placeEntry small {
+  font-size: 11px;
+  word-break: normal;
+}
+.stamps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stamps > div {
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.stamps .earned {
+  background: #ffe29a;
+  color: #743a29;
+  border: 2px solid #dd974d;
+}
+.stamps .locked {
+  background: #f1e4cb;
+  color: #785a51;
+  border: 2px dashed #cba587;
+}
+.postcard {
+  width: 100%;
+  border-radius: 11px;
+  display: block;
+  border: 2px solid var(--ink);
+  image-rendering: pixelated;
+}
+#festival {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+#festival i {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 9px;
+  background: #ffb733;
+  box-shadow: 3px 3px #f16a71;
+}
+#festival i:nth-child(3n) {
+  background: #4acecd;
+  box-shadow: 3px 3px #2a7bbb;
+}
+#festival i:nth-child(3n + 1) {
+  background: #ff95cd;
+  box-shadow: 3px 3px #975dd5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #festival i {
+    animation: discover 1.9s ease-in both;
+  }
+}
+@keyframes discover {
+  from {
+    transform: translate(0, -10px) rotate(0);
+  }
+  to {
+    transform: translate(-36px, 107vh) rotate(390deg);
+  }
+}
+@media (max-width: 670px) {
+  #myWorld {
+    left: max(var(--gap), env(safe-area-inset-left));
+    transform: none;
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 68px);
+    min-height: 42px;
+    padding: 4px 7px 7px;
+    gap: 6px;
+    font-size: 12px;
+    border-radius: 12px;
+  }
+  #myWorld:active {
+    transform: translateY(2px);
+  }
+  #myWorld span {
+    min-width: 62px;
+  }
+  #myWorld svg {
+    width: 22px;
+    height: 22px;
+  }
+  #myWorld small {
+    margin-left: 5px;
+    font-size: 10px;
+  }
+  #myWorld strong {
+    font-size: 11px;
+  }
+  #myWorld i {
+    height: 4px;
+    margin-top: 2px;
+  }
+  #villageNote {
+    top: 134px;
+    font-size: 12px;
+  }
+  #panel[data-view='book'] {
+    padding: 12px 11px 19px;
+  }
+  #panel[data-view='book'] .head {
+    top: -12px;
+  }
+  #book {
+    gap: 9px;
+    font-size: 13px;
+  }
+  #book input,
+  #book button,
+  #book a.bookAction {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  #book input:not([readonly]) {
+    font-size: 16px;
+  }
+  #book .bookRow,
+  .bookTabs {
+    gap: 5px;
+  }
+  #book small,
+  #book p {
+    font-size: 12px;
+  }
+  .placesBook {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #book .placeEntry img {
+    width: 35px;
+    height: 42px;
+  }
+  .villageStats b {
+    font-size: 16px;
+  }
+  .stamps .earned,
+  .stamps .locked {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
+@media (max-height: 520px) and (min-width: 500px) {
+  #myWorld {
+    left: 50%;
+    top: var(--gap);
+    transform: translateX(-50%);
+    padding: 3px 6px 6px;
+    min-height: 42px;
+    font-size: 12px;
+  }
+  #myWorld:active {
+    transform: translate(-50%, 2px);
+  }
+  #myWorld svg {
+    width: 20px;
+    height: 20px;
+  }
+  #villageNote {
+    top: 72px;
+  }
+}

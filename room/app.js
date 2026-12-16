@@ -247,7 +247,7 @@ function ui() {
   $('lang').value = lang;
   document.title = 'SNFX-Room · ' + t.title;
   document.querySelectorAll('[data-i]').forEach((e) => (e.textContent = t[e.dataset.i]));
-  for (const a of document.querySelectorAll('a[href^="../index.html"]')) a.href = '../index.html?lang=' + lang;
+  for (const a of document.querySelectorAll('a[href^="../index.html"]')) a.href = '../index.html' + VillageGrowth.link(location.search, lang);
   $('close').setAttribute('aria-label', t.close);
   pick('pets', 'pet', Pet.buddies, t.names, (k) => '<img alt="" src="../pet/assets/' + k + '.svg">');
   pick('actions', 'action', ['code', 'rest', 'listen'], t.actions, (_, i) => glyph(['code', 'bed', 'note'][i]));
@@ -414,4 +414,10 @@ $('zip').onclick = () => {
   download(url, 'SNFX-Room.zip');
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
+const village = VillageGrowth.entry('room');
+if (village) {
+  user = village.user;
+  $('login').value = user;
+  state.total = village.total;
+}
 ui();

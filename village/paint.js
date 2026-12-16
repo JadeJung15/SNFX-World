@@ -73,7 +73,7 @@
     ctx.imageSmoothingEnabled = false;
     return ctx;
   }
-  let g, pal, winter;
+  let g, pal, winter, growth;
   function box(x, y, w, h, color) {
     g.fillStyle = color;
     g.fillRect(round(x), round(y), round(w), round(h));
@@ -205,7 +205,10 @@
       box(x - 19, y - 19, w + 4, h + 4, '#ba934c');
       box(x - 18, y - 18, w + 2, h + 2, '#ffde98');
     }
-    for (const [x, y, a, b] of T.roads) cobbles(x - 17, y - 17, a - x + 34, b - y + 34, rng);
+    for (const [x, y, a, b] of T.roads) {
+      if (growth.level < 3) box(x - 17, y - 17, a - x + 34, b - y + 34, '#f4cd8d');
+      else cobbles(x - 17, y - 17, a - x + 34, b - y + 34, rng);
+    }
     for (let i = 0; i < 5; i++) {
       box(168, 164 + i * 6, 43, 6, '#af8074');
       box(168, 164 + i * 6, 43, 4, '#f9cda1');
@@ -228,14 +231,19 @@
     g.restore();
     for (let i = 0; i < 32; i++) {
       const a = (i * pi) / 32;
-      box(574 + 89 * Math.cos(a), 412 + 76 * Math.sin(a), 4, 4, '#de9765');
+      if (growth.level >= 9) {
+        const u = 576 + 89 * Math.cos(a),
+          v = 414 + 76 * Math.sin(a);
+        oval(u, v, 4, 4, bark);
+        star(u, v, i % 2 ? '#ffda54' : white, 3);
+      } else box(574 + 89 * Math.cos(a), 412 + 76 * Math.sin(a), 4, 4, '#de9765');
     }
     for (const [x, y, w, h] of T.beds) {
       frame(x - 2, y - 2, w + 4, h + 4, wood, bark);
       cut(x, y - 2, w, h, pal[4], 2);
       cut(x + 1, y - 3, w - 2, h - 3, pal[3], 2);
-      for (let j = 1; j < h - 2; j += 7)
-        for (let i = 3; i < w; i += 8)
+      for (let j = 1; j < h - 2; j += growth.level >= 2 ? 7 : 15)
+        for (let i = 3; i < w; i += growth.level >= 2 ? 8 : 18)
           flower(
             x + i,
             y + j - 1,
@@ -371,7 +379,7 @@
       for (let i = 0; i < 15; i++) {
         const u = round(rng() * 38 - 19),
           v = round(rng() * 26 - 48);
-        if (i % 3 === 0 && seed % 3 === 1) {
+        if (growth.level >= 5 && i % 3 === 0 && seed % 3 === 1) {
           oval(u, v, 3, 3, berry);
           oval(u, v - 1, 2, 2, rose);
           box(u - 1, v - 2, 1, 1, white);
@@ -631,7 +639,7 @@
       oval(x + 19, y - 109, 10, 10, '#fab577');
     }
   }
-  // Decorations are separate from footprints so a future growth layer can vary by place.
+  // Decorations stay outside collision geometry.
   function details(a, t) {
     const { x, y, key } = a;
     if (key === 'cafe') {
@@ -677,7 +685,7 @@
         }
     }
     if (key === 'farm') {
-      for (let j = 0; j < 4; j++) {
+      for (let j = 0; j <= growth.places.farm.rank; j++) {
         const u = x + 25 + 8 * j;
         oval(u, y - 9, 6, 6, bark);
         oval(u, y - 10, 5, 5, '#fd8c37');
@@ -708,8 +716,35 @@
     cut(x - 11, y - 44, 22, 6, ink, 2);
     cut(x - 7, y - 48, 14, 6, bark, 2);
     box(x - 2, y - 51, 4, 4, ink);
+    if (growth.level >= 6) {
+      for (const d of [-1, 1]) {
+        oval(x + d * 5, y - 23, 4, 3, berry);
+        box(x + d * 5 - 1, y - 21, 3, 6, rose);
+      }
+      box(x - 2, y - 25, 5, 5, '#ffdb53');
+    }
+  }
+  // A strand of pennants over each bridge. The two lamp posts are already on the map.
+  function bunting(x, y, t) {
+    const drop = (i) => round(9 * Math.sin((i * pi) / 10));
+    for (let i = 0; i < 10; i++) {
+      const u = x + i * 9,
+        v = y + drop(i);
+      line(u, v, u + 9, y + drop(i + 1), bark, 2);
+      if (!i) continue;
+      const c = [rose, '#ffd74c', '#5fd5c0', cream][i % 4];
+      const swing = Math.sin(t * 3 + i * 0.52);
+      for (let j = 0; j < 8; j++) box(u - 4 + j / 2 + swing * j * 0.32, v + 1 + j, 8 - j, 1, c);
+      box(u - 2, v + 2, 4, 1, white);
+    }
   }
   function fountain(x, y, t) {
+    if (growth.level >= 7) {
+      oval(x, y + 2, 49, 24, wood);
+      oval(x, y + 2, 47, 23, '#ffcb54');
+      for (let i = 0; i < 9; i++)
+        star(x + round(46 * Math.cos((i * pi) / 16)), y + 2 + round(22 * Math.sin((i * pi) / 16)), white, 2);
+    }
     // Octagonal basin with brass trim, two curtains of water and a star finial.
     shade(x, y + 3, 48, 19);
     for (const [off, w, h, c] of [
@@ -735,7 +770,7 @@
       const a = (j * pi) / 12 + t * 0.3;
       star(x + round(30 * Math.cos(a)), y - 6 + round(10 * Math.sin(a)), white, j % 2);
     }
-    frame(x - 7, y - 45, 14, 34, '#8fadc0');
+    frame(x - 7, y - 45, 14, 34, growth.level >= 7 ? '#ffd756' : '#8fadc0');
     box(x - 4, y - 37, 5, 23, '#ffeeca');
     for (let i = 0; i < 2; i++) {
       const v = y - 25 - i * 16,
@@ -787,7 +822,109 @@
       ),
     );
   }
+  // Bam, a striped woodland courier carrying a letter.
+  function courier(a, t) {
+    const x = round(a.x),
+      y = round(a.y);
+    shade(x, y, 16, 4);
+    g.save();
+    g.translate(x, y);
+    if (a.dir === 'left') g.scale(-1, 1);
+    const step = a.moving ? round(3 * Math.sin(a.phase)) : 0;
+    for (const d of [-1, 1]) frame(d * 6 - 3, -6 + Math.min(0, d * step), 7, 7, '#774349', ink, 1);
+    g.translate(0, -Math.abs(step) - round(Math.sin(3 * t)));
+    const brown = '#c47c51',
+      dark = '#683745';
+    oval(-15, -10, 9, 7, ink);
+    oval(-15, -10, 8, 6, brown);
+    for (const dx of [-19, -14]) box(dx, -15, 3, 9, dark);
+    frame(-10, -17, 22, 13, '#449495');
+    for (const u of [-12, 12]) {
+      oval(u, -31, 6, 7, ink);
+      oval(u, -31, 4, 5, '#fdc67d');
+    }
+    oval(0, -23, 17, 13, ink);
+    oval(0, -23, 16, 12, brown);
+    oval(0, -18, 14, 6, cream);
+    for (const u of [-8, 8]) {
+      oval(u, -23, 7, 5, dark);
+      box(u - 1, -24, 3, 4, ink);
+      box(u, -24, 2, 2, white);
+      box(u - 2, -18, 4, 2, rose);
+    }
+    box(-2, -20, 4, 2, dark);
+    frame(-11, -42, 22, 10, '#3e8492', ink, 1);
+    frame(-13, -36, 27, 5, '#346177', ink, 1);
+    star(0, -38, '#ffe778', 2);
+    frame(-6, -13, 17, 10, white, bark, 1);
+    line(-5, -12, 2, -7, wood);
+    line(2, -7, 9, -12, wood);
+    box(1, -9, 3, 3, rose);
+    if (a.greeting > 0) {
+      star(0, -51, cream, 5);
+      star(0, -51, '#ffc945', 3);
+    }
+    g.restore();
+  }
+  function frontier(a) {
+    const { key, x, y, w } = a,
+      rank = growth.places[key].rank;
+    // Each facade gets one to three mementos, keyed to that editor's actual progress.
+    for (let j = 0; j < rank; j++) {
+      const u = round(x - w / 2 + 17 + j * 12),
+        v = y - 64;
+      if (key === 'profile') {
+        frame(u - 4, v - 4, 9, 8, cream, bark, 1);
+        for (let z = 0; z < 5; z++) box(u - z, v - 9 + z, z * 2 + 1, 2, rose);
+        box(u - 1, v - 1, 3, 4, wood);
+      } else if (key === 'pet') {
+        oval(u, v, 4, 3, cream);
+        for (let k = -1; k <= 1; k++) box(u + k * 3 - 1, v - 6, 2, 3, cream);
+      } else if (key === 'room') {
+        box(u - 3, v - 9, 7, 6, '#ffda72');
+        box(u - 1, v - 3, 3, 5, wood);
+        box(u - 4, v + 1, 9, 2, cream);
+      } else if (key === 'garden') {
+        flower(u, v, [rose, '#ffdd55', white][j], 2);
+      } else if (key === 'aquarium') {
+        oval(u, v, 5, 3, '#ffad59');
+        box(u + 4, v - 3, 3, 6, cream);
+        box(u - 3, v - 1, 1, 2, ink);
+      } else if (key === 'cafe') {
+        frame(u + 2, v - 4, 5, 6, rose, white, 1);
+        frame(u - 4, v - 6, 8, 8, white, bark, 1);
+        box(u - 3, v - 5, 6, 2, bark);
+        box(u - 5, v + 2, 11, 2, cream);
+      } else if (key === 'train') {
+        frame(u - 5, v - 6, 11, 8, '#ffc861', ink, 1);
+        box(u - 3, v - 5, 7, 3, cream);
+        box(u - 4, v + 1, 3, 3, ink);
+        box(u + 1, v + 1, 3, 3, ink);
+      } else if (key === 'sky') {
+        star(u, v, cream, 4);
+        star(u, v, '#ffd842', 2);
+      } else {
+        oval(u, v, 5, 4, '#ffb241');
+        box(u - 1, v - 6, 2, 4, grass);
+        box(u - 2, v - 2, 1, 5, cream);
+      }
+    }
+    if (growth.level >= 8)
+      for (const d of [-1, 1]) {
+        const u = x + d * (w / 2 - 8);
+        for (let j = 0; j < 3; j++) flower(u, y - 38 + j * 11, j % 2 ? rose : cream, 2);
+      }
+    if (growth.level >= 10)
+      for (const d of [-1, 1]) {
+        const u = x + d * (w / 2 - 19);
+        box(u, y - a.h - 9, 2, 29, bark);
+        for (let j = 0; j < 10; j++)
+          box(u + 1, y - a.h - 9 + j, 14 - Math.abs(j - 5) * 2, 1, j % 2 ? cream : '#ffc343');
+      }
+  }
+
   function animal(a, t, main) {
+    if (a.id === 'courier') return courier(a, t);
     const i = T.friends.indexOf(a.id),
       x = round(a.x),
       y = round(a.y),
@@ -1028,11 +1165,18 @@
         parts.push({ x, y, w, h, tree, paint: cache(x - w / 2, y - h + 12, w, h, fn) });
       }
       T.places.forEach((a, i) => {
-        layer(a.x, a.y, a.w + 48, a.h + 46, () => house(a, i));
+        layer(a.x, a.y, a.w + 48, a.h + 46, () => {
+          house(a, i);
+          frontier(a);
+        });
         parts.push({ x: a.x, y: a.y, w: a.w, h: 156, paint: (t) => details(a, t) });
       });
       T.trees.forEach(([x, y, k], i) => layer(x, y, 90, 100, () => drawTree(x, y, k, i), true));
       for (const [x, y] of T.lamps) layer(x, y, 26, 68, () => lamp(x, y));
+      if (growth.level >= 6)
+        for (const y of [176, 518]) {
+          parts.push({ x: 795, y, w: 90, h: 56, paint: (t) => bunting(750, y - 42, t) });
+        }
       layer(1062, 525, 86, 110, mill);
       parts.push({
         x: 1062,
@@ -1078,7 +1222,8 @@
         ctx.fill();
       }
     }
-    function draw(cam, actors, t, s, target) {
+    function draw(cam, actors, t, s, target, progress) {
+      growth = progress;
       if (season !== s.season) prepare(s.season);
       const x = round(cam.x),
         y = round(cam.y),
@@ -1091,7 +1236,7 @@
       animate(x, y, t, s);
       for (const [u, v, bw, bh] of T.beds) {
         if (u > x + w || v > y + h || u + bw < x || v + bh < y) continue;
-        for (let j = 3; j < bw; j += 11)
+        for (let j = 3; j < bw; j += growth.level >= 2 ? 11 : 24)
           flower(u + j + round(Math.sin(t * 3 + j)), v + 2, j % 2 ? rose : white, 2);
       }
       if (target) {

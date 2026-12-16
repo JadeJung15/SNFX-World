@@ -254,7 +254,7 @@ function status() {
 }
 function translate() {
   document.documentElement.lang = locale;
-  for (const id of ['worldLink', 'worldFoot']) $(id).href = '../index.html?lang=' + locale;
+  for (const id of ['worldLink', 'worldFoot']) $(id).href = '../index.html' + VillageGrowth.link(location.search, locale);
   $('lang').value = locale;
   for (const el of document.querySelectorAll('[data-t],[data-icon]')) {
     const { icon: k, t: id } = el.dataset;
@@ -506,4 +506,11 @@ document.addEventListener('click', (e) => {
       break;
   }
 });
+const village = VillageGrowth.entry('profile');
+if (village && !village.user) Object.assign(sample, village);
+if (village?.user) {
+  d = village;
+  phase = 'loaded';
+  $('login').value = d.user;
+}
 translate();

@@ -253,7 +253,7 @@ let t = labels[lang],
   paused = false,
   busy = false;
 const demo = () => ({ user: '', total: 19, last: Date.now() });
-let data = window.savedPet || demo(),
+let data = window.savedPet || window.VillageGrowth?.entry('pet') || demo(),
   pose = '',
   playback,
   pending,
@@ -342,7 +342,7 @@ function translate() {
   $('season').setAttribute('aria-label', t.season);
   document.documentElement.lang = lang;
   if ($('worldLink') && $('worldFoot')) {
-    for (const id of ['worldLink','worldFoot']) $(id).href = '../index.html?lang=' + lang;
+    for (const id of ['worldLink','worldFoot']) $(id).href = '../index.html' + VillageGrowth.link(location.search, lang);
   }
   document.title = 'SNFX-Pet · ' + t.title;
   $('lang').value = lang;
