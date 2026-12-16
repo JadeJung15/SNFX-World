@@ -391,6 +391,7 @@
     if (panel.open) $('panelTitle').textContent = t[panel.dataset.view];
     book.heads();
     studio.notice();
+    living.notice();
     near = null;
     refreshNear();
     updateRadar();
@@ -452,6 +453,7 @@
     $('panelTitle').textContent = view === 'book' ? book.title() : t[view];
     if (view === 'book') book.open();
     if (view === 'studio') studio.render();
+    if (view === 'living') living.render();
     if (view === 'gazette') fair.render();
     for (const s of panel.querySelectorAll('section')) s.hidden = s.id !== view;
     if (view === 'friends') {
@@ -490,8 +492,8 @@
       $('coords').textContent = round(player.x) + ' · ' + round(player.y);
       $('walkTip').textContent = t.walkTip;
       $('pins').replaceChildren(
-        ...[...T.places, { name: t.center, door: T.home, x: 576, y: 398 }].map((a) => {
-          const b = button(a.name, () => {
+        ...[...T.places, ...T.street, { name: t.center, door: T.home, x: 576, y: 398 }].map((a) => {
+          const b = button(a.shop !== undefined ? living.label(a.shop) : a.name, () => {
             dismiss();
             go(a.door);
           });
@@ -511,6 +513,7 @@
       b.id === 'almanac' ? fair.open() : b.id === 'atelier' ? studio.open() : show(b.dataset.panel);
   $('close').onclick = dismiss;
   panel.onclose = () => {
+    living.close();
     previous = 0;
     stopManual();
     canvas.focus({ preventScroll: true });
@@ -552,7 +555,9 @@
     };
   function district() {
     const a = T.entrance(player);
+    if (a?.shop !== undefined) return living.label(a.shop);
     if (a) return a.name;
+    if (player.x > 1152) return living.label(-1);
     const { x, y } = player;
     return t.districts[
       y > 694
@@ -576,7 +581,17 @@
       const scale = canvas.clientWidth / canvas.width;
       const x = (player.x - cam.x) * scale,
         y = (player.y - cam.y - 21) * scale;
-      for (const id of ['choose', 'mini', 'steer', 'tools', 'arrival', 'myWorld', 'atelier', 'almanac']) {
+      for (const id of [
+        'choose',
+        'mini',
+        'steer',
+        'tools',
+        'arrival',
+        'myWorld',
+        'atelier',
+        'almanac',
+        'hearth',
+      ]) {
         const control = $(id);
         if (control.hidden) continue;
         const r = control.getBoundingClientRect();
@@ -610,7 +625,9 @@
       $('near').textContent = near.event
         ? fair.label(near.id)
         : near.door
-          ? 'SNFX-' + near.name
+          ? near.shop !== undefined
+            ? living.label(near.shop)
+            : 'SNFX-' + near.name
           : nameOf(near.id);
       $('action').textContent = near.event
         ? VillageOuting.word('살펴보기|Explore|調べる', state.lang)
@@ -648,6 +665,10 @@
     if (!near || panel.open) return;
     if (near.event) {
       fair.find(near.id);
+      return;
+    }
+    if (near.shop !== undefined) {
+      living.enter(near.shop);
       return;
     }
     if (near.door) {
@@ -721,7 +742,9 @@
       }
       return;
     }
-    const a = T.places.find((b) => Math.abs(b.x - q.x) < b.w / 2 && q.y >= b.y - b.h && q.y <= b.y + 10);
+    const a = [...T.places, ...T.street].find(
+      (b) => Math.abs(b.x - q.x) < b.w / 2 && q.y >= b.y - b.h && q.y <= b.y + 10,
+    );
     go(a ? a.door : q);
   };
   const movement = [
@@ -985,6 +1008,7 @@
     requestAnimationFrame(loop);
     sound.tick();
     fair.clock();
+    if (!document.hidden && panel.open && panel.dataset.view === 'living') living.tick(now);
     if (document.hidden || panel.open) {
       previous = frameStart = frames = 0;
       return;
@@ -1078,6 +1102,22 @@
     speak,
     sound,
     redraw,
+    travel: (key, id) => {
+      departure();
+      location.assign(href({ key }, id));
+    },
+  });
+  const living = VillageDistrict.create({
+    state,
+    studio,
+    canPlay: book.canEnter,
+    visit,
+    player,
+    show,
+    dismiss,
+    go,
+    redraw,
+    sound,
     travel: (key, id) => {
       departure();
       location.assign(href({ key }, id));

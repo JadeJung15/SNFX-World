@@ -6,7 +6,16 @@
   const validDay = (k) => Number.isInteger(k) && k >= 10000101 && k <= 99991231 && dateKey(dateOf(k)) === k;
   const validBirthday = (k) =>
     k === 0 || (Number.isInteger(k) && k > 0 && k <= 1231 && validDay(20000000 + k));
-  const fresh = () => ({ ledger: {}, bought: [], wear: 0, birthday: 0, replay: 0, when: 0 });
+  const Play = typeof module !== 'undefined' ? require('./play.js') : root.VillagePlay;
+  const fresh = () => ({
+    play: Play.fresh(),
+    ledger: {},
+    bought: [],
+    wear: 0,
+    birthday: 0,
+    replay: 0,
+    when: 0,
+  });
   function season(day) {
     const month = Math.floor(day / 100) % 100;
     return month < 3 || month === 12 ? 3 : Math.floor(month / 3) - 1;
@@ -77,7 +86,9 @@
   }
   const price = (i) => (i >= 100 ? 8 : 3 + (i % 5));
   const balance = (s) =>
-    journal(s).reduce((n, e) => n + e.amount, 0) - s.bought.reduce((n, i) => n + price(i), 0);
+    Play.net(s.play) +
+    journal(s).reduce((n, e) => n + e.amount, 0) -
+    s.bought.reduce((n, i) => n + price(i), 0);
   function act(s, d, key, connected = false) {
     let i = plan(d, connected).indexOf(key);
     if (['garden', 'farm', 'gift'].includes(key) && plan(d, false)[1] === 'garden') i = 1;
@@ -137,14 +148,20 @@
       )
         return null;
     }
-    if (balance(s) < 0) return null;
+    const play = s.play === undefined ? Play.fresh() : Play.validate(s.play);
+    if (!play || balance({ ...s, play }) < 0) return null;
     const { ledger, bought, wear, birthday, replay, when } = s;
-    return { ledger: { ...ledger }, bought: [...bought], wear, birthday, replay, when };
+    return { play, ledger: { ...ledger }, bought: [...bought], wear, birthday, replay, when };
   }
   function merge(a, b) {
     const ledger = { ...a.ledger };
     for (const [d, mask] of Object.entries(b.ledger)) ledger[d] = (ledger[d] || 0) | mask;
-    return validate({ ...a, ledger, bought: [...new Set([...a.bought, ...b.bought])] });
+    return validate({
+      ...a,
+      play: Play.merge(a.play, b.play),
+      ledger,
+      bought: [...new Set([...a.bought, ...b.bought])],
+    });
   }
   const api = {
     dateKey,

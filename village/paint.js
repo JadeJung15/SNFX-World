@@ -172,6 +172,7 @@
   }
   function terrain(season) {
     const c = surface(T.W, T.H);
+    const paths = [...T.roads, [979, 432, 1160, 432]];
     g = c;
     const rng = Pet.studio.random(9920);
     box(0, 0, T.W, T.H, pal[0]);
@@ -199,13 +200,13 @@
     cut(63, 38, 251, 129, pal[4], 7);
     cut(65, 35, 248, 128, pal[2], 8);
     cut(67, 39, 244, 120, pal[1], 6);
-    for (const [x, y, a, b] of T.roads) {
+    for (const [x, y, a, b] of paths) {
       const w = a - x + 34,
         h = b - y + 34;
       box(x - 19, y - 19, w + 4, h + 4, '#ba934c');
       box(x - 18, y - 18, w + 2, h + 2, '#ffde98');
     }
-    for (const [x, y, a, b] of T.roads) {
+    for (const [x, y, a, b] of paths) {
       if (growth.level < 3) box(x - 17, y - 17, a - x + 34, b - y + 34, '#f4cd8d');
       else cobbles(x - 17, y - 17, a - x + 34, b - y + 34, rng);
     }
@@ -1038,7 +1039,10 @@
         box(-4, -13, 9, 2, scarf);
       }
     }
-    VillageParade.costume(g, a, main, scene, t);
+    const row = scene.home.look[i];
+    if (!row[0] && !row[1]) VillageParade.costume(g, a, main, scene, t);
+    if (row.some(Boolean))
+      VillageGoods.paint(g, VillageGoods.outfit(row, i, { side, back, step, hop, run: a.running }));
     if (main) {
       const v = -54 - (i === 2 ? 8 : 0) + round(Math.sin(t * 4) * 2);
       for (let n = 0; n < 5; n++) {
@@ -1121,6 +1125,7 @@
           box(u - 10, v, 20, 2, bark);
           glow(u, v, 34);
         }
+      for (const a of T.street) for (const side of [-1, 1]) glow(a.x + side * 43, a.y - 30, 31);
       glow(576, 333, 40);
       for (const p of decor) if (VillageTiles.lit.includes(p.i)) glow(p.x, p.y - 21, 30);
     }
@@ -1191,6 +1196,32 @@
       function layer(x, y, w, h, fn, tree = false) {
         parts.push({ x, y, w, h, tree, paint: cache(x - w / 2, y - h + 12, w, h, fn) });
       }
+      for (const a of T.street)
+        parts.push({
+          ...a,
+          w: 196,
+          h: 138,
+          paint: (t) => {
+            if (!a.shop || a.shop === 5)
+              for (let j = 0; j < 3; j++) {
+                const v = (t * 13 + j * 11) % 33;
+                oval(
+                  a.x + 44 + Math.sin(v * 0.18) * 4,
+                  a.y - 119 - v,
+                  3 + v * 0.11,
+                  3 + v * 0.08,
+                  '#fff5dd99',
+                );
+              }
+            VillageGoods.paint(
+              g,
+              VillageAtelier.facade(a.shop, scene.home.house, scene.time === 'night', winter),
+              a.x,
+              a.y,
+            );
+            sign(a.x, a.y - 48, VillageGoods.tr(VillageGoods.shops[a.shop], scene.lang));
+          },
+        });
       T.places.forEach((a, i) => {
         layer(a.x, a.y, a.w + 48, a.h + 46, () => {
           house(a, i);
@@ -1281,7 +1312,7 @@
       }
     }
     function draw(cam, actors, t, s, target, progress, studio, festival) {
-      scene = festival;
+      scene = { ...festival, time: s.time, home: studio.journal().fair.play, lang: s.lang };
       const decor = studio.decorations();
       growth = progress;
       if (season !== s.season) prepare(s.season);
@@ -1342,5 +1373,5 @@
       },
     };
   }
-  root.VillageArt = { makeRenderer, loadFaces };
+  root.VillageArt = { makeRenderer, loadFaces, head: (id, blink) => heads[id + blink] };
 })(globalThis);

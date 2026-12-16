@@ -110,8 +110,11 @@
         db = guest ? null : L.vault(owner);
       }
       s = db ? db.load() : L.fresh(owner);
-      if (guest) s.layout = L.unpack(visit.plan);
-      else {
+      if (guest) {
+        s.layout = L.unpack(visit.plan);
+        const h = VillagePlay.unpack(visit.house);
+        if (h) Object.assign(s.fair.play, h);
+      } else {
         const n = unlocked(),
           xp = book.progress().xp;
         if (xp > s.best) {
@@ -175,10 +178,18 @@
       );
       page.append(b);
       fair.summary(page);
+      page.append(
+        btn(
+          tr('우리 집과 옷장|Home & closet|家と衣装') +
+            (guest ? '' : ' · Lv.' + VillagePlay.level(s.fair.play) + '   ✦ ' + VillageFair.balance(s.fair)),
+          () => $('hearth').click(),
+          'summary22',
+        ),
+      );
     }
     function shareHint() {
       return tr(
-        '방문 링크에는 마을 이름과 장식 배치, 축제 풍경과 공개 아이디 또는 체험 수치가 담겨요. 친구 기록과 편지는 공유하지 않아요.|Visits include your festival, layout, village name and public login or demo count. Letters and friendship records stay private.|訪問リンクには村名、配置、祭り、公開IDまたは体験の数値が入ります。手紙と親密度は非公開です。',
+        '방문 링크에는 마을 이름과 장식 배치, 집 안팎과 코디, 축제 풍경과 공개 아이디 또는 체험 수치가 담겨요. 친구 기록과 편지는 공유하지 않아요.|Visits include your cottage, outfits, festival, layout, village name and public login or demo count. Letters and friendship records stay private.|訪問リンクには村名、配置、家と衣装、祭り、公開IDまたは体験の数値が入ります。手紙と親密度は非公開です。',
       );
     }
     function open(n = 0, i) {
@@ -577,7 +588,7 @@
         el(
           'p',
           tr(
-            '현재 마을의 축제 기록, 별사탕, 생일(월·일), 장식 배치, 보상, 친밀도, 편지와 추억을 저장해요. 같은 계정 또는 같은 체험 모드에서만 복원돼요. 복원하면 배치를 교체하고 획득 기록은 합쳐요.|Save this village’s festival log, candy, birthday (month/day), decorations, rewards, friendships, letters and memories. Restore to the same account or demo to replace the layout and merge progress.|この村の祭り、星の砂糖、誕生日（月日）、配置、報酬、親密度、手紙と思い出を保存。同じアカウントか体験モードに配置を復元し、記録を統合します。',
+            '현재 마을의 집, 의상, 재고와 거래, 축제 기록, 별사탕, 생일(월·일), 장식 배치, 보상, 친밀도, 편지와 추억을 저장해요. 같은 계정 또는 같은 체험 모드에서만 복원돼요. 복원하면 배치를 교체하고 획득 기록은 합쳐요.|Save this village’s home, outfits, inventory, transactions, festival log, candy, birthday (month/day), decorations, rewards, friendships, letters and memories. Restore to the same account or demo to replace the layout and merge progress.|この村の家、衣装、在庫、取引、祭り、星の砂糖、誕生日（月日）、配置、報酬、親密度、手紙と思い出を保存。同じアカウントか体験モードに配置を復元し、記録を統合します。',
           ),
           'studioTip',
         ),
@@ -588,7 +599,7 @@
         () => {
           const a = el('a');
           a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
-          a.download = 'snfx-world-23-' + (owner === '~' ? 'demo' : owner) + '.json';
+          a.download = 'snfx-world-24-' + (owner === '~' ? 'demo' : owner) + '.json';
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 60000);
         },
@@ -1118,6 +1129,7 @@
       shareHint,
       postcard: () => ({
         ...fair.postcard(),
+        home: s.fair.play,
         layout: s.layout,
         bonds: guest ? [] : s.hearts.map((n) => (n ? L.level(n) : 0)),
       }),

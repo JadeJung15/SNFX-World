@@ -224,6 +224,7 @@
     const params = new URLSearchParams();
     const raw = query.get(guest ? 'preview' : 'sample');
     const sample = !name && /^\d{1,5}$/.test(raw) ? Math.min(10000, Number(raw)) : null;
+    const house = guest && /^[\w-]{78,378}$/.test(query.get('house')) ? query.get('house') : '';
     const rawPlan = query.get('plan');
     const plan = guest && rawPlan && /^[\w-]{1,400}$/.test(rawPlan) ? rawPlan : '';
     const sky = query.get('fair');
@@ -232,12 +233,14 @@
       if (fair) params.set('fair', fair);
       params.set('visit', valid(name) ? name : '');
       if (town) params.set('town', town);
+      if (house) params.set('house', house);
       if (plan) params.set('plan', plan);
       if (sample !== null) params.set('preview', sample);
     } else if (valid(name)) params.set('world', name);
     else if (sample !== null) params.set('sample', sample);
     return {
       guest,
+      house,
       plan,
       fair,
       sample,

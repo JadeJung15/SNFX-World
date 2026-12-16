@@ -286,7 +286,7 @@
     b.onclick = fn;
     return b;
   }
-  function start(state, onChange, travel) {
+  function start(state, onChange, travel, activityProvider = G.lookup) {
     const ctx = G.context(location.search),
       guest = ctx.guest,
       store = G.store(guest);
@@ -419,7 +419,7 @@
         timer = setTimeout(() => controller.abort(), 18000);
       try {
         const hit = !refresh && prior && Date.now() - prior.at < G.ttl;
-        const fresh = hit ? prior : await G.lookup(login, controller.signal);
+        const fresh = hit ? prior : await activityProvider(login, controller.signal);
         if (!hit) store.remember(fresh);
         data = fresh;
         user = fresh.user;
@@ -604,6 +604,7 @@
           lang: state.lang,
           visit: data.user,
           fair: extras.fair,
+          house: VillagePlay.pack(extras.home),
           town: town(),
           ...(!data.user ? { preview: data.total } : {}),
           ...(extras.layout.length ? { plan: VillageLife.pack(extras.layout) } : {}),

@@ -1,7 +1,7 @@
 // One shared plan drives painting, collision tests, the map, and walking directions.
 (function (root) {
   'use strict';
-  const W = 1152,
+  const W = 1728,
     H = 864;
   const home = { x: 552, y: 456 };
   const friends = ['fox', 'cat', 'rabbit', 'puppy'];
@@ -19,7 +19,18 @@
     ['Sky', 189, 160, 149, 113],
     ['Farm', 948, 608, 152, 116],
   ].map(([name, x, y, w, h]) => ({ name, key: name.toLowerCase(), x, y, w, h, door: { x, y: y + 22 } }));
+  const street = [
+    [1312, 207],
+    [1552, 207],
+    [1312, 427],
+    [1552, 427],
+    [1312, 652],
+    [1552, 652],
+  ].map(([x, y], shop) => ({ shop, x, y, w: 150, h: 122, door: { x, y: y + 29 } }));
   const roads = [
+    [1160, 432, 1432, 432],
+    [1432, 236, 1432, 681],
+    ...[236, 456, 681].map((y) => [1220, y, 1640, y]),
     [180, 200, 548, 200],
     [188, 182, 188, 430],
     [536, 166, 536, 360],
@@ -83,11 +94,12 @@
     [93, 612, 101, 17],
   ])
     lake(...r);
-  for (const a of places) block(a.x - a.w / 2, a.y - a.h * 0.63, a.w, a.h * 0.63, 'building');
+  for (const a of [...places, ...street]) block(a.x - a.w / 2, a.y - a.h * 0.63, a.w, a.h * 0.63, 'building');
   block(533, 367, 86, 42, 'fountain');
   block(544, 357, 64, 61, 'fountain');
-  block(16, 763, 1120, 90, 'track');
+  block(16, 763, W - 32, 90, 'track');
   const beds = [
+    ...[275, 502, 722].flatMap((y) => [1228, 1349, 1468, 1589].map((x) => [x, y, 52, 15])),
     [452, 384, 38, 22],
     [658, 384, 38, 22],
     [471, 469, 44, 20],
@@ -103,6 +115,14 @@
   ];
   for (const b of beds) block(...b, 'flowers');
   for (const row of [
+    [1224, 296, 62],
+    [1344, 296, 62],
+    [1462, 296, 62],
+    [1584, 296, 62],
+    [1224, 523, 62],
+    [1344, 523, 62],
+    [1462, 523, 62],
+    [1584, 523, 62],
     [415, 260, 76],
     [255, 254, 40],
     [36, 458, 134],
@@ -125,6 +145,14 @@
     block(row[0], row[1] - 7, row[2], 8, 'fence');
   }
   for (const pos of [
+    [1216, 219],
+    [1630, 219],
+    [1216, 474],
+    [1644, 474],
+    [1216, 662],
+    [1644, 662],
+    [1404, 389],
+    [1458, 607],
     [442, 411],
     [708, 412],
     [471, 458],
@@ -154,6 +182,10 @@
     block(pos[0] - 5, pos[1] - 5, 10, 6, 'lamp');
   }
   for (const pos of [
+    [1312, 292],
+    [1552, 292],
+    [1312, 519],
+    [1552, 519],
     [476, 362],
     [655, 365],
     [144, 500],
@@ -178,8 +210,23 @@
   for (let y = 73; y < 758; y += 38) {
     tree(17, y, 1.1);
     tree(W - 16, y + 7, 1.15);
+    if (Math.abs(y - 425) > 39) tree(1136, y + 7, 1.15);
+    if (y % 76 === 35 && Math.abs(y - 425) > 49) {
+      tree(1180, y, 1.15);
+      tree(1670, y, 1.2);
+    }
   }
   for (const [x, y, k] of [
+    [1214, 120, 1.05],
+    [1402, 152, 0.95],
+    [1461, 140, 1.12],
+    [1656, 121, 1.1],
+    [1216, 343],
+    [1645, 357],
+    [1201, 598],
+    [1652, 619],
+    [1401, 740],
+    [1485, 744],
     [60, 129, 1.3],
     [87, 148],
     [295, 119, 1.2],
@@ -401,7 +448,8 @@
       a.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';
     a.greeting = Math.max(0, a.greeting - dt);
   }
-  const entrance = (p) => places.find((a) => Math.abs(p.x - a.x) <= 33 && p.y >= a.y && p.y <= a.y + 44);
+  const entrance = (p) =>
+    [...places, ...street].find((a) => Math.abs(p.x - a.x) <= 33 && p.y >= a.y && p.y <= a.y + 44);
   function restore(s = {}) {
     const pick = (list, k) => (list.includes(k) ? k : list[0]);
     return {
@@ -420,6 +468,7 @@
     W,
     H,
     places,
+    street,
     home,
     roads,
     bridges,

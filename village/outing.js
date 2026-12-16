@@ -54,7 +54,8 @@
       if (cur.user !== data.user || cur.total !== data.total) return 0;
       const s = vault.load(),
         earned = VillageFair.act(s.fair, L.day(), type);
-      if (earned) vault.save(s);
+      const source = { pick: 3, water: 4 }[type];
+      if ((source && VillagePlay.produce(s.fair.play, L.day(), source)) || earned) vault.save(s);
       return earned;
     }
     function draw() {
@@ -129,7 +130,10 @@
         const now = vault.load(),
           id = L.ids[buddy],
           points = L.meet(now, id, place, L.day(), cur.total);
-        if (points) vault.save(now);
+        if (points) {
+          if (place === 'cafe') VillagePlay.produce(now.fair.play, L.day(), 5);
+          vault.save(now);
+        }
         reply =
           reaction(k, buddy, cur.total, now.harvest, cur.lang) +
           ' ' +

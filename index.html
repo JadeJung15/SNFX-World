@@ -4,13 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#aade81" />
-    <title>SNFX World 2.3</title>
+    <title>SNFX World 2.4</title>
     <link rel="icon" href="pet/icon.svg" />
     <link rel="stylesheet" href="world.css?v=farm" />
-    <link rel="stylesheet" href="village/game.css?v=23" />
-    <link rel="stylesheet" href="village/book.css?v=23" />
-    <link rel="stylesheet" href="village/festival.css?v=23" />
-    <link rel="stylesheet" href="village/studio.css?v=23" />
+    <link rel="stylesheet" href="village/game.css?v=24" />
+    <link rel="stylesheet" href="village/book.css?v=24" />
+    <link rel="stylesheet" href="village/festival.css?v=24" />
+    <link rel="stylesheet" href="village/studio.css?v=24" />
+    <link rel="stylesheet" href="village/district.css?v=24" />
   </head>
   <body>
     <main id="game">
@@ -35,10 +36,11 @@
       </button>
       <div id="villageNote" hidden role="status"></div>
       <button class="chip" id="mini" data-panel="atlas">
-        <canvas id="radar" width="180" height="135"></canvas><span id="zone"></span>
+        <canvas id="radar" width="180" height="90"></canvas><span id="zone"></span>
       </button>
       <button class="chip" id="almanac" data-panel="gazette"></button>
       <button class="chip" id="atelier" data-panel="studio"></button>
+      <button class="chip" id="hearth"></button>
       <div id="editBar" hidden></div>
       <div id="hint" role="status"></div>
       <div id="speech" role="status" hidden></div>
@@ -60,6 +62,7 @@
           <button id="close" type="button">×</button>
         </div>
         <section id="gazette" hidden></section>
+        <section id="living" hidden></section>
         <section id="studio" hidden></section>
         <section id="book" hidden></section>
         <div id="festival" aria-hidden="true"></div>
@@ -89,7 +92,7 @@
         </section>
         <section id="atlas" hidden>
           <div id="chart">
-            <canvas id="plan" width="1152" height="864"></canvas>
+            <canvas id="plan" width="1728" height="864"></canvas>
             <div id="pins"></div>
             <span id="position"></span>
           </div>
@@ -106,19 +109,24 @@
       >
     </main>
     <script src="pet/pet.js"></script>
-    <script src="village/town.js?v=23"></script>
-    <script src="village/paint.js?v=23"></script>
-    <script src="village/sound.js?v=23"></script>
-    <script src="village/growth.js?v=23"></script>
-    <script src="village/postcard.js?v=23"></script>
-    <script src="village/book.js?v=23"></script>
-    <script src="village/fair.js?v=23"></script>
-    <script src="village/life.js?v=23"></script>
-    <script src="village/tiles.js?v=23"></script>
-    <script src="village/outing.js?v=23"></script>
-    <script src="village/studio.js?v=23"></script>
-    <script src="village/parade.js?v=23"></script>
-    <script src="village/festival.js?v=23"></script>
-    <script src="world.js?v=23"></script>
+    <script src="village/town.js?v=24"></script>
+    <script src="village/paint.js?v=24"></script>
+    <script src="village/sound.js?v=24"></script>
+    <script src="village/growth.js?v=24"></script>
+    <script src="village/postcard.js?v=24"></script>
+    <script src="village/book.js?v=24"></script>
+    <script src="village/play.js?v=24"></script>
+    <script src="village/fair.js?v=24"></script>
+    <script src="village/life.js?v=24"></script>
+    <script src="village/tiles.js?v=24"></script>
+    <script src="village/outing.js?v=24"></script>
+    <script src="village/studio.js?v=24"></script>
+    <script src="village/parade.js?v=24"></script>
+    <script src="village/festival.js?v=24"></script>
+    <script src="village/goods.js?v=24"></script>
+    <script src="village/atelier.js?v=24"></script>
+    <script src="village/interior.js?v=24"></script>
+    <script src="village/district.js?v=24"></script>
+    <script src="world.js?v=24"></script>
   </body>
 </html>

@@ -79,7 +79,7 @@
       for (let x = l - 2; x <= r + 2; x++) if (!T.fixedFree(x, y)) return false;
     if (T.roads.some(([x, y, X, Y]) => l < X + 6 && r > x - 6 && u < Y + 6 && d > y - 6)) return false;
     if (
-      T.places.some(
+      [...T.places, ...T.street].some(
         (a) =>
           (Math.abs(a.x - p.x) < 50 && p.y >= a.y - 10 && p.y <= a.y + 64) ||
           (Math.abs(a.x - p.x) < a.w * 0.52 && p.y < a.y && p.y > a.y - a.h),
@@ -202,7 +202,11 @@
       const now = load();
       for (const key of ['hearts', 'read', 'days', 'mem'])
         s[key] = s[key].map((n, i) => (key === 'mem' ? n | now[key][i] : Math.max(n, now[key][i])));
-      s.fair = Fair.merge(Object.hasOwn(JSON.parse(raw), 'fair') ? s.fair : now.fair, now.fair);
+      const old = JSON.parse(raw);
+      if (!old.fair?.play) s.fair.play = now.fair.play;
+      // Merge transactions with the live dates first, then restore the chosen cosmetic snapshot.
+      s.fair.play.purchases = { ...s.fair.play.purchases, ...now.fair.play.purchases };
+      s.fair = Fair.merge(old.fair ? s.fair : now.fair, now.fair);
       if (!s.fair) return null;
       s.best = Math.max(now.best, s.best);
       s.harvest = Math.max(now.harvest, s.harvest);

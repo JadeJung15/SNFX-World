@@ -15,7 +15,10 @@
     bonds = [],
     theme = -1,
     wear = 0,
+    home = null,
   }) {
+    const G = typeof module !== 'undefined' ? require('./goods.js') : root.VillageGoods;
+    const A = typeof module !== 'undefined' ? require('./atelier.js') : root.VillageAtelier;
     const festive = Number.isInteger(theme) && theme >= 0 && theme <= 5;
     const colors23 = ['#ff8bb6', '#6ce4ff', '#ff8935', '#ef4962', '#ffce53', '#ff96bc'];
     const night = time === 'night',
@@ -369,6 +372,11 @@
       }
       s += '</g></g>';
     }
+    if (home)
+      s +=
+        '<g id="cottage" transform="translate(255 169) scale(.46)">' +
+        G.svg(A.facade(0, home.house, night, snow)) +
+        '</g>';
     flowers(218, 52 + stage * 10);
     for (let i = 0; i < 4; i++) {
       const id = pet.buddies[i],
@@ -384,7 +392,9 @@
           '<svg ',
           '<svg x="-22" y="' + (i === 2 ? -49 : -41) + '" width="44" height="' + (i === 2 ? 39 : 32) + '" ',
         );
-      if (wear >= 100 && wear <= 103 && Number.isInteger(wear)) {
+      const row = home?.look[i];
+      if (row) s += '<g id="look-' + i + '">' + G.svg(G.outfit(row, i)) + '</g>';
+      if (!row?.[0] && !row?.[1] && wear >= 100 && wear <= 103 && Number.isInteger(wear)) {
         framed(-9, -39, 19, 5, colors23[wear - 100]);
         star(0, -39, gold);
       }

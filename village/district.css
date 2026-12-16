@@ -1,0 +1,231 @@
+#hearth {
+  position: absolute;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + 143px);
+  left: max(var(--gap), env(safe-area-inset-left));
+  padding: 5px 12px 8px 7px;
+  gap: 6px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+#hearth svg {
+  display: block;
+  width: 34px;
+  height: 31px;
+}
+#game.editing22 #hearth {
+  display: none;
+}
+#panel[data-view='living'] {
+  width: min(94vw, 950px);
+  padding: 14px 19px 20px;
+}
+#panel[data-view='living'] .head {
+  margin-bottom: 6px;
+}
+#living {
+  font-size: 14px;
+}
+#living p {
+  margin: 5px 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#living button {
+  min-height: 36px;
+  padding: 5px 10px;
+  background: #fffdf0;
+  border: 2px solid #d79d73;
+  border-radius: 10px;
+  color: var(--ink);
+  box-shadow: 0 2px #bd8663;
+  font-size: 13px;
+}
+#living button:hover:not(:disabled),
+#living button:focus-visible {
+  border-color: #724665;
+  background-color: #ffdfb1;
+}
+#living button.on24 {
+  border-color: #6e4554;
+  background-color: #ffc571;
+  box-shadow: 0 2px #864750;
+}
+#living button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+#living .line24 {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+#living .nav24 {
+  align-content: center;
+  margin-bottom: 13px;
+  border-bottom: 2px dashed #eac48e;
+  padding: 2px 0 12px;
+}
+#living .nav24 .on24:first-child,
+#living .nav24 button.on24:not(:last-child) {
+  background: #ffb58e;
+}
+#living .body24 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+  gap: 18px;
+}
+#living canvas {
+  width: 100%;
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: 10px;
+  box-shadow: 0 3px #a86853;
+}
+#living canvas:not([aria-label]) {
+  cursor: default;
+}
+#living .left24 > span > svg {
+  width: 138px;
+  display: block;
+  margin: 6px auto;
+}
+#living .note24 {
+  color: #82415a;
+  font-size: 14px;
+  margin: 9px 0;
+  min-height: 1em;
+}
+#living .note24:empty {
+  min-height: 0;
+}
+#living .tools24 {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  align-items: flex-start;
+  min-width: 0;
+}
+#living .tools24 .line24 {
+  margin: 0;
+}
+#living .dye24 {
+  width: 30px;
+  min-height: 30px;
+  border-radius: 50%;
+  padding: 0;
+  border-color: #734546;
+}
+#living .dye24.on24 {
+  outline: 2px solid #af4261;
+  outline-offset: 2px;
+}
+#living .grid24 {
+  display: grid;
+  width: 100%;
+  position: relative;
+  max-height: 282px;
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  align-content: start;
+  overflow: auto;
+  padding: 3px 4px 7px 0;
+  gap: 7px;
+  overscroll-behavior: contain;
+}
+#living .grid24 button {
+  min-height: 92px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+#living .grid24 svg {
+  display: block;
+  width: 58px;
+  height: 48px;
+  margin: 4px auto;
+}
+#living .ledger24 {
+  overflow: auto;
+  max-height: 340px;
+  width: 100%;
+}
+#living .ledger24 p {
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #e1b58e;
+}
+@media (max-width: 740px) {
+  #panel[data-view='living'] {
+    padding: 10px 12px 16px;
+    max-height: 94dvh;
+  }
+  #panel[data-view='living'] #panelTitle {
+    font-size: 17px;
+  }
+  #living .body24 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  #living .nav24 {
+    margin: 3px 0 8px;
+    padding-bottom: 8px;
+  }
+  #living button {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  #living .grid24 {
+    max-height: 240px;
+  }
+  #living canvas {
+    max-width: min(100%, 60dvh);
+    margin: auto;
+  }
+  #living .tools24 {
+    gap: 7px;
+  }
+  #living .line24 {
+    gap: 6px;
+  }
+  #living .nav24 button {
+    flex-grow: 1;
+  }
+  #panel[data-view='atlas'] {
+    max-width: 98vw;
+    width: 98vw;
+    padding: 10px;
+  }
+  #pins button {
+    font-size: 10px;
+    padding: 2px;
+  }
+}
+@media (max-width: 670px) {
+  #hearth {
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 174px);
+    font-size: 12px;
+    padding: 3px 9px 6px 6px;
+  }
+  #hearth svg {
+    width: 26px;
+    height: 24px;
+  }
+}
+@media (max-height: 520px) and (min-width: 500px) {
+  #hearth {
+    top: calc(var(--gap) + 62px);
+    left: calc(var(--gap) + 126px);
+  }
+  #living .body24 {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}

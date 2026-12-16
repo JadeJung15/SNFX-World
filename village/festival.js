@@ -824,6 +824,12 @@
     function ledger() {
       summaryLine(candy() + '  ✦ ' + F.balance(read()));
       const records = F.journal(read());
+      if (VillagePlay.records(read().play).length)
+        summaryLine(
+          tr(
+            '생활 거래 내역은 생활 → 기록에서 볼 수 있어요.|For household transactions, see Living → History.|暮らしの取引は「暮らし → 履歴」へ。',
+          ),
+        );
       if (!records.length)
         view.append(
           el('p', tr('첫 추억을 기다리고 있어요.|Your first memory awaits.|最初の思い出を待っています。')),
