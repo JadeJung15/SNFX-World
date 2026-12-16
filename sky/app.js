@@ -255,7 +255,9 @@ function select(i) {
     $('detail').scrollIntoView({ block: 'nearest', behavior: state.animated ? 'smooth' : 'instant' });
   }
 }
+let outing;
 function draw() {
+  outing?.draw();
   field = Sky.chart(state);
   const { total, stars, found, page, pages, slots, next } = field;
   state.page = page;
@@ -503,4 +505,5 @@ if (village) {
   state.total = village.total;
   state.repos = village.repos;
 }
+outing = VillageOuting.mount('sky', village, () => ({ lang, user, total: state.total }));
 ui();

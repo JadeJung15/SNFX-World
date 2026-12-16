@@ -227,7 +227,9 @@ function findSpecies(i) {
   }
   meet(display.fish.find((n) => Aquarium.kind(n) === i));
 }
+let outing;
 function draw() {
+  outing?.draw();
   display = Aquarium.school(state.total, state.page);
   const { total, page, pages, counts, fish } = display;
   state.page = page;
@@ -438,4 +440,5 @@ if (village) {
   $('login').value = user;
   state.total = village.total;
 }
+outing = VillageOuting.mount('aquarium', village, () => ({ lang, user, total: state.total }));
 ui();

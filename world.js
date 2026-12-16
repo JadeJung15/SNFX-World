@@ -305,8 +305,9 @@
       sessionStorage.setItem(returnKey, JSON.stringify(snapshot()));
     } catch {}
   }
-  function href(a) {
-    return a.key + '/index.html?lang=' + state.lang + book.tail();
+  function href(a, id = studio.companion()) {
+    const withFriend = id && VillageLife.stops.includes(a.key) ? '&with=' + id : '';
+    return a.key + '/index.html?lang=' + state.lang + book.tail() + withFriend;
   }
   function cards() {
     const lang = state.lang,
@@ -382,6 +383,7 @@
     document.documentElement.lang = state.lang;
     if (panel.open) $('panelTitle').textContent = t[panel.dataset.view];
     book.heads();
+    studio.notice();
     near = null;
     refreshNear();
     updateRadar();
@@ -441,6 +443,7 @@
     panel.dataset.view = view;
     $('panelTitle').textContent = view === 'book' ? book.title() : t[view];
     if (view === 'book') book.open();
+    if (view === 'studio') studio.render();
     for (const s of panel.querySelectorAll('section')) s.hidden = s.id !== view;
     if (view === 'friends') {
       $('choices').replaceChildren(
@@ -472,7 +475,7 @@
     if (view === 'environment') climate();
     if (view === 'settings') $('fps').textContent = fps ? fps + ' FPS' : '…';
     if (view === 'atlas') {
-      art.map($('plan').getContext('2d'));
+      art.map($('plan').getContext('2d'), null, studio.decorations());
       $('position').style.left = (100 * player.x) / T.W + '%';
       $('position').style.top = (100 * player.y) / T.H + '%';
       $('coords').textContent = round(player.x) + ' · ' + round(player.y);
@@ -494,7 +497,8 @@
     panel.scrollTop = 0;
     sound.sound('tap');
   }
-  for (const b of document.querySelectorAll('[data-panel]')) b.onclick = () => show(b.dataset.panel);
+  for (const b of document.querySelectorAll('[data-panel]'))
+    b.onclick = () => (b.id === 'atelier' ? studio.open() : show(b.dataset.panel));
   $('close').onclick = dismiss;
   panel.onclose = () => {
     previous = 0;
@@ -557,12 +561,12 @@
   function updateRadar() {
     miniTime = timer;
     if (ready) {
-      art.map(mini, player);
+      art.map(mini, player, studio.decorations());
       // The camera stops at the edge of the village. Keep the player visible under corner controls.
       const scale = canvas.clientWidth / canvas.width;
       const x = (player.x - cam.x) * scale,
         y = (player.y - cam.y - 21) * scale;
-      for (const id of ['choose', 'mini', 'steer', 'tools', 'arrival', 'myWorld']) {
+      for (const id of ['choose', 'mini', 'steer', 'tools', 'arrival', 'myWorld', 'atelier']) {
         const control = $(id);
         if (control.hidden) continue;
         const r = control.getBoundingClientRect();
@@ -583,6 +587,11 @@
     if (next === near) return;
     near = next;
     $('arrival').hidden = !near;
+    $('bond').hidden = !near || !!near.door || visit.guest;
+    $('bond').textContent =
+      near?.id === 'courier'
+        ? VillageOuting.word('편지|Mail|手紙', state.lang)
+        : VillageOuting.word('친구|Friends|仲間', state.lang);
     if (near) {
       $('hint').hidden = true;
       $('near').textContent = near.door ? 'SNFX-' + near.name : nameOf(near.id);
@@ -634,12 +643,26 @@
     player.greeting = 2;
     player.dir = 'down';
     $('speech').textContent =
-      nameOf(near.id) + ' · ' + book.talk(near.id, t.talk[T.friends.indexOf(near.id)]);
+      nameOf(near.id) +
+      ' · ' +
+      ((near.id === 'courier' && studio.courier()) ||
+        book.talk(near.id, t.talk[T.friends.indexOf(near.id)])) +
+      studio.talk(near.id);
     $('speech').hidden = false;
     sound.sound('greet');
     canvas.focus({ preventScroll: true });
   }
   $('action').onclick = act;
+  $('bond').onclick = () => {
+    if (near?.id) studio.open(near.id === 'courier' ? 2 : 1, T.friends.indexOf(near.id));
+  };
+  let speechEnd = 0;
+  function speak(message) {
+    if (talking) return;
+    $('speech').textContent = message;
+    $('speech').hidden = false;
+    speechEnd = timer + 3.3;
+  }
   function go(to) {
     stop();
     $('hint').hidden = true;
@@ -653,6 +676,10 @@
   canvas.onpointerdown = (ev) => {
     if (ev.button !== 0 || panel.open || !ready) return;
     canvas.focus({ preventScroll: true });
+    if (studio.editing()) {
+      studio.down(ev);
+      return;
+    }
     const q = canvasPoint(ev, canvas, canvas.width, canvas.height);
     q.x += round(cam.x);
     q.y += round(cam.y);
@@ -689,6 +716,10 @@
   }
   window.addEventListener('keydown', (ev) => {
     if (panel.open || ev.altKey || ev.ctrlKey || ev.metaKey || !ready) return;
+    if (studio.editing()) {
+      studio.hotkey(ev);
+      return;
+    }
     if (movement.includes(ev.code)) {
       ev.preventDefault();
       keys.add(ev.code);
@@ -772,6 +803,7 @@
       if (panel.open) dismiss();
       previous = 0;
       sound.pause(false);
+      studio.sync();
       try {
         sessionStorage.removeItem(returnKey);
       } catch {}
@@ -838,7 +870,14 @@
       if (dirty && idle > 0.15) save();
       if (idle > 0.45 && !dx && !dy && T.entrance(player)) player.dir = 'down';
     }
+    if (!talking && timer > speechEnd) $('speech').hidden = true;
+    studio.tick(dt);
     for (const n of npcs) {
+      n.affinity = studio.affinity(n.id);
+      if (studio.tags(n.id)) {
+        n.seated = false;
+        continue;
+      }
       if (!player.moving && !n.steppingAside) makeRoom(n);
       if (n.steppingAside) {
         T.advance(n, dt, 0, 0, false, 102);
@@ -858,6 +897,7 @@
         n.moving = false;
         continue;
       }
+      if (studio.atRest(n, dt)) continue;
       n.wait -= dt;
       if (n.wait > 0 || T.distance(n, player) < 46) {
         n.moving = false;
@@ -894,12 +934,21 @@
     const zoom = Math.max(w / 872, h / 505, w > 820 ? 1.5 : 1.35);
     canvas.width = Math.min(T.W, round(w / zoom));
     canvas.height = Math.min(T.H, round(h / zoom));
-    pan(0);
+    if (!studio.editing()) pan(0);
+    else studio.tick(0);
     redraw();
   }
   function redraw() {
     if (!ready) return;
-    art.draw(cam, [player, ...npcs], reduce.matches ? 1 : timer, state, player.path.at(-1), book.progress());
+    art.draw(
+      cam,
+      [player, ...npcs],
+      reduce.matches ? 1 : timer,
+      state,
+      player.path.at(-1),
+      book.progress(),
+      studio,
+    );
     if (timer - miniTime > 0.1) updateRadar();
   }
   function loop(now) {
@@ -919,8 +968,10 @@
     const dt = previous ? Math.min((now - previous) / 1000, 0.08) : 0;
     timer += dt;
     previous = now;
-    update(dt);
-    pan(dt);
+    if (!studio.editing()) {
+      update(dt);
+      pan(dt);
+    } else studio.tick(dt);
     redraw();
   }
   function visitors() {
@@ -949,6 +1000,7 @@
     state,
     (celebrate) => {
       visitors();
+      studio.sync();
       art.invalidate();
       redraw();
       updateRadar();
@@ -963,8 +1015,28 @@
       go(T.places.find((a) => a.key === key).door);
     },
   );
+  const studio = VillageStudio.create({
+    state,
+    book,
+    player,
+    npcs: () => npcs,
+    canvas,
+    cam,
+    sound,
+    show,
+    dismiss,
+    stop,
+    visit,
+    speak,
+    goOut: (key, id) => {
+      departure();
+      location.assign(href({ key }, id));
+    },
+  });
+  book.connect(studio);
   spawn();
   visitors();
+  studio.sync();
   headsUp();
   ready = true;
   resize();

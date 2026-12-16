@@ -1,4 +1,4 @@
-# 🦊 SNFX World 2.1
+# 🦊 SNFX World 2.2
 
 [![Bori, Nabi, Mochi and Dubu on a picnic](art/world.svg)](https://jadejung15.github.io/SNFX-World/)
 
@@ -7,6 +7,20 @@
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
 [월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 농장에서 친구들과 작물을 수확하고, 밤에는 천문대에서 나만의 별자리를 만날 수 있어요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+
+## 💌 Village studio · 마을 공방 · 村の工房
+
+[Visit a decorated demo village](https://jadejung15.github.io/SNFX-World/?lang=ko&visit=&town=%EB%B3%84%EA%BD%83+%EB%A7%88%EC%9D%84&preview=42&plan=25B4A6gu07By38BWv9ZW4AC4TAiOhDyu) · [Open your own studio](https://jadejung15.github.io/SNFX-World/?lang=en)
+
+마을 공방에서 장식을 골라 민트색 칸에 놓아 보세요. 친구 탭에서 선물을 건네고 함께 걸으면 밤이가 편지를 배달합니다. 체험과 GitHub 계정의 기록은 따로 보관합니다.
+
+村の工房で飾りを選び、緑のマスに置きましょう。仲間とお散歩したりプレゼントを贈ったりすると、バムが手紙を届けます。体験とGitHubの記録は別々です。
+
+- **Decor** offers 60 collectibles. Ten are ready to place. Your best village XP unlocks another 46, including all nine destination themes. Each friend's statue unlocks at eight hearts. A new high score or friendship level grants a unique piece only once.
+- **Place** a preview on a mint square with a tap, click or drag. Drag toward an edge to scroll, or pan the map without a selection. Rotate with Turn or R. Tap an existing object to move or store it. Placement, storage, undo and redo save immediately. Selecting Done with a valid preview also places it. Gold marks show your decorations on the map.
+- **Friends** can greet, talk and walk with you. To take your current character for a walk, switch to another playable friend first. Bring flowers from Garden, cookies or cake from Cafe and harvested produce from Farm. Join a friend at Aquarium, Train, Sky or Room. Use the companion row below the scene when entering from the village.
+- **Memories and mail** stay with each friend. Each of ten activities awards hearts once per friend per local day. Walk together for about 85 game pixels to earn the walk memory. Friendship never decays. Bori loves strawberry cake, Nabi loves flowers, Mochi loves carrots and Dubu loves cookies. Check Bam’s mailbox at levels 2 through 5.
+- **Backup** exports a local JSON file for the current profile or demo. Import checks the owner, coordinates and rewards before asking to replace the layout. Friendship progress, best XP and daily stamps merge by maximum. This covers the 2.2 journal only. Earlier movement preferences, GitHub cache and Farm care stay separate. The previous journal is kept for automatic recovery under `snfx-world:2.2:`. Store your export offline before clearing browser data.
 
 ## Explore the village
 
@@ -34,8 +48,8 @@ Select the sprout above the square. Try growing a demo village from the first se
 - Each public commit found by GitHub search adds 1 XP. Each public repository adds 3 XP and each star received adds 2 XP. A player can reach all ten decoration tiers with commits alone. A mail carrier starts visiting at level 4. Stars also have their own optional achievement.
 - Counts reflect the last successful lookup. GitHub indexing can lag and public activity can go down. Stars cover up to 500 recently pushed public repositories owned by the account. Sky uses the first 100. Profile and Train skip forks and archived projects among those 100.
 - One read normally takes three unauthenticated API calls. Additional repository pages and a single retry for incomplete commit searches can add calls. Returning within 15 minutes reuses the local snapshot. Use Refresh for an immediate update. When a request fails, the last valid snapshot stays available.
-- Owner snapshots and a recovery copy use `snfx-world:2.1:home:` in local storage. A visitor link includes only language, public login and village name. Visits use separate tab storage and leave local walk and Farm saves alone. Sharing a link does not synchronize private preferences.
-- The Share tab exports a self-contained `snfx-world.svg` with all nine places and four friends. Commit it next to your profile README and paste the supplied Markdown. Download a new postcard to reflect later growth. The linked village fetches public activity when visited.
+- Owner snapshots and a recovery copy use `snfx-world:2.1:home:` in local storage. A visitor link carries language, village name, a compact read-only layout and either a public login or demo count. Recreate the link after editing. No letters, daily stamps or friendship totals are embedded in the link. Visits use separate tab storage and leave local walk and Farm saves alone. Sharing a link does not synchronize private preferences.
+- The Share tab exports a self-contained `snfx-world.svg` with all nine places, four friends, friendship hearts and placed keepsakes arranged for the postcard. Commit it next to your profile README and paste the supplied Markdown. Download a new postcard to reflect later growth. The linked village fetches public activity when visited.
 
 ## 🍓 Pick a place
 
@@ -207,8 +221,8 @@ The export preserves the scene at download time. CSS motion remains available wh
 
 ## Development
 
-The village uses plain Canvas 2D and Web Audio. `village/town.js` owns the walkable map, routing and save validation. `world.js` connects inputs, visits and translations. `village/paint.js` draws scenery in depth order and `village/sound.js` schedules the music. `village/growth.js` checks public data, handles storage and computes progress. `village/book.js` controls the collection and sharing screens. `village/postcard.js` renders the SVG. Decorations use stable place keys and leave collision geometry unchanged.
+The village uses plain Canvas 2D and Web Audio. `village/town.js` owns the walkable map, routing and save validation. `world.js` connects inputs, visits and translations. `village/paint.js` draws scenery in depth order and `village/sound.js` schedules the music. `village/growth.js` checks public data, handles storage and computes progress. `village/book.js` controls the collection and sharing screens. `village/postcard.js` renders the SVG. `village/tiles.js` supplies the pixel art for the game and the SVG. `village/life.js` validates placements, rewards and backups. `village/studio.js` handles editing and friend interactions. `village/outing.js` connects destination scenes. Decorations use stable place keys and leave collision geometry unchanged.
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs village/life.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

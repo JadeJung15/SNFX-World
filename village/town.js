@@ -244,6 +244,18 @@
     for (let y = Math.max(0, Math.floor(b.y - 4)); y < Math.min(H, Math.ceil(b.y + b.h + 4)); y++)
       grid.fill(1, y * W + x, y * W + end);
   }
+  const fixed = blocks.length,
+    terrain = grid.slice();
+  const fixedFree = (x, y) => x >= 26 && x < W - 26 && y >= 48 && y < 758 && !terrain[y * W + x];
+  // Keep the original grid stable for preview checks, including moves and undo.
+  function decorate(footprints) {
+    blocks.length = fixed;
+    grid.set(terrain);
+    for (const { x, y, w, h } of footprints) {
+      blocks.push({ x, y, w, h, type: 'decor' });
+      for (let row = y - 4; row < y + h + 4; row++) grid.fill(1, row * W + x - 6, row * W + x + w + 6);
+    }
+  }
   function free(x, y) {
     return x >= 26 && x < W - 26 && y >= 48 && y < 758 && !grid[Math.round(y) * W + Math.round(x)];
   }
@@ -419,6 +431,8 @@
     benches,
     blocks,
     free,
+    fixedFree,
+    decorate,
     clear,
     distance,
     route,

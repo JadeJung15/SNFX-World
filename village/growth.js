@@ -222,17 +222,20 @@
     const name = query.get(guest ? 'visit' : 'world') || '';
     const town = clean(query.get('town'), 18);
     const params = new URLSearchParams();
-    const sample =
-      !guest && !name && /^\d{1,5}$/.test(query.get('sample'))
-        ? Math.min(10000, Number(query.get('sample')))
-        : null;
+    const raw = query.get(guest ? 'preview' : 'sample');
+    const sample = !name && /^\d{1,5}$/.test(raw) ? Math.min(10000, Number(raw)) : null;
+    const rawPlan = query.get('plan');
+    const plan = guest && rawPlan && /^[\w-]{1,240}$/.test(rawPlan) ? rawPlan : '';
     if (guest) {
       params.set('visit', valid(name) ? name : '');
       if (town) params.set('town', town);
+      if (plan) params.set('plan', plan);
+      if (sample !== null) params.set('preview', sample);
     } else if (valid(name)) params.set('world', name);
     else if (sample !== null) params.set('sample', sample);
     return {
       guest,
+      plan,
       sample,
       user: valid(name) ? name : '',
       town,

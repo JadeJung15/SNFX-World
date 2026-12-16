@@ -429,7 +429,9 @@ function showFarm() {
   if ($('stage').getBoundingClientRect().top < 0)
     $('stage').scrollIntoView({ block: 'start', behavior: state.animated ? 'smooth' : 'instant' });
 }
+let outing;
 function draw(message) {
+  outing?.draw();
   const f = Farm.farm(state);
   $('stage').innerHTML = Farm.scene(state);
   $('stage').firstElementChild.setAttribute(
@@ -662,4 +664,5 @@ if (village) {
   $('login').value = user;
   restore(village.total);
 }
+outing = VillageOuting.mount('farm', village, () => ({ lang, user, total: state.total, picked: Farm.farm(state).picked }));
 ui();

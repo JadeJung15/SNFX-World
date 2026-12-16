@@ -1,0 +1,99 @@
+.outing {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px;
+  background: #fff1cc;
+  border: 2px solid #a96f5d;
+  border-radius: 14px;
+  color: #52334b;
+  margin: 10px 0;
+  font:
+    700 14px/1.4 system-ui,
+    sans-serif;
+}
+.outing[hidden],
+.outing [role='status']:empty {
+  display: none;
+}
+.outing select,
+.outing button {
+  font: inherit;
+  padding: 7px 10px;
+  border: 2px solid #945943;
+  background: white;
+  color: #52334b;
+  border-radius: 10px;
+  min-height: 40px;
+  max-width: 100%;
+}
+.outing button {
+  background: #7050be;
+  color: white;
+  border-color: #483275;
+  box-shadow: inset 0 -3px #52329d;
+  cursor: pointer;
+}
+.outing button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.outingFace svg {
+  width: 36px;
+  height: 34px;
+  display: block;
+}
+.outing [role='status'] {
+  width: 100%;
+  text-align: center;
+}
+.outingPair {
+  position: absolute;
+  bottom: calc(100% + 15px);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 14px;
+  background: #fff8dafa;
+  border: 2px solid #52334b;
+  box-shadow: 0 4px #52334b60;
+  border-radius: 26px;
+  color: #ea476d;
+  pointer-events: none;
+  z-index: 2;
+}
+.outingPair svg {
+  width: 50px;
+  height: 50px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .outingPair svg,
+  .outingPair b {
+    animation: outingBounce 0.5s alternate ease-in-out infinite;
+  }
+  .outingPair b {
+    animation-delay: -0.25s;
+  }
+}
+@keyframes outingBounce {
+  to {
+    transform: translateY(-5px) scale(1.08);
+  }
+}
+@media (max-width: 500px) {
+  .outing {
+    font-size: 12px;
+    gap: 4px;
+    padding: 7px 4px;
+  }
+  .outing button,
+  .outing select {
+    padding: 6px;
+  }
+  .outingFace svg {
+    width: 30px;
+  }
+}

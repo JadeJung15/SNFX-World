@@ -255,7 +255,9 @@ function recipe() {
   $('method').textContent = entry?.[2] || t.emptyRecipe;
   $('serve').hidden = !entry;
 }
+let outing;
 function draw() {
+  outing?.draw();
   const { total, level, guests } = Cafe.service(state.total, state.special);
   const count = total.toLocaleString(lang);
   $('stage').innerHTML = Cafe.scene(state);
@@ -469,4 +471,5 @@ if (village) {
   $('login').value = user;
   state.total = village.total;
 }
+outing = VillageOuting.mount('cafe', village, () => ({ lang, user, total: state.total }));
 ui();

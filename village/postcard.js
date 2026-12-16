@@ -3,7 +3,17 @@
   'use strict';
   const pet = typeof module !== 'undefined' ? require('../pet/pet.js') : root.Pet;
   const escape = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  function postcard({ name, source, level, stage, places, season = 'spring', time = 'day' }) {
+  function postcard({
+    name,
+    source,
+    level,
+    stage,
+    places,
+    season = 'spring',
+    time = 'day',
+    layout = [],
+    bonds = [],
+  }) {
     const night = time === 'night',
       sunset = time === 'sunset',
       snow = season === 'winter',
@@ -336,6 +346,63 @@
     text(256, 22, name, white, 11);
     text(256, 33, 'Lv. ' + level + '   ·   ' + source, gold, 7);
     for (const x of [247 - half, 265 + half]) star(x, 22, gold);
+    for (const [i, n] of bonds.entries())
+      if (n > 0) {
+        for (let j = 0; j < Math.min(5, n); j++) {
+          const x = 179 + i * 44 + j * 5;
+          b(x, 218, 1, 2, '#ff7692');
+          b(x + 2, 218, 1, 2, '#ff7692');
+          b(x + 1, 219, 1, 2, white);
+        }
+      }
+    if (layout.length) {
+      const tiles = typeof module !== 'undefined' ? require('./tiles.js') : root.VillageTiles;
+      const featured = Math.min(layout.length, 8);
+      const rows = Math.ceil((layout.length - featured) / 16),
+        height = 232 + rows * 31;
+      s = s.replace('512 232"', '512 ' + height + '"').replace('height="464"', 'height="' + height * 2 + '"');
+      for (let row = 0; row < rows; row++) {
+        const y = 232 + row * 31;
+        b(0, y, 512, 31, night ? '#25255d' : '#609456');
+        b(0, y + 26, 512, 5, wood);
+        b(0, y + 26, 512, 2, cream);
+        for (let x = 5; x < 512; x += 29) star(x, y + 6 + (x % 13), gold);
+      }
+      const sorted = [...layout].sort((a, b) => a.x - b.x || a.y - b.y);
+      sorted.forEach(({ i, r, x, y }, index) => {
+        const pos = index - featured,
+          row = Math.floor(pos / 16),
+          size = Math.min(16, sorted.length - featured - row * 16);
+        const left = Math.ceil(featured / 2),
+          right = featured - left;
+        const u =
+            pos < 0
+              ? index < left
+                ? 77 - 19 * left + 38 * index
+                : 423 - 19 * right + 38 * (index - left)
+              : 256 - 16 * size + (pos % 16) * 32 + 4,
+          v = pos < 0 ? 178 : 234 + row * 31;
+        if (pos < 0) b(u + 1, 211, 32, 3, '#347961');
+        s +=
+          '<g id="decor-' +
+          i +
+          '" transform="translate(' +
+          u +
+          ' ' +
+          v +
+          ') scale(' +
+          (pos < 0 ? 1.5 : 1) +
+          ')"><title>' +
+          escape(tiles.names(i, 'en')) +
+          ' · ' +
+          x +
+          ', ' +
+          y +
+          '</title>';
+        for (const [a, c, w, h, color] of tiles.tile(i, r)) b(a, c, w, h, color);
+        s += '</g>';
+      });
+    }
     return s + '</svg>';
   }
   if (typeof module !== 'undefined') module.exports = postcard;

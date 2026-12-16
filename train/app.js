@@ -218,7 +218,9 @@ function status() {
   for (const id of ['login', 'load', 'export', 'grow', 'empty']) $(id).disabled = !!pending;
 }
 
+let outing;
 function draw() {
+  outing?.draw();
   const { total, km, unlocked, serial, region, station, repo, next } = Train.journey(state);
   const stop = Train.stops[region];
   const name = t.places[region];
@@ -443,4 +445,5 @@ if (village) {
   state.total = village.total;
   state.repos = village.repos;
 }
+outing = VillageOuting.mount('train', village, () => ({ lang, user, total: state.total }));
 ui();

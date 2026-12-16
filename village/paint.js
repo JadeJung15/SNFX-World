@@ -959,6 +959,7 @@
         box(u - 2, -15 + sway, 6, 3, i === 1 ? '#68639d' : white);
       }
     }
+    if (a.seated) g.translate(0, -8);
     for (const dir of [-1, 1]) {
       const foot = round(step * dir * (a.running ? 6 : 4));
       frame(
@@ -971,7 +972,7 @@
         1,
       );
     }
-    g.translate(0, -hop);
+    g.translate(0, -hop - (a.seated ? 2 : 0));
     frame(-10, -17, 21, 14, c);
     cut(-6, -13, 13, 8, white);
     for (let j of [-1, 1])
@@ -1027,6 +1028,13 @@
         box(n - 5, v + n, 11 - 2 * n, 1, '#ffe057');
       }
     }
+    if (!main && !back && (a.affinity >= 3 || a.greeting > 1.4)) {
+      for (const d of [-1, 1]) box(d * 10 - 2, -20 - hop, 4, 2, '#ff8998');
+      if (a.affinity >= 4 && a.greeting > 0) {
+        star(21, -38, '#ffe37c', 3);
+        star(-22, -31, white, 2);
+      }
+    }
     if (a.greeting > 0) {
       const v = -65 - round((2 - a.greeting) * 6);
       cut(-6, v, 6, 6, rose, 1);
@@ -1070,7 +1078,7 @@
       }
     }
   }
-  function weather(x, y, t, settings, player) {
+  function weather(x, y, t, settings, player, decor) {
     const w = g.canvas.width,
       h = g.canvas.height,
       night = settings.time === 'night';
@@ -1096,6 +1104,7 @@
           glow(u, v, 34);
         }
       glow(576, 333, 40);
+      for (const p of decor) if (VillageTiles.lit.includes(p.i)) glow(p.x, p.y - 21, 30);
     }
     function glow(u, v, r) {
       if (u < x - r || v < y - r || u > x + w + r || v > y + h + r) return;
@@ -1205,8 +1214,17 @@
       for (const a of parts) a.paint(1);
       mini = g.canvas;
     }
-    function map(ctx, player) {
+    function map(ctx, player, decor = []) {
       ctx.drawImage(mini, 0, 0, ctx.canvas.width, ctx.canvas.height);
+      for (const p of decor) {
+        const x = round((p.x * ctx.canvas.width) / T.W),
+          y = round((p.y * ctx.canvas.height) / T.H);
+        const radius = player ? 2 : 4;
+        ctx.fillStyle = ink;
+        ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+        ctx.fillStyle = '#ffe363';
+        ctx.fillRect(x - radius + 1, y - radius + 1, 2 * radius - 2, 2 * radius - 2);
+      }
       if (!player) return;
       const u = round((player.x * ctx.canvas.width) / T.W),
         v = round((player.y * ctx.canvas.height) / T.H),
@@ -1222,7 +1240,8 @@
         ctx.fill();
       }
     }
-    function draw(cam, actors, t, s, target, progress) {
+    function draw(cam, actors, t, s, target, progress, studio) {
+      const decor = studio.decorations();
       growth = progress;
       if (season !== s.season) prepare(s.season);
       const x = round(cam.x),
@@ -1247,6 +1266,16 @@
       const list = parts.filter(
         (a) => a.x + a.w / 2 >= x && a.x - a.w / 2 < x + w && a.y >= y - 35 && a.y - a.h < y + h,
       );
+      for (const p of decor)
+        if (p.x > x - 24 && p.x < x + w + 24 && p.y > y - 8 && p.y < y + h + 46) {
+          list.push({
+            x: p.x,
+            y: p.y,
+            w: 44,
+            h: 48,
+            paint: () => VillageTiles.paint(g, p, t, s.time === 'night'),
+          });
+        }
       actors.forEach((a, i) => list.push({ y: a.y, paint: () => animal(a, t, !i) }));
       list.sort((a, b) => a.y - b.y);
       const player = actors[0];
@@ -1259,7 +1288,8 @@
         o.paint(t, o.tree ? round(Math.sin(t * 1.7 + o.x * 0.011 + o.y * 0.01)) : 0);
         if (fade) g.globalAlpha = 1;
       }
-      weather(x, y, t, s, player);
+      weather(x, y, t, s, player, decor);
+      studio.draw(g, t);
     }
     return {
       draw,

@@ -81,8 +81,8 @@
       post: '마을 엽서',
       download: 'SVG 다운로드',
       share: '방문 링크',
-      linkHint: '아이디와 마을 이름이 링크에 담겨요. 방문자는 공개 기록을 불러와 둘러볼 수 있어요.',
-      demoShare: 'GitHub 아이디를 불러오면 방문 링크가 열려요.',
+
+      demoShare: '원래 마을에서 새 방문 링크를 만들어 주세요.',
       svgHint: '지금 보이는 엽서를 README와 같은 폴더에 올리고 아래 한 줄을 붙여 넣으세요.',
       guestName: '밤이',
       peek: '입구로 이동',
@@ -174,8 +174,8 @@
       post: 'Village postcard',
       download: 'Download SVG',
       share: 'Visit link',
-      linkHint: 'The link includes the username and village name. Visitors load public records only.',
-      demoShare: 'Load a GitHub username to share a visit link.',
+
+      demoShare: 'Open your own village to create a new visit link.',
       svgHint: 'Upload this snapshot next to your README and paste the line below.',
       guestName: 'Bam',
       peek: 'Walk there',
@@ -257,8 +257,8 @@
       post: '村の絵はがき',
       download: 'SVG 保存',
       share: '訪問リンク',
-      linkHint: 'リンクにはユーザー名と村の名前が入ります。訪問者は公開記録を読み込めます。',
-      demoShare: 'ユーザー名を読み込むと訪問リンクが使えます。',
+
+      demoShare: '自分の村で新しい訪問リンクを作ってください。',
       svgHint: 'この絵を README と同じ場所に置き、次の行を貼り付けてください。',
       guestName: 'バム',
       peek: '入口へ',
@@ -291,7 +291,8 @@
       guest = ctx.guest,
       store = G.store(guest);
     let user = guest ? ctx.user : store.active(),
-      data = store.cached(user) || G.demo(store.read('trial') ?? 42);
+      data = store.cached(user) || G.demo((guest ? ctx.sample : store.read('trial')) ?? 42);
+    let studio;
     let p = G.progress(data),
       tab = 0,
       busy = false,
@@ -454,6 +455,7 @@
         clearTimeout(timer);
         busy = false;
         heads();
+        if ($('panel').open && $('panel').dataset.view === 'studio') studio.render();
       }
     }
     function trial(total) {
@@ -504,10 +506,7 @@
         const leave = element('a', w.leave + ' ↗', 'bookAction');
         leave.href = '?lang=' + state.lang;
         page.append(
-          row(
-            leave,
-            button(w.retry, () => load(user, true)),
-          ),
+          row(leave, ...(user ? [button(w.retry, () => load(user, true))] : [])),
           element('p', w.guest, 'bookHint'),
         );
       }
@@ -582,7 +581,15 @@
     }
     function share(w) {
       const source = data.user ? 'SNFX World  /  @' + data.user : 'SNFX World  /  ' + w.demo;
-      const svg = VillagePostcard({ ...p, name: town(), source, season: state.season, time: state.time });
+      const extras = studio.postcard();
+      const svg = VillagePostcard({
+        ...p,
+        ...extras,
+        name: town(),
+        source,
+        season: state.season,
+        time: state.time,
+      });
       preview = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
       const pic = element('img', undefined, 'postcard');
       pic.alt = w.post;
@@ -592,14 +599,20 @@
       download.download = 'snfx-world.svg';
       let snippet = '![SNFX World](./snfx-world.svg)';
       page.append(pic, row(download));
-      if (data.user) {
+      if (data.user || ctx.sample !== null || !guest) {
         const url = new URL('https://jadejung15.github.io/SNFX-World/');
-        url.search = new URLSearchParams({ lang: state.lang, visit: data.user, town: town() }).toString();
+        url.search = new URLSearchParams({
+          lang: state.lang,
+          visit: data.user,
+          town: town(),
+          ...(!data.user ? { preview: data.total } : {}),
+          ...(extras.layout.length ? { plan: VillageLife.pack(extras.layout) } : {}),
+        }).toString();
         const link = element('a', w.share + ' ↗');
         link.href = url.href;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        page.append(row(input(w.share, url.href, true), link), element('p', w.linkHint, 'bookHint'));
+        page.append(row(input(w.share, url.href, true), link), element('p', studio.shareHint(), 'bookHint'));
         snippet = '[' + snippet + '](' + url.href + ')';
       } else page.append(element('p', w.demoShare, 'bookHint'));
       page.append(element('p', w.svgHint, 'bookHint'), input('README Markdown', snippet, true));
@@ -662,6 +675,7 @@
           stats.append(col);
         });
         page.append(stats);
+        studio.summary(page);
       }
       if (busy || failed || (notice && tab === 0))
         page.append(element('p', $('villageNote').textContent, failed ? 'bookError' : 'bookTip'));
@@ -677,7 +691,7 @@
     return {
       init() {
         heads();
-        if (guest && !user) {
+        if (guest && !user && ctx.sample === null) {
           message('invalid', true);
           heads();
         } else if (user && (!data.user || Date.now() - data.at > G.ttl)) load(user);
@@ -689,6 +703,10 @@
         banner.classList.toggle('has-news', failed);
         view();
       },
+      connect: (value) => {
+        studio = value;
+      },
+      snapshot: () => data,
       progress: () => p,
       title: () => words().my,
       guestName: () => words().guestName,

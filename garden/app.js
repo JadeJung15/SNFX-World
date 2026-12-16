@@ -194,7 +194,9 @@ function greet(i) {
   }
 }
 
+let outing;
 function draw() {
+  outing?.draw();
   const { total, visitors } = Garden.growth(state.total);
   $('stage').innerHTML = Garden.scene(state);
   const count = total.toLocaleString(lang);
@@ -371,4 +373,5 @@ if (village) {
   $('login').value = user;
   state.total = village.total;
 }
+outing = VillageOuting.mount('garden', village, () => ({ lang, user, total: state.total }));
 ui();

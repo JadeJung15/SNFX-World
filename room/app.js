@@ -196,7 +196,9 @@ function status() {
   $('notice').classList.toggle('error', problem >= 0);
   for (const id of ['login', 'load', 'export']) $(id).disabled = !!pending;
 }
+let outing;
 function draw() {
+  outing?.draw();
   period = Math.floor(Date.now() / 60000);
   $('stage').innerHTML = Room.scene(state);
   $('motion').textContent = state.animated ? t.pause : t.resume;
@@ -420,4 +422,5 @@ if (village) {
   $('login').value = user;
   state.total = village.total;
 }
+outing = VillageOuting.mount('room', village, () => ({ lang, user, total: state.total }));
 ui();
