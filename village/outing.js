@@ -114,6 +114,43 @@
               )
             : '');
       bar.replaceChildren(face, select, act, note);
+      const mate = s.fair.play.neighbors.friend;
+      if (mate >= 0) {
+        const member = document.createElement('button'),
+          ico = document.createElement('span');
+        ico.className = 'outingFace';
+        ico.innerHTML = Porch.face(mate);
+        const activity = [0, 2, 5, 1, 10, 4, 6][k],
+          d = L.day();
+        const verbs = [
+          '꽃 돌보기|Tend flowers|花の手入れ',
+          '차 마시기|Tea time|お茶を飲む',
+          '밭 돌보기|Tend crops|畑仕事',
+          '물고기 구경|Watch fish|魚を見る',
+          '기차 여행|Rail trip|列車の旅',
+          '별 관찰|Stargaze|星を見る',
+          '방 초대|Visit room|部屋へ招待',
+        ];
+        member.type = 'button';
+        member.append(
+          ico,
+          document.createTextNode(
+            tr(Neighbors.rows[mate].name) +
+              ' · ' +
+              tr(verbs[k]) +
+              (Neighbors.done(s.fair.play.neighbors, mate, d, activity + 8) ? ' ✓' : ''),
+          ),
+        );
+        member.onclick = () => {
+          const now = vault.load();
+          if (now.fair.play.neighbors.friend !== mate) return draw();
+          const result = Neighbors.track(now.fair.play, activity, d);
+          if (result) vault.save(now);
+          reply = tr(scenes[k]) + (result ? ' ♥ +' + result.delta : ' ✓');
+          draw();
+        };
+        bar.insertBefore(member, note);
+      }
       if (place === 'garden') {
         const water = document.createElement('button');
         water.type = 'button';

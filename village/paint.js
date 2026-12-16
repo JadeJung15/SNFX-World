@@ -177,7 +177,7 @@
     const rng = Pet.studio.random(9920);
     box(0, 0, T.W, T.H, pal[0]);
     for (let i = 0; i < 16000; i++) {
-      const x = rng() * T.W,
+      const x = rng() * T.west,
         y = rng() * T.H;
       if (i < 1100) {
         cut(x, y, 12 + round(rng() * 42), 6 + round(rng() * 12), pal[1], 3);
@@ -292,7 +292,7 @@
       flower(x - 2, y - 5, '#ffa1b9', 2);
     }
     for (let j = 0; j < 410; j++) {
-      const x = round(rng() * T.W),
+      const x = round(rng() * T.west),
         y = round(rng() * 755);
       if (
         !T.free(x, y) ||
@@ -331,6 +331,7 @@
         }
       }
     }
+    Porch.ground(g, scene.home.neighbors, { season, time: scene.time });
     box(0, 765, T.W, 59, '#826268');
     box(0, 768, T.W, 53, '#c89172');
     for (let i = 0; i < T.W; i += 10) {
@@ -1126,6 +1127,11 @@
           glow(u, v, 34);
         }
       for (const a of T.street) for (const side of [-1, 1]) glow(a.x + side * 43, a.y - 30, 31);
+      for (const a of T.plots) {
+        if (a.lot < 8 || scene.home.neighbors.homes[a.lot - 8] >= 0)
+          for (const dx of [-25, 25]) glow(a.x + dx, a.y - 25, 19);
+        if (scene.home.neighbors.streets[a.region] & 16 && a.lot % 2 === 0) glow(a.x + 68, a.y - 38, 29);
+      }
       glow(576, 333, 40);
       for (const p of decor) if (VillageTiles.lit.includes(p.i)) glow(p.x, p.y - 21, 30);
     }
@@ -1172,6 +1178,7 @@
       parts = [],
       mini,
       season;
+    let painted;
     function prepare(s) {
       season = s;
       pal = palettes[s];
@@ -1196,6 +1203,15 @@
       function layer(x, y, w, h, fn, tree = false) {
         parts.push({ x, y, w, h, tree, paint: cache(x - w / 2, y - h + 12, w, h, fn) });
       }
+      for (const plot of T.plots) {
+        const asset = Porch.facade(plot, scene.home.neighbors, { season: s, time: scene.time });
+        layer(plot.x, plot.y, 134, 126, () => VillageGoods.paint(g, asset, plot.x, plot.y));
+      }
+      for (const { x, y } of T.districts)
+        for (const dx of [8, 144, 432, 562])
+          for (const dy of [79, 250]) {
+            layer(x + dx, y + dy, 80, 92, () => drawTree(x + dx, y + dy, 0.76, x + dx + y + dy), true);
+          }
       for (const a of T.piers)
         parts.push({
           ...a,
@@ -1306,10 +1322,21 @@
       for (const a of parts) a.paint(1);
       mini = g.canvas;
     }
-    function map(ctx, player, decor = []) {
-      ctx.drawImage(mini, 0, 0, ctx.canvas.width, ctx.canvas.height);
+    function map(ctx, player, decor = [], east = player?.x >= T.west, residents = []) {
+      const offset = east ? T.west : 0;
+      ctx.drawImage(mini, offset, 0, T.west, T.H, 0, 0, ctx.canvas.width, ctx.canvas.height);
+      for (const a of residents) {
+        if (a.inside) continue;
+        ctx.fillStyle = '#563258';
+        const x = Math.round(((a.x - offset) * ctx.canvas.width) / T.west),
+          y = Math.round((a.y * ctx.canvas.height) / T.H);
+        const r = player ? 2 : 7;
+        ctx.fillRect(x - r, y - r, 2 * r + 1, 2 * r + 1);
+        ctx.fillStyle = cream;
+        ctx.fillRect(x - r + 1, y - r + 1, 2 * r - 1, 2 * r - 1);
+      }
       for (const p of decor) {
-        const x = round((p.x * ctx.canvas.width) / T.W),
+        const x = round(((p.x - offset) * ctx.canvas.width) / T.west),
           y = round((p.y * ctx.canvas.height) / T.H);
         const radius = player ? 2 : 4;
         ctx.fillStyle = ink;
@@ -1319,7 +1346,7 @@
       }
       for (const p of scene.spots) {
         if (p.found || p.id === 6) continue;
-        const x = round((p.x * ctx.canvas.width) / T.W),
+        const x = round(((p.x - offset) * ctx.canvas.width) / T.west),
           y = round((p.y * ctx.canvas.height) / T.H),
           r = player ? 3 : 6;
         ctx.fillStyle = ink;
@@ -1331,7 +1358,7 @@
         ctx.fillRect(x - r, y - 1, 2 * r, 2);
       }
       if (!player) return;
-      const u = round((player.x * ctx.canvas.width) / T.W),
+      const u = round(((player.x - offset) * ctx.canvas.width) / T.west),
         v = round((player.y * ctx.canvas.height) / T.H),
         r = Math.max(6, ctx.canvas.width / 90);
       for (const [size, color] of [
@@ -1345,11 +1372,23 @@
         ctx.fill();
       }
     }
-    function draw(cam, actors, t, s, target, progress, studio, festival) {
+    function draw(cam, actors, t, s, target, progress, studio, festival, residents = []) {
       scene = { ...festival, time: s.time, home: studio.journal().fair.play, lang: s.lang };
       const decor = studio.decorations();
       growth = progress;
-      if (season !== s.season) prepare(s.season);
+      const key = scene.home.neighbors;
+      if (
+        !painted ||
+        painted.rev !== key.rev ||
+        painted.owner !== studio.journal().owner ||
+        painted.time !== s.time ||
+        season !== s.season
+      ) {
+        const layout = Neighbors.pack(key);
+        if (!painted || painted.layout !== layout || painted.time !== s.time || season !== s.season)
+          prepare(s.season);
+        painted = { layout, rev: key.rev, owner: studio.journal().owner, time: s.time };
+      }
       const x = round(cam.x),
         y = round(cam.y),
         w = canvas.width,
@@ -1383,6 +1422,17 @@
           });
         }
       VillageParade.plaza(g, t, scene, s.time === 'night', list);
+      for (const a of residents)
+        if (a.visible && !a.inside)
+          list.push({
+            y: a.y,
+            paint: () => Porch.paintActor(g, a, scene.home.neighbors, s, t, scene.theme >= 0),
+          });
+      for (const { x: u, y: v } of T.districts) {
+        if (u > x + w || u + 576 < x) continue;
+        for (let j = 0; j < 19; j++)
+          box(u + 274 + ((j * 13 + Math.floor(t * 6)) % 19), v + 10 + ((j * 37) % 347), 7, 1, '#ffffe688');
+      }
       actors.forEach((a, i) => list.push({ y: a.y, paint: () => animal(a, t, !i) }));
       list.sort((a, b) => a.y - b.y);
       const player = actors[0];

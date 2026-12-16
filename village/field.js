@@ -330,6 +330,10 @@
           add('sold', j, n);
         }
         break;
+      case 'neighbor':
+        if (bag(s, i) < 1) return null;
+        add('spent', i);
+        break;
       case 'gift':
       case 'eat':
       case 'order':

@@ -188,6 +188,12 @@
         if (!r) return false;
         if (op === 'install' && data.i < 294) q.wish = q.wish.filter((i) => i !== C.craftTarget(data.i));
         q.field = r.next;
+        if (op === 'catch' || op === 'gather' || op === 'make')
+          Neighbors.track(
+            q,
+            op === 'catch' ? 7 : op === 'gather' ? 11 : data.i < 244 ? 8 : 15,
+            VillageLife.day(),
+          );
         if (r.points) cur.hearts[friend] = Math.min(99999, cur.hearts[friend] + r.points);
         return true;
       });

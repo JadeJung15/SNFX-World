@@ -395,6 +395,7 @@
     living.notice();
     trips.notice();
     explore.notice();
+    parish.notice();
     near = null;
     refreshNear();
     updateRadar();
@@ -459,6 +460,7 @@
     $('panelTitle').textContent = view === 'book' ? book.title() : t[view];
     if (view === 'book') book.open();
     if (view === 'studio') studio.render();
+    if (view === 'parish') parish.render();
     if (view !== 'living') living.close();
     if (view !== 'explore') explore.close();
     else explore.render();
@@ -497,8 +499,14 @@
     if (view === 'environment') climate();
     if (view === 'settings') refreshFPS();
     if (view === 'atlas') {
-      art.map($('plan').getContext('2d'), null, studio.decorations());
-      $('position').style.left = (100 * player.x) / T.W + '%';
+      art.map($('plan').getContext('2d'), null, studio.decorations(), false, parish.all());
+      art.map($('plan27').getContext('2d'), null, [], true, parish.all());
+      parish.atlas();
+      $('position').hidden = player.x >= T.west;
+      $('position27').hidden = player.x < T.west;
+      $('position27').style.left = (100 * (player.x - T.west)) / T.west + '%';
+      $('position27').style.top = (100 * player.y) / T.H + '%';
+      $('position').style.left = (100 * player.x) / T.west + '%';
       $('position').style.top = (100 * player.y) / T.H + '%';
       $('coords').textContent = round(player.x) + ' · ' + round(player.y);
       $('walkTip').textContent = t.walkTip;
@@ -522,7 +530,7 @@
             dismiss();
             go(a.door);
           });
-          b.style.left = (100 * a.x) / T.W + '%';
+          b.style.left = (100 * a.x) / T.west + '%';
           b.style.top = (100 * (a.y - 54)) / T.H + '%';
           if (T.entrance(player) === a) b.setAttribute('aria-current', 'location');
           return b;
@@ -585,6 +593,7 @@
     if (a?.exp) return explore.label(a.exp);
     if (a?.shop !== undefined) return living.label(a.shop);
     if (a) return a.name;
+    if (player.x >= T.west) return parish.areaName(Commons.area(player));
     if (player.x > 1152) return living.label(-1);
     const { x, y } = player;
     return t.districts[
@@ -604,7 +613,7 @@
   function updateRadar() {
     miniTime = timer;
     if (ready) {
-      art.map(mini, player, studio.decorations());
+      art.map(mini, player, studio.decorations(), player.x >= T.west, parish.all());
       // The camera stops at the edge of the village. Keep the player visible under corner controls.
       const scale = canvas.clientWidth / canvas.width;
       const x = (player.x - cam.x) * scale,
@@ -621,6 +630,7 @@
         'hearth',
         'ramble',
         'expedition',
+        'neighbors',
       ]) {
         const control = $(id);
         if (control.hidden) continue;
@@ -643,26 +653,30 @@
       (entrance?.shop >= 6 ? null : entrance) ||
       fair.nearby() ||
       entrance ||
+      parish.near() ||
       npcs.find((n) => T.distance(player, n) < 55 && T.clear(player, n));
     if (next === near) return;
     near = next;
     $('arrival').hidden = !near;
-    $('bond').hidden = !near || !!near.door || near.event || visit.guest;
+    $('bond').hidden = !near || !!near.door || near.neighbor !== undefined || near.event || visit.guest;
     $('bond').textContent =
       near?.id === 'courier'
         ? VillageOuting.word('편지|Mail|手紙', state.lang)
         : VillageOuting.word('친구|Friends|仲間', state.lang);
     if (near) {
       $('hint').hidden = true;
-      $('near').textContent = near.event
-        ? fair.label(near.id)
-        : near.door
-          ? near.exp
-            ? explore.label(near.exp)
-            : near.shop !== undefined
-              ? living.label(near.shop)
-              : 'SNFX-' + near.name
-          : nameOf(near.id);
+      $('near').textContent =
+        near.lot !== undefined || near.neighbor !== undefined
+          ? parish.label(near)
+          : near.event
+            ? fair.label(near.id)
+            : near.door
+              ? near.exp
+                ? explore.label(near.exp)
+                : near.shop !== undefined
+                  ? living.label(near.shop)
+                  : 'SNFX-' + near.name
+              : nameOf(near.id);
       $('action').textContent = near.event
         ? VillageOuting.word('살펴보기|Explore|調べる', state.lang)
         : near.door
@@ -701,6 +715,7 @@
       fair.find(near.id);
       return;
     }
+    if (near.lot !== undefined || near.neighbor !== undefined) return parish.interact(near);
     if (near.exp) return explore.open(near.exp === 2 ? 'museum' : 'port');
     if (near.shop !== undefined) {
       living.enter(near.shop);
@@ -766,7 +781,7 @@
     const q = canvasPoint(ev, canvas, canvas.width, canvas.height);
     q.x += round(cam.x);
     q.y += round(cam.y);
-    if (fair.tap(q)) return;
+    if (fair.tap(q) || parish.tap(q)) return;
     const npc = npcs.find((n) => Math.abs(n.x - q.x) < 22 && n.y - q.y >= -6 && n.y - q.y < 44);
     if (npc) {
       if (near === npc) act();
@@ -959,6 +974,7 @@
     if (!talking && timer > speechEnd) $('speech').hidden = true;
     studio.tick(dt);
     fair.routine(dt);
+    parish.tick(dt);
     for (const n of npcs) {
       n.affinity = studio.affinity(n.id);
       if (studio.tags(n.id)) {
@@ -1036,6 +1052,7 @@
       book.progress(),
       studio,
       fair.scene(),
+      parish.all(),
     );
     if (timer - miniTime > 0.1) updateRadar();
   }
@@ -1043,6 +1060,7 @@
     requestAnimationFrame(loop);
     sound.tick();
     fair.clock();
+    if (!document.hidden && panel.open && panel.dataset.view === 'parish') parish.animate(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'trips') trips.tick(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'explore') explore.tick(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'living') living.tick(now);
@@ -1188,7 +1206,43 @@
     trips,
     redraw,
   });
-  studio.bind(fair, trips, explore);
+  const parish = VillageParish.create({
+    state,
+    studio,
+    visit,
+    player,
+    show,
+    dismiss,
+    go,
+    speak,
+    canvas,
+    cam,
+    art,
+    sound,
+    redraw,
+    canPlay: book.canEnter,
+    goOut: (key) => {
+      departure();
+      location.assign(href({ key }));
+    },
+    trips,
+    explore,
+    living,
+    fair,
+    resetNear: () => {
+      near = null;
+      $('arrival').hidden = true;
+    },
+    jump: (p) => {
+      dismiss();
+      stop();
+      Object.assign(player, { x: p.x, y: p.y });
+      pan(10);
+      save();
+      updateRadar();
+    },
+  });
+  studio.bind(fair, trips, explore, parish);
   book.connect(studio);
   spawn();
   visitors();

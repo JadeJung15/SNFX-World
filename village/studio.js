@@ -44,7 +44,7 @@
       bar = $('editBar'),
       guest = visit.guest,
       reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    let fair, trips, explore;
+    let fair, trips, explore, parish;
     let tab = 0,
       category = 0,
       selected = 1,
@@ -115,6 +115,7 @@
         const h = VillagePlay.unpack(visit.house);
         if (h) Object.assign(s.fair.play, h);
         s.fair.play.field.voyage = Voyage.unpack(visit.museum);
+        s.fair.play.neighbors = Neighbors.unpack(visit.neighbors);
         s.fair.play.field.display = TrailField.unpack(visit.display) || [-1, -1, -1];
       } else {
         const n = unlocked(),
@@ -180,6 +181,13 @@
       );
       page.append(b);
       fair.summary(page);
+      page.append(
+        btn(
+          tr('주민과 마을 |Neighbors |住民と村 ') + Neighbors.count(s.fair.play.neighbors) + ' / 40',
+          () => parish.open(),
+          'summary22',
+        ),
+      );
       const f = s.fair.play.field;
       page.append(
         btn(
@@ -207,7 +215,7 @@
     }
     function shareHint() {
       return tr(
-        '방문 링크에는 마을 이름과 장식 배치, 집 안팎과 코디, 전시품, 기증 목록, 배 색상, 축제 풍경과 공개 아이디 또는 체험 수치가 담겨요. 친구 기록과 편지는 공유하지 않아요.|Visits include your cottage, outfits, exhibits, donations, boat colors, festival, layout, village name and public login or demo count. Letters and friendship records stay private.|訪問リンクには村名、配置、家と衣装、展示品、寄贈、船の色、祭り、公開IDまたは体験の数値が入ります。手紙と親密度は非公開です。',
+        '방문 링크에는 마을 이름과 장식 배치, 집과 주민 배치, 코디, 전시품, 기증 목록, 배 색상, 축제 풍경과 공개 아이디 또는 체험 수치가 담겨요. 친구 기록과 편지는 공유하지 않아요.|Visits include resident lots, your cottage, outfits, exhibits, donations, boat colors, festival, layout, village name and public login or demo count. Letters and friendship records stay private.|訪問リンクには村名、配置、住民と家、衣装、展示品、寄贈、船の色、祭り、公開IDまたは体験の数値が入ります。手紙と親密度は非公開です。',
       );
     }
     function open(n = 0, i) {
@@ -606,7 +614,7 @@
         el(
           'p',
           tr(
-            '현재 마을의 집, 의상, 가방, 창고, 탐험과 기증, 사진, 생활 도감과 거래, 축제 기록, 별사탕, 생일(월·일), 장식 배치, 보상, 친밀도, 편지와 추억을 저장해요. 같은 계정 또는 같은 체험 모드에서만 복원돼요. 복원하면 배치를 교체하고 획득 기록은 합쳐요.|Save this village’s home, outfits, bag, storage, exploration, donations, photos, discoveries, transactions, festival log, candy, birthday (month/day), decorations, rewards, friendships, letters and memories. Restore to the same account or demo to replace the layout and merge progress.|この村の家、衣装、持ち物、倉庫、探検、寄贈、写真、図鑑、取引、祭り、星の砂糖、誕生日（月日）、配置、報酬、親密度、手紙と思い出を保存。同じアカウントか体験モードに配置を復元し、記録を統合します。',
+            '현재 마을의 주민, 관계, 공동 사업, 집, 의상, 가방, 창고, 탐험과 기증, 사진, 생활 도감과 거래, 축제 기록, 별사탕, 생일(월·일), 장식 배치, 보상, 친밀도, 편지와 추억을 저장해요. 같은 계정 또는 같은 체험 모드에서만 복원돼요. 복원하면 배치를 교체하고 획득 기록은 합쳐요.|Save residents, bonds, projects, this village’s home, outfits, bag, storage, exploration, donations, photos, discoveries, transactions, festival log, candy, birthday (month/day), decorations, rewards, friendships, letters and memories. Restore to the same account or demo to replace the layout and merge progress.|この村の住民、関係、共同事業、家、衣装、持ち物、倉庫、探検、寄贈、写真、図鑑、取引、祭り、星の砂糖、誕生日（月日）、配置、報酬、親密度、手紙と思い出を保存。同じアカウントか体験モードに配置を復元し、記録を統合します。',
           ),
           'studioTip',
         ),
@@ -617,7 +625,7 @@
         () => {
           const a = el('a');
           a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
-          a.download = 'snfx-world-26-' + (owner === '~' ? 'demo' : owner) + '.json';
+          a.download = 'snfx-world-27-' + (owner === '~' ? 'demo' : owner) + '.json';
           a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 60000);
         },
@@ -717,7 +725,7 @@
     function spots() {
       candidates = [];
       for (let y = 56; y < 752; y += 8)
-        for (let x = 32; x < T.W - 32; x += 8) {
+        for (let x = 32; x < T.west - 32; x += 8) {
           const p = { i: slot, x, y, r: ghost.r };
           if (can(p)) candidates.push(p);
         }
@@ -1110,7 +1118,8 @@
       if ($('panel').open && $('panel').dataset.view === 'studio') render();
     }
     return {
-      bind(controller, journeys, exploration) {
+      bind(controller, journeys, exploration, neighbors) {
+        parish = neighbors;
         explore = exploration;
         trips = journeys;
         fair = controller;

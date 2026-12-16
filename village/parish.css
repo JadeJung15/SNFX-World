@@ -1,0 +1,258 @@
+#neighbors {
+  position: absolute;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + 143px);
+  left: calc(max(var(--gap), env(safe-area-inset-left)) + 340px);
+  border-radius: 14px;
+  padding: 5px 11px 8px 6px;
+  gap: 4px;
+  font-size: 14px;
+}
+#game.editing22 #neighbors,
+#parish[hidden] {
+  display: none;
+}
+.icon27,
+.icon27 svg {
+  display: inline-block;
+  vertical-align: middle;
+  width: 31px;
+  height: 31px;
+  flex: none;
+}
+#panel[data-view='parish'] {
+  width: min(96vw, 1000px);
+  max-height: 94dvh;
+  padding: 15px 19px 22px;
+}
+#panel[data-view='parish'] .head {
+  margin-bottom: 9px;
+}
+#parish {
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  color: #52353a;
+}
+#parish button,
+#parish select,
+#pins27 button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 38px;
+  font: inherit;
+  font-weight: 700;
+  border: 2px solid #dda379;
+  background: #fffaf0;
+  border-radius: 10px;
+  color: #5a363d;
+  padding: 4px 10px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#parish button.chosen27 {
+  background: #b4ebcc;
+  border-color: #529a81;
+  color: #224d4b;
+}
+#parish button:hover:enabled,
+#parish button:focus-visible,
+#pins27 button:focus-visible {
+  background: #ffdda2;
+  border-color: #b55e46;
+}
+#parish button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+#parish p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+#parish small {
+  font-size: 13px;
+}
+#parish strong {
+  font-size: 19px;
+}
+.body27 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  gap: 17px;
+}
+.left27,
+.right27 {
+  min-width: 0;
+}
+.row27 {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 7px 0;
+}
+.line27 {
+  margin: 3px 0;
+}
+.line27 > :nth-child(1) {
+  margin-right: auto;
+}
+.tabs27 {
+  margin-bottom: 12px;
+}
+.tabs27 button {
+  flex: auto;
+}
+.portrait27 {
+  width: 100%;
+  display: block;
+  image-rendering: pixelated;
+  border-radius: 12px;
+  border: 3px solid #935e52;
+  box-sizing: border-box;
+}
+.status27 {
+  padding: 8px 12px;
+  background: #ffe2c5;
+  border-radius: 9px;
+  margin-top: 6px;
+  min-height: 38px;
+}
+.meter27,
+.list27,
+.lots27 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.meter27 {
+  gap: 13px;
+  font-size: 13px;
+}
+.metric27 progress {
+  accent-color: #cb6a59;
+  width: 100%;
+  height: 10px;
+  display: block;
+}
+.lots27 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 7px;
+}
+#parish .lots27 button,
+#parish .list27 button {
+  padding: 3px 4px;
+  font-size: 13px;
+}
+.stack27,
+.list27 {
+  max-height: 170px;
+  overflow: auto;
+  position: relative;
+  overscroll-behavior: contain;
+  margin: 5px 0 10px;
+}
+.stack27 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 188px;
+}
+.stack27 > * {
+  flex-shrink: 0;
+}
+.stack27 > button {
+  text-align: left;
+}
+#east27 {
+  position: relative;
+  margin: 9px 0;
+}
+#plan27 {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#pins27 button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  min-height: 32px;
+  max-width: 32%;
+  padding: 4px;
+}
+#position27 {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #f83e64;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #722947;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+@media (max-width: 740px) {
+  .body27 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  #panel[data-view='parish'] {
+    padding: 9px 11px 14px;
+  }
+  .portrait27 {
+    width: min(100%, 39dvh);
+    margin: auto;
+  }
+  #parish {
+    font-size: 13px;
+  }
+  #parish button,
+  #parish select {
+    padding: 4px 7px;
+    min-height: 40px;
+  }
+  .row27 {
+    gap: 4px;
+    margin: 5px 0;
+  }
+  .lots27 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tabs27 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 670px) {
+  #speech {
+    top: max(270px, 32%);
+    font-size: 12px;
+    padding: 8px 11px 10px;
+  }
+
+  #neighbors {
+    left: max(var(--gap), env(safe-area-inset-left));
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 220px);
+    font-size: 12px;
+    padding: 3px 8px 6px;
+  }
+  #neighbors .icon27,
+  #neighbors svg {
+    width: 26px;
+    height: 24px;
+  }
+}
+@media (max-height: 520px) and (min-width: 500px) {
+  #speech {
+    top: 8%;
+  }
+  #neighbors {
+    top: calc(var(--gap) + 111px);
+    left: calc(var(--gap) + 235px);
+  }
+  .body27 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}

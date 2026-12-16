@@ -1,4 +1,4 @@
-# 🦊 SNFX World 2.6
+# 🦊 SNFX World 2.7
 
 [![Bori, Nabi, Mochi and Dubu on a picnic](art/world.svg)](https://jadejung15.github.io/SNFX-World/)
 
@@ -7,6 +7,22 @@
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
 [월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 농장에서 친구들과 작물을 수확하고, 밤에는 천문대에서 나만의 별자리를 만날 수 있어요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+
+## 🐾 Neighbors · 이웃 마을 · 住民の村
+
+**주민 → 대화하기 → 편지 쓰기 → 이주 권유** 순서로 첫 이웃을 맞아 보세요. 우체통을 꿈꾸는 여울에게 답장이 오면 강가에 집과 정원을 골라 줄 수 있어요. 주민 수가 2명, 5명, 9명, 14명에 도달할 때마다 숲속, 해변, 언덕, 호숫가 순서로 주택 부지가 열립니다. **동쪽 광장으로**를 누르거나 노을 거리에서 동쪽 길을 따라 걸어 보세요.
+
+* **주민 수첩**에서 여행자를 부르거나 이웃의 집을 구경하세요. 친밀도 ♥8부터 주민마다 다른 꿈의 뒷이야기가 열려요. 방을 꾸미는 이웃에게 의상·가구 디자인을 나누거나 가방 속 음식, 재료, 제작품 한 개를 선물하세요. 이사를 직접 확정할 때만 주민이 떠나며, 다시 초대해도 추억은 남아요.
+* **함께하기**에서 장면을 골라 추억을 남기세요. ↗ 버튼으로 직접 출발할 수도 있어요. 산책 중인 주민은 생활과 탐험에 따라오고, 정원·수족관·카페·기차·천문대·농장·방의 동행 버튼으로 함께 활동해요.
+* **마을 회관**에서 별사탕으로 공원·도서관·다리·공연장을 완성하고 공공시설끼리 자리를 바꿀 수 있어요. 주택은 주민마다 한 채, 구역마다 여덟 필지이며 빈 부지로 옮길 수 있어요. 지역 단장은 정해진 길에 적용됩니다. 지역별 추가 다리는 공동 다리 완공 후 열려요.
+* **장터**에는 직업별 특산품과 오늘의 부탁이 있어요. 첫 입주 보상은 주민당 ✦5, 부탁은 하루 한 번 ✦3입니다. 노점 특산품은 각 노점에서 따로 보관하고 나눌 수 있어요. **관계도**와 **추억**에서 주민 간 우정, 편지 50통, 사진 64장과 최근 소식 24건을 돌아보세요.
+* 낮에는 마을을 보고 있는 동안 42초 간격으로 산책·일·모임 등 여섯 일과가 이어져요. 노을에는 물가, 비가 오면 찻집, 밤에는 집을 찾아갑니다. 창을 닫아도 친밀도가 줄어들지 않아요. **주민 → 추억 → 백업 · 복구**에서 저장하세요. 같은 마을의 누적 보상과 소비 기록은 이전 백업으로 되돌리지 않으며, 서로 다른 기기에서 양쪽 모두 진행해 충돌한 기록은 합치지 않습니다.
+
+**Locals → Chat → Write → Invite to move**. Choose a garden and a free plot. Meet 40 neighbors, hear their stories at ♥8, share local produce, walk east to the square and watch friendships grow. Visits share public plots and town improvements. Letters, gifts, balances and bonds stay on your device.
+
+**住民 → 話す → 手紙 → 移住を誘う**。空き地と庭を選びましょう。40人の仲間と出会い、♥8で夢の続きを聞けます。東の広場で暮らしを眺め、屋台や共同建設を楽しんでください。手紙、残高、親密度は端末に残ります。
+
+The local version 27 journal lives under `fair.play.neighbors`. Old saves get an empty journal on read. `neighbors.js` owns transactions, day stamps and the public layout codec. `commons.js` schedules and routes walkers over the shared collision map. `porch.js` draws original pixel sprites, homes and SVG scenes. `parish.js` connects the game and album. No account, network, new external service or API key is needed. Duplicate checks protect normal play and backup imports within the local save. Users control their own device data.
 
 ## ⛵ Explore · 탐험 · 探検
 
@@ -281,6 +297,6 @@ The village uses plain Canvas 2D and Web Audio. `village/town.js` owns the walka
 
 `village/fair.js` contains the calendar and economy. It runs without a DOM, network or account SDK. `village/growth.js` translates a snapshot into `{connected, workAt}` for the optional work quest. `village/festival.js` connects the journal, clock, daily routines and controls. `village/parade.js` draws costumes, stalls, weather events and festival effects. Local receipts protect against repeated claims on reload. This browser game does not authenticate edited saves or the device clock.
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs village/life.test.cjs village/fair.test.cjs village/play.test.cjs village/field.test.cjs village/voyage.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs village/life.test.cjs village/fair.test.cjs village/play.test.cjs village/field.test.cjs village/voyage.test.cjs village/neighbors.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

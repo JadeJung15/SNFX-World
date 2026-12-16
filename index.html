@@ -4,16 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#aade81" />
-    <title>SNFX World 2.6</title>
+    <title>SNFX World 2.7</title>
     <link rel="icon" href="pet/icon.svg" />
     <link rel="stylesheet" href="world.css?v=farm" />
-    <link rel="stylesheet" href="village/game.css?v=26" />
-    <link rel="stylesheet" href="village/book.css?v=26" />
-    <link rel="stylesheet" href="village/festival.css?v=26" />
-    <link rel="stylesheet" href="village/studio.css?v=26" />
-    <link rel="stylesheet" href="village/district.css?v=26" />
-    <link rel="stylesheet" href="village/trips.css?v=26" />
-    <link rel="stylesheet" href="village/explore.css?v=26" />
+    <link rel="stylesheet" href="village/game.css?v=27" />
+    <link rel="stylesheet" href="village/book.css?v=27" />
+    <link rel="stylesheet" href="village/festival.css?v=27" />
+    <link rel="stylesheet" href="village/studio.css?v=27" />
+    <link rel="stylesheet" href="village/district.css?v=27" />
+    <link rel="stylesheet" href="village/trips.css?v=27" />
+    <link rel="stylesheet" href="village/explore.css?v=27" />
+    <link rel="stylesheet" href="village/parish.css?v=27" />
   </head>
   <body>
     <main id="game">
@@ -45,6 +46,7 @@
       <button class="chip" id="hearth"></button>
       <button class="chip" id="ramble"></button>
       <button class="chip" id="expedition"></button>
+      <button class="chip" id="neighbors"></button>
       <div id="editBar" hidden></div>
       <div id="hint" role="status"></div>
       <div id="speech" role="status" hidden></div>
@@ -68,6 +70,7 @@
         <section id="gazette" hidden></section>
         <section id="trips" hidden></section>
         <section id="explore" hidden></section>
+        <section id="parish" hidden></section>
         <section id="living" hidden></section>
         <section id="studio" hidden></section>
         <section id="book" hidden></section>
@@ -92,7 +95,7 @@
           <p id="help"></p>
           <div class="line info">
             <a href="https://github.com/JadeJung15/SNFX-World" target="_blank" rel="noopener"
-              >SNFX World 2.6 ↗</a
+              >SNFX World 2.7 ↗</a
             ><span id="fps"></span>
           </div>
         </section>
@@ -103,6 +106,7 @@
             <div id="pins"></div>
             <span id="position"></span>
           </div>
+          <div id="east27"><canvas id="plan27" width="1728" height="864"></canvas><div id="pins27"></div><span id="position27"></span></div>
           <div class="line info"><span id="walkTip"></span><output id="coords"></output></div>
           <div id="trailPins"></div>
         </section>
@@ -117,33 +121,37 @@
       >
     </main>
     <script src="pet/pet.js"></script>
-    <script src="village/town.js?v=26"></script>
-    <script src="village/paint.js?v=26"></script>
-    <script src="village/sound.js?v=26"></script>
-    <script src="village/growth.js?v=26"></script>
-    <script src="village/postcard.js?v=26"></script>
-    <script src="village/book.js?v=26"></script>
-    <script src="village/catalog.js?v=26"></script>
-    <script src="village/voyage.js?v=26"></script>
-    <script src="village/field.js?v=26"></script>
-    <script src="village/play.js?v=26"></script>
-    <script src="village/fair.js?v=26"></script>
-    <script src="village/life.js?v=26"></script>
-    <script src="village/tiles.js?v=26"></script>
-    <script src="village/outing.js?v=26"></script>
-    <script src="village/studio.js?v=26"></script>
-    <script src="village/parade.js?v=26"></script>
-    <script src="village/festival.js?v=26"></script>
-    <script src="village/goods.js?v=26"></script>
-    <script src="village/atelier.js?v=26"></script>
-    <script src="village/interior.js?v=26"></script>
-    <script src="village/district.js?v=26"></script>
-    <script src="village/wild.js?v=26"></script>
-    <script src="village/trips.js?v=26"></script>
-    <script src="village/atlas.js?v=26"></script>
-    <script src="village/isles.js?v=26"></script>
-    <script src="village/voyage-art.js?v=26"></script>
-    <script src="village/explore.js?v=26"></script>
-    <script src="world.js?v=26"></script>
+    <script src="village/town.js?v=27"></script>
+    <script src="village/paint.js?v=27"></script>
+    <script src="village/sound.js?v=27"></script>
+    <script src="village/growth.js?v=27"></script>
+    <script src="village/postcard.js?v=27"></script>
+    <script src="village/book.js?v=27"></script>
+    <script src="village/catalog.js?v=27"></script>
+    <script src="village/voyage.js?v=27"></script>
+    <script src="village/field.js?v=27"></script>
+    <script src="village/neighbors.js?v=27"></script>
+    <script src="village/play.js?v=27"></script>
+    <script src="village/fair.js?v=27"></script>
+    <script src="village/life.js?v=27"></script>
+    <script src="village/tiles.js?v=27"></script>
+    <script src="village/outing.js?v=27"></script>
+    <script src="village/studio.js?v=27"></script>
+    <script src="village/parade.js?v=27"></script>
+    <script src="village/festival.js?v=27"></script>
+    <script src="village/goods.js?v=27"></script>
+    <script src="village/atelier.js?v=27"></script>
+    <script src="village/interior.js?v=27"></script>
+    <script src="village/district.js?v=27"></script>
+    <script src="village/wild.js?v=27"></script>
+    <script src="village/trips.js?v=27"></script>
+    <script src="village/atlas.js?v=27"></script>
+    <script src="village/isles.js?v=27"></script>
+    <script src="village/voyage-art.js?v=27"></script>
+    <script src="village/explore.js?v=27"></script>
+    <script src="village/commons.js?v=27"></script>
+    <script src="village/porch.js?v=27"></script>
+    <script src="village/parish.js?v=27"></script>
+    <script src="world.js?v=27"></script>
   </body>
 </html>

@@ -74,7 +74,15 @@
     return { x: p.x - w / 2, y: p.y - h + 4, w, h };
   }
   function fits(p, others = [], actors = []) {
-    if (!p || !int(p.i, limit - 1) || !int(p.x, T.W) || !int(p.y, T.H) || !int(p.r, 3) || p.x % 8 || p.y % 8)
+    if (
+      !p ||
+      !int(p.i, limit - 1) ||
+      !int(p.x, T.west - 26) ||
+      !int(p.y, T.H) ||
+      !int(p.r, 3) ||
+      p.x % 8 ||
+      p.y % 8
+    )
       return false;
     const b = footprint(p),
       l = b.x - 6,

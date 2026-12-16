@@ -465,6 +465,7 @@
         paw(223, 166 - wave);
         if (stage > 0) for (let n = 0; n < 5; n++) dot(165 + n * 15, 173 - ((t * 50 + n * 7) % 20), gold);
       }
+      if (!node) root.Porch.plus(list, p.neighbors, t, 73, 206, tab === 2 ? 4 : 2);
       return list;
     }
     push(a);
@@ -710,6 +711,15 @@
       else if (state.weather === 'snow') fx.o(x + Math.cos(n + t) * 5, y, 3, 3, white);
       else if (n % 4 === 0 && Math.sin(n + t * 2) > 0) fx.dot(x, 98 + y * 0.6, night ? gold : white, 1);
     }
+    if (!node)
+      root.Porch.plus(
+        list,
+        p.neighbors,
+        t,
+        player[0] + (player[0] < 194 ? 64 : -64),
+        player[1] + 6,
+        tab === 0 ? 6 : 7,
+      );
     return list;
   }
   const api = { icon, thumb, layers, points };

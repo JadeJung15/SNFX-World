@@ -1,7 +1,8 @@
 // One shared plan drives painting, collision tests, the map, and walking directions.
 (function (root) {
   'use strict';
-  const W = 1728,
+  const west = 1728,
+    W = 2 * west,
     H = 864;
   const home = { x: 552, y: 456 };
   const friends = ['fox', 'cat', 'rabbit', 'puppy'];
@@ -293,6 +294,49 @@
     [881, 101],
   ])
     tree(x, y, k);
+  // Two connected halves keep the original map scale. Paths between parcels are permanent easements.
+  const districts = Array.from({ length: 6 }, (_, j) => ({
+    x: west + Math.floor(j / 2) * 576,
+    y: (j % 2) * 368,
+    j,
+  }));
+  const plots = Array.from({ length: 48 }, (_, lot) => {
+    const region = Math.floor(lot / 8),
+      base = districts[region],
+      x = base.x + 72 + 144 * (lot % 4),
+      y = base.y + 136 + (lot % 8 >= 4 ? 166 : 0);
+    return { lot, region, x, y, w: 104, h: 96, door: { x, y: y + 30 } };
+  });
+  for (const a of plots) {
+    block(a.x - 44, a.y - 56, 88, 57, 'parcel');
+    for (const k of [-1, 1]) block(a.x + k * 49 - 7, a.y - 22, 14, 27, 'garden');
+  }
+  for (const { x, y } of districts) {
+    for (const [offset, height] of [
+      [7, 138],
+      [194, 119],
+      [358, 8],
+    ])
+      block(x + 271, y + offset, 34, height, 'brook');
+    for (const dx of [8, 144, 432, 562])
+      for (const dy of [79, 250]) block(x + dx - 10, y + dy - 13, 20, 15, 'grove');
+  }
+  // Projects unlock a second crossing. Keep the main road connected even in an empty save.
+  let crossing = 0;
+  const latest = [];
+  function setCrossings(mask) {
+    if (mask !== crossing) {
+      crossing = mask;
+      decorate(latest);
+    }
+  }
+  function reachable(plot) {
+    const district = districts[plot.region];
+    // The plot doorstep joins the through road at exactly y+30.
+    const start = { x: district.x + 32, y: district.y + 332 };
+    const path = route(start, plot.door);
+    return free(plot.door.x, plot.door.y) && path.length > 0 && distance(path.at(-1), plot.door) < 1;
+  }
   const grid = new Uint8Array(W * H);
   // Inflate every footprint by the radius of the player's feet.
   for (const b of blocks) {
@@ -306,13 +350,18 @@
   const fixedFree = (x, y) => x >= 26 && x < W - 26 && y >= 48 && y < 758 && !terrain[y * W + x];
   // Keep the original grid stable for preview checks, including moves and undo.
   function decorate(footprints) {
+    if (footprints !== latest) latest.splice(0, latest.length, ...footprints);
     blocks.length = fixed;
     grid.set(terrain);
-    for (const { x, y, w, h } of footprints) {
+    const missing = districts
+      .filter((a) => !(crossing & (1 << a.j)))
+      .map((a) => ({ x: a.x + 271, y: a.y + 144, w: 34, h: 51 }));
+    for (const { x, y, w, h } of [...footprints, ...missing]) {
       blocks.push({ x, y, w, h, type: 'decor' });
       for (let row = y - 4; row < y + h + 4; row++) grid.fill(1, row * W + x - 6, row * W + x + w + 6);
     }
   }
+  decorate([]);
   function free(x, y) {
     return x >= 26 && x < W - 26 && y >= 48 && y < 758 && !grid[Math.round(y) * W + Math.round(x)];
   }
@@ -477,6 +526,11 @@
     };
   }
   const api = {
+    west,
+    districts,
+    plots,
+    reachable,
+    setCrossings,
     W,
     H,
     places,

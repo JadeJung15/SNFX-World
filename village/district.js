@@ -167,6 +167,8 @@
       reset();
       tab = n ? 2 : 0;
       if (n) chooseShop(n - 1);
+      if (!guest && p().neighbors.friend >= 0)
+        studio.change((cur) => !!Neighbors.track(cur.fair.play, n ? 9 : 14, day()));
       show('living');
     }
     function chooseShop(j) {
@@ -274,7 +276,10 @@
       if (tab === 2) Object.assign(opts, { shop, item });
       if (tab === 3)
         Object.assign(opts, { job, stage: Object.hasOwn(p().lots, '' + day() + job) ? 2 : stages[job] });
-      return I.scene(opts);
+      const layers = I.scene(opts);
+      if (tab === 0 || tab === 2)
+        Porch.plus(layers, p().neighbors, time, tab === 0 ? 82 : 302, 216, tab === 0 ? 4 : 3);
+      return layers;
     }
     function render() {
       close();

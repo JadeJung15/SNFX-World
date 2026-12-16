@@ -471,12 +471,13 @@
       });
     }
     if (home?.field) {
+      const extra = home.neighbors ? 60 : 0;
       // Continue the village below the last decoration row. No exhibit obscures a placed tile.
       const art = typeof module !== 'undefined' ? require('./wild.js') : root.TrailArt;
       const h = 232 + Math.max(0, Math.ceil((layout.length - 8) / 16)) * 31;
       s = s
-        .replace('512 ' + h + '"', '512 ' + (h + 39) + '"')
-        .replace('height="' + h * 2 + '"', 'height="' + (h + 39) * 2 + '"');
+        .replace('512 ' + h + '"', '512 ' + (h + 39 + extra) + '"')
+        .replace('height="' + h * 2 + '"', 'height="' + (h + 39 + extra) * 2 + '"');
       s += '<g id="trail-exhibits" transform="translate(0 ' + h + ')">';
       b(0, 0, 512, 39, water);
       for (let n = 0; n < 60; n++)
@@ -532,6 +533,13 @@
         star(169 + k * 135, 29, white);
       }
       s += '</g>';
+      if (home.neighbors)
+        s += (typeof module !== 'undefined' ? require('./porch') : root.Porch).panorama(
+          home.neighbors,
+          h + 39,
+          night,
+          season,
+        );
     }
     return s + '</svg>';
   }

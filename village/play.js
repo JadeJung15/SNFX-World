@@ -1,6 +1,7 @@
 // Provider-free household save, inventory, placement and transaction rules.
 (function (root) {
   'use strict';
+  const Residents = typeof module !== 'undefined' ? require('./neighbors') : root.Neighbors;
   const Field = typeof module !== 'undefined' ? require('./field.js') : root.TrailField;
   const int = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
   const vector = (n, make) => Array.from({ length: n }, (_, i) => make(i));
@@ -37,6 +38,7 @@
   const fresh = () => ({
     version: 24,
     field: Field.fresh(),
+    neighbors: Residents.fresh(),
     look: vector(4, blank),
     favorites: vector(4, () => []),
     wish: [],
@@ -93,7 +95,10 @@
     }
     return a.sort((a, b) => b.day - a.day);
   }
-  const net = (p) => Field.net(p.field) + records(p).reduce((total, r) => total + r.n, 0);
+  const net = (p) =>
+    (p.neighbors ? Residents.net(p.neighbors) : 0) +
+    Field.net(p.field) +
+    records(p).reduce((total, r) => total + r.n, 0);
   const level = (p) =>
     1 +
     Math.floor(
@@ -239,6 +244,8 @@
     if (s && s.field === undefined) s = { ...s, field: Field.fresh() };
     if (s?.field) s = { ...s, field: Field.migrate(s.field) };
     if (!Field.validate(s?.field)) return null;
+    if (s.neighbors === undefined) s = { ...s, neighbors: Residents.fresh() };
+    if (!Residents.valid(s.neighbors, s.field)) return null;
     if (
       !s ||
       s.version !== 24 ||
@@ -293,6 +300,8 @@
         const v = p[k][id];
         p[k][id] = v || date;
       }
+    p.neighbors = Residents.merge(a.neighbors, b.neighbors);
+    if (!p.neighbors) return null;
     p.field = Field.merge(a.field, b.field);
     if (!p.field) return null;
     p.wish = p.wish.filter((i) => !owns(p, i));

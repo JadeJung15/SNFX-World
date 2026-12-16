@@ -368,6 +368,8 @@
           y - 31,
           1.04,
         );
+      if (!node && p.neighbors?.friend >= 0)
+        push(root.Porch.animal(p.neighbors.friend, frame), x - 72, y - 38, 0.78, 0, true);
       push(ship.slice(0, 40), x, y, 1.95);
       return list;
     }
@@ -680,6 +682,20 @@
     }
     const px = pos[0] - cx,
       py = pos[1] - cy;
+    if (!node && p.neighbors?.friend >= 0 && !mini && !photo) {
+      const id = p.neighbors.friend;
+      const x = px + (pal[0] <= pos[0] ? 31 : -31);
+      layer(py, () =>
+        push(
+          root.Porch.animal(id, frame, hall ? 5 : 1),
+          Math.max(17, Math.min(383, x)),
+          py - 7,
+          0.87,
+          0,
+          true,
+        ),
+      );
+    }
     const pair = [
       [who, px, py],
       [friend, pal[0] - cx, pal[1] - cy],

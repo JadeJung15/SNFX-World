@@ -188,6 +188,7 @@
       tab = mode === 'bag' ? 2 : port ? 1 : 0;
       z = port ? 0 : 12;
       reset();
+      if (!port) visitGallery(z);
       show('explore');
     }
     function reset(start = M.start) {
@@ -224,6 +225,7 @@
         r = F.trade(p.field, rev, 'voyage', { i: 0, friend, action });
         if (!r) return false;
         p.field = r.next;
+        if (action.op === 'visit') Neighbors.track(p, action.z < 6 ? 10 : 11, VillageLife.day());
         s.hearts[friend] = Math.min(99999, s.hearts[friend] + r.points);
         return true;
       });
@@ -244,6 +246,20 @@
     function tell(s) {
       msg = s + (msg ? ' · ' + msg : '');
     }
+    function visitGallery(n) {
+      const companion = journal().fair.play.neighbors.friend;
+      if (guest || companion < 0) return;
+      studio.change((s) => !!Neighbors.track(s.fair.play, 12, VillageLife.day()));
+      tell(
+        t(Neighbors.rows[companion].name) +
+          ' · ' +
+          t(
+            v().donated.some((i) => V.category(i) === n - 12)
+              ? '저 전시품, 네가 찾았구나!|You found that exhibit!|あれを見つけたんだね！'
+              : '다음에는 우리도 기증해 보자.|Let’s donate next time.|次は一緒に寄贈しよう。',
+          ),
+      );
+    }
     function go(n, spawn = M.start) {
       if (guest && n < 12) return;
       if (n < 12 && !guest && !transact({ op: 'visit', z: n })) {
@@ -252,6 +268,7 @@
         return;
       }
       if (guest || n >= 12) msg = '';
+
       port = false;
       z = n;
       tab = 0;
@@ -261,6 +278,7 @@
       boatStart = null;
       reset(spawn);
       tell(place(z));
+      if (n >= 12) visitGallery(n);
       render();
     }
     function sail(n) {
