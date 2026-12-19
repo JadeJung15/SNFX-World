@@ -397,6 +397,7 @@
     explore.notice();
     parish.notice();
     city.notice();
+    square.notice();
     near = null;
     refreshNear();
     updateRadar();
@@ -462,6 +463,10 @@
     if (view === 'book') book.open();
     if (view === 'studio') studio.render();
     if (view === 'parish') parish.render();
+    if (view === 'social') {
+      $('panelTitle').textContent = square.label();
+      square.render();
+    } else square.close();
     if (view === 'city') city.render();
     else city.close();
     if (view !== 'living') living.close();
@@ -550,6 +555,7 @@
       b.id === 'almanac' ? fair.open() : b.id === 'atelier' ? studio.open() : show(b.dataset.panel);
   $('close').onclick = dismiss;
   panel.onclose = () => {
+    square.close();
     city.close();
     explore.close();
     trips.close();
@@ -637,6 +643,7 @@
         'expedition',
         'neighbors',
         'buildCity',
+        'meet',
       ]) {
         const control = $(id);
         if (control.hidden) continue;
@@ -1069,6 +1076,7 @@
     requestAnimationFrame(loop);
     sound.tick();
     fair.clock();
+    if (!document.hidden && panel.open && panel.dataset.view === 'social') square.tick(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'city') city.tick(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'parish') parish.animate(now);
     if (!document.hidden && panel.open && panel.dataset.view === 'trips') trips.tick(now);
@@ -1272,6 +1280,7 @@
       location.assign(href({ key }));
     },
   });
+  const square = VillageFriends.create({ state, studio, player, visit, show, names: () => t.names });
   studio.bind(fair, trips, explore, parish, city);
   book.connect(studio);
   spawn();
@@ -1281,6 +1290,7 @@
   ready = true;
   resize();
   book.init();
+  if (square.invite) show('social');
   window.addEventListener('resize', resize);
   VillageArt.loadFaces()
     .then(redraw)

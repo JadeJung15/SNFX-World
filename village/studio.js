@@ -190,6 +190,14 @@
         ),
       );
       page.append(btn(tr('도시 건설|Build a city|都市づくり'), () => city.open(), 'summary22'));
+      if (!guest)
+        page.append(
+          btn(
+            tr('친구 광장|Friends’ Square|ともだち広場'),
+            () => document.getElementById('meet').click(),
+            'summary22',
+          ),
+        );
       const f = s.fair.play.field;
       page.append(
         btn(

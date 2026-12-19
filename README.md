@@ -1,4 +1,4 @@
-# 🦊 SNFX World 2.8
+# 🦊 SNFX World 2.9
 
 [![Bori, Nabi, Mochi and Dubu on a picnic](art/world.svg)](https://jadejung15.github.io/SNFX-World/)
 
@@ -7,6 +7,24 @@
 Take a pixel scene home to your GitHub README. Pick a place below or extract the ZIP and open the top-level `index.html` offline.
 
 [월드에 입장](https://jadejung15.github.io/SNFX-World/?lang=ko)해 마을과 반려동물, 나만의 방과 꽃밭, 수족관과 카페를 꾸미고 기차 여행을 떠나 보세요. 농장에서 친구들과 작물을 수확하고, 밤에는 천문대에서 나만의 별자리를 만날 수 있어요. 체험용 샘플은 오프라인에서도 열 수 있습니다. GitHub 아이디를 불러올 때만 공개 기록을 조회합니다.
+
+## ♥ Friends’ Square · 친구 광장 · ともだち広場
+
+**One device, one browser, up to four local players.** Open **Friends’ Square → Friends only → Open invite 2**. In the new tab choose **Join invite → Add friend**. Accept in the first tab, then visit from the second. Each numbered link reopens a local profile. Keep the tabs in separate visible windows for simultaneous play. Use arrows, WASD or tap the scene. The host chooses destinations under **Play together**.
+
+**한국어**  같은 브라우저에서 **친구 광장 → 친구만 → 초대 탭 열기 2**를 선택하세요. 새 탭의 **초대 참여 → 친구 신청**을 누르고 첫 탭에서 수락하면 새 탭에서 **마을 방문**을 할 수 있어요. 주인이 **함께 놀기**에서 장소를 정합니다. 별명만 사용해 주세요. 설정에서 모든 로컬 플레이어의 광장 기록을 함께 백업할 수 있어요.
+
+**日本語**  同じブラウザで **ともだち広場 → 友だちのみ → 招待タブを開く 2** を選びます。新しいタブで **招待に参加 → 友だち申請**、最初のタブで承認したら **村を訪問**。村主が行き先を選びます。ニックネームを使ってください。
+
+- The main player opens a read-only snapshot of the normal city, routes, home, decorations, neighbors and museum. Press the same access button to refresh it. Additional players start with a sample village. The original offline game, My World links and backups remain separate.
+- The square has 20 shared scenes, paired actions, a star relay and six projects. The moving city uses real saved tiles and the first available route per transport type. Other activities are compact scenes. The square has its own materials and recipes. Gifts never spend regular stock or candy. The local photo board requires permission from everyone pictured. A report hides the post for that player on this device. A downloaded file cannot be recalled.
+- Use the hosted page or serve this folder from localhost. [BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API) exchanges movement and action signals between tabs in the same storage partition. Browser background throttling can interrupt presence. Reopen the square to reconnect. No internet matchmaking, sign-in, external social server or third-party account link is active.
+- [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) commits commands in one transaction. Sequence numbers and receipt status prevent replay and double delivery through the UI. The four players share one trusted browser profile. Anyone with access to it can reopen seats, view data or change local storage. Codes are local identifiers. Avoid personal information in nicknames or district names. Keep the all-player backup private. Restore the text from Settings on a new browser or with a current snapshot. Older snapshots are rejected on a newer ledger. Clearing site data without a backup loses progress.
+- `village/social.js` owns game rules, `post-office.js` implements local transport and storage, `picnic.js` draws Canvas and SVG, and `friends.js` connects the UI. Existing saves are read through their public projections and keep their original format.
+
+### Online release options
+
+[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves the client. For a future server, isolate one authoritative room per [Durable Object](https://developers.cloudflare.com/durable-objects/) and use a separate authoritative transaction ledger with unique gift IDs, idempotent claims and an audit trail. [Free allowances](https://developers.cloudflare.com/durable-objects/platform/pricing/) suit a small prototype. [Workers Paid](https://developers.cloudflare.com/workers/platform/pricing/) starts at USD 5/month plus usage. This requires room lifecycle, reconnect and abuse controls. [Supabase](https://supabase.com/pricing) offers a free tier and Pro from USD 25/month. PostgreSQL makes inventory transactions portable, with [row policies](https://supabase.com/docs/guides/database/postgres/row-level-security), backups and real-time quotas to manage. Recheck prices before deployment. Both require authenticated sessions, server-side inventory, moderation and privacy review. Keep local creative items outside an online economy.
 
 ## 🌉 River City · 강변 도시 · 川辺の街
 
@@ -322,6 +340,6 @@ The village uses plain Canvas 2D and Web Audio. `village/town.js` owns the walka
 
 `village/fair.js` contains the calendar and economy. It runs without a DOM, network or account SDK. `village/growth.js` translates a snapshot into `{connected, workAt}` for the optional work quest. `village/festival.js` connects the journal, clock, daily routines and controls. `village/parade.js` draws costumes, stalls, weather events and festival effects. Local receipts protect against repeated claims on reload. This browser game does not authenticate edited saves or the device clock.
 
-Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs village/life.test.cjs village/fair.test.cjs village/play.test.cjs village/field.test.cjs village/voyage.test.cjs village/neighbors.test.cjs village/city.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
+Run `node --test test.cjs profile/test.cjs pet/test.cjs garden/test.cjs aquarium/test.cjs cafe/test.cjs train/test.cjs sky/test.cjs farm/test.cjs village/test.cjs village/growth.test.cjs village/life.test.cjs village/fair.test.cjs village/play.test.cjs village/field.test.cjs village/voyage.test.cjs village/neighbors.test.cjs village/city.test.cjs village/social.test.cjs` with Node 20 or newer from this directory. Rebuild the illustrations with `node build-art.cjs`. No build is required to open the editors. Keep the folders together so Farm, Sky, Train, Cafe, Aquarium, Garden and Room can share editor styles and Pet’s characters, ZIP writer and font.
 
 [MIT](./LICENSE) · JadeJung15 · [Galmuri license](./pet/OFL.txt) · [Jua license](./pet/Jua-OFL.txt)

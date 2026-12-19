@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#aade81" />
-    <title>SNFX World 2.8</title>
+    <title>SNFX World 2.9</title>
     <link rel="icon" href="pet/icon.svg" />
     <link rel="stylesheet" href="world.css?v=farm" />
     <link rel="stylesheet" href="village/game.css?v=28" />
@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="village/explore.css?v=28" />
     <link rel="stylesheet" href="village/parish.css?v=28" />
     <link rel="stylesheet" href="village/city.css?v=28" />
+    <link rel="stylesheet" href="village/friends.css?v=29" />
   </head>
   <body>
     <main id="game">
@@ -49,6 +50,7 @@
       <button class="chip" id="expedition"></button>
       <button class="chip" id="neighbors"></button>
       <button class="chip" id="buildCity"></button>
+      <button class="chip" id="meet" hidden></button>
       <div id="editBar" hidden></div>
       <div id="hint" role="status"></div>
       <div id="speech" role="status" hidden></div>
@@ -74,6 +76,7 @@
         <section id="explore" hidden></section>
         <section id="parish" hidden></section>
         <section id="city" hidden></section>
+        <section id="social" hidden></section>
         <section id="living" hidden></section>
         <section id="studio" hidden></section>
         <section id="book" hidden></section>
@@ -98,7 +101,7 @@
           <p id="help"></p>
           <div class="line info">
             <a href="https://github.com/JadeJung15/SNFX-World" target="_blank" rel="noopener"
-              >SNFX World 2.8 ↗</a
+              >SNFX World 2.9 ↗</a
             ><span id="fps"></span>
           </div>
         </section>
@@ -140,7 +143,7 @@
     <script src="village/life.js?v=28"></script>
     <script src="village/tiles.js?v=28"></script>
     <script src="village/outing.js?v=28"></script>
-    <script src="village/studio.js?v=28"></script>
+    <script src="village/studio.js?v=29"></script>
     <script src="village/parade.js?v=28"></script>
     <script src="village/festival.js?v=28"></script>
     <script src="village/goods.js?v=28"></script>
@@ -159,6 +162,10 @@
     <script src="village/routes.js?v=28"></script>
     <script src="village/avenue.js?v=28"></script>
     <script src="village/builder.js?v=28"></script>
-    <script src="world.js?v=28"></script>
+    <script src="village/social.js?v=29"></script>
+    <script src="village/post-office.js?v=29"></script>
+    <script src="village/picnic.js?v=29"></script>
+    <script src="village/friends.js?v=29"></script>
+    <script src="world.js?v=29"></script>
   </body>
 </html>
